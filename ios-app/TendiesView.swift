@@ -24,7 +24,7 @@ struct TendiesView: View {
     }
 
     var body: some View {
-        NavigationStack {
+        Group {
             Form {
                 // Notice Banners
                 if let err = vm.errorMessage {
@@ -196,9 +196,6 @@ struct TendiesView: View {
                         )
                     }
                 }
-            }
-            .safeAreaInset(edge: .bottom) {
-                Color.clear.frame(height: 60)
             }
             .airScreen()
             .navigationTitle("Wallpapers")

@@ -836,29 +836,17 @@ struct ContentView: View {
     @EnvironmentObject var vm: AppViewModel
     @AppStorage("aircard.dont_show_support_on_launch") private var dontShowSupportOnLaunch: Bool = false
     @State private var showSupportPopup: Bool = false
+    @State private var showThemes: Bool = false
+    @AppStorage(ThemeOption.storageKey) private var themeID: String = ThemeOption.defaultID
 
     init() { AirAppearance.apply() }
 
     var body: some View {
-        TabView(selection: $vm.selectedTab) {
-            PairingTab()
-                .tabItem { Label("Pairing", systemImage: "antenna.radiowaves.left.and.right") }
-                .tag(AppTab.pairing)
-
-            WalletCardsTab()
-                .tabItem { Label("Wallet Cards", systemImage: "creditcard.fill") }
-                .tag(AppTab.walletCards)
-
-            PasscodeThemeTab()
-                .tabItem { Label("Passcode", systemImage: "lock.circle.fill") }
-                .tag(AppTab.passcodeThemes)
-
-            TendiesView()
-                .tabItem { Label("Wallpapers", systemImage: "photo.stack.fill") }
-                .tag(AppTab.wallpapers)
-        }
+        HomeView(showThemes: $showThemes)
+            .id(themeID)
         .tint(Theme.accent)
         .preferredColorScheme(.dark)
+        .sheet(isPresented: $showThemes) { ThemePickerSheet() }
         .alert("Notice", isPresented: Binding(
             get: { vm.errorMessage != nil },
             set: { if !$0 { vm.errorMessage = nil } }
@@ -913,7 +901,7 @@ struct PairingTab: View {
     }
 
     var body: some View {
-        NavigationStack {
+        Group {
             Form {
                 // Header
                 Section {
@@ -1202,9 +1190,6 @@ struct PairingTab: View {
                         )
                     }
                 }
-            }
-            .safeAreaInset(edge: .bottom) {
-                Color.clear.frame(height: 60)
             }
             .airScreen()
             .navigationTitle("AirCard-iOS")
@@ -1582,7 +1567,7 @@ struct WalletCardsTab: View {
     @State private var cropAccepted = false
 
     var body: some View {
-        NavigationStack {
+        Group {
             ScrollView {
                 VStack(spacing: 16) {
                     scannerBanner
@@ -1598,9 +1583,6 @@ struct WalletCardsTab: View {
                 .transaction { $0.animation = nil }
             }
             .transaction { $0.animation = nil }
-            .safeAreaInset(edge: .bottom) {
-                Color.clear.frame(height: 60)
-            }
             .background(AirBackground())
             .airScreen()
             .navigationTitle("Wallet Cards (\(vm.cards.count))")
@@ -2008,7 +1990,7 @@ struct PasscodeThemeTab: View {
     @State private var showCredits = false
 
     var body: some View {
-        NavigationStack {
+        Group {
             Form {
                 // Mode picker
                 Section {
@@ -2036,9 +2018,6 @@ struct PasscodeThemeTab: View {
                         )
                     }
                 }
-            }
-            .safeAreaInset(edge: .bottom) {
-                Color.clear.frame(height: 60)
             }
             .airScreen()
             .navigationTitle("Passcode Theme")
@@ -2854,17 +2833,87 @@ struct KeypadPreviewView: View {
     }
 }
 
+// MARK: - Themes
 
-// MARK: - Design system (dark + green)
+struct ThemeOption: Identifiable {
+    let id: String
+    let name: String
+    let accent: Color
+    let accentDeep: Color
+    let bg: Color
+    let card: Color
+    let card2: Color
+    let onAccent: Color
+
+    static let defaultID = "mint"
+    static let storageKey = "aircard.theme"
+
+    static let all: [ThemeOption] = [
+        ThemeOption(id: "mint", name: "Мята",
+                    accent: Color(red: 0.36, green: 0.85, blue: 0.93),
+                    accentDeep: Color(red: 0.15, green: 0.66, blue: 0.80),
+                    bg: Color(red: 0.035, green: 0.040, blue: 0.045),
+                    card: Color(red: 0.105, green: 0.112, blue: 0.120),
+                    card2: Color(red: 0.145, green: 0.153, blue: 0.165),
+                    onAccent: Color.black.opacity(0.85)),
+        ThemeOption(id: "green", name: "Зелёная",
+                    accent: Color(red: 0.13, green: 0.77, blue: 0.43),
+                    accentDeep: Color(red: 0.05, green: 0.52, blue: 0.30),
+                    bg: Color(red: 0.030, green: 0.043, blue: 0.036),
+                    card: Color(red: 0.100, green: 0.115, blue: 0.106),
+                    card2: Color(red: 0.140, green: 0.158, blue: 0.147),
+                    onAccent: Color.white),
+        ThemeOption(id: "ocean", name: "Океан",
+                    accent: Color(red: 0.30, green: 0.58, blue: 1.00),
+                    accentDeep: Color(red: 0.12, green: 0.38, blue: 0.88),
+                    bg: Color(red: 0.030, green: 0.038, blue: 0.070),
+                    card: Color(red: 0.100, green: 0.112, blue: 0.150),
+                    card2: Color(red: 0.140, green: 0.155, blue: 0.205),
+                    onAccent: Color.white),
+        ThemeOption(id: "violet", name: "Фиолет",
+                    accent: Color(red: 0.63, green: 0.47, blue: 1.00),
+                    accentDeep: Color(red: 0.43, green: 0.27, blue: 0.86),
+                    bg: Color(red: 0.045, green: 0.034, blue: 0.070),
+                    card: Color(red: 0.118, green: 0.104, blue: 0.150),
+                    card2: Color(red: 0.160, green: 0.145, blue: 0.205),
+                    onAccent: Color.white),
+        ThemeOption(id: "sunset", name: "Закат",
+                    accent: Color(red: 1.00, green: 0.58, blue: 0.22),
+                    accentDeep: Color(red: 0.90, green: 0.36, blue: 0.12),
+                    bg: Color(red: 0.060, green: 0.040, blue: 0.032),
+                    card: Color(red: 0.135, green: 0.110, blue: 0.098),
+                    card2: Color(red: 0.180, green: 0.150, blue: 0.135),
+                    onAccent: Color.black.opacity(0.85)),
+        ThemeOption(id: "rose", name: "Роза",
+                    accent: Color(red: 1.00, green: 0.40, blue: 0.58),
+                    accentDeep: Color(red: 0.86, green: 0.20, blue: 0.42),
+                    bg: Color(red: 0.062, green: 0.032, blue: 0.044),
+                    card: Color(red: 0.140, green: 0.100, blue: 0.113),
+                    card2: Color(red: 0.185, green: 0.138, blue: 0.154),
+                    onAccent: Color.white)
+    ]
+
+    static func find(_ id: String) -> ThemeOption {
+        for option in all where option.id == id { return option }
+        return all[0]
+    }
+
+    static var current: ThemeOption {
+        find(UserDefaults.standard.string(forKey: storageKey) ?? defaultID)
+    }
+}
+
+// MARK: - Design system
 
 enum Theme {
-    static let bg = Color(red: 0.039, green: 0.043, blue: 0.047)
-    static let card = Color(red: 0.110, green: 0.110, blue: 0.118)
-    static let card2 = Color(red: 0.150, green: 0.152, blue: 0.162)
+    static var bg: Color { ThemeOption.current.bg }
+    static var card: Color { ThemeOption.current.card }
+    static var card2: Color { ThemeOption.current.card2 }
+    static var accent: Color { ThemeOption.current.accent }
+    static var accentDeep: Color { ThemeOption.current.accentDeep }
+    static var onAccent: Color { ThemeOption.current.onAccent }
     static let fill = Color.white.opacity(0.08)
     static let stroke = Color.white.opacity(0.08)
-    static let accent = Color(red: 0.13, green: 0.77, blue: 0.43)
-    static let accentDeep = Color(red: 0.05, green: 0.52, blue: 0.30)
 }
 
 struct AirBackground: View {
@@ -2886,6 +2935,18 @@ extension View {
             .scrollContentBackground(.hidden)
             .background(AirBackground())
     }
+
+    func hubCard() -> some View {
+        self
+            .background(
+                RoundedRectangle(cornerRadius: 22, style: .continuous)
+                    .fill(Theme.card)
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 22, style: .continuous)
+                    .stroke(Theme.stroke, lineWidth: 1)
+            )
+    }
 }
 
 struct AirPrimaryButtonStyle: ButtonStyle {
@@ -2896,7 +2957,7 @@ struct AirPrimaryButtonStyle: ButtonStyle {
         let small = controlSize == .mini || controlSize == .small
         return configuration.label
             .font(small ? .caption.bold() : .subheadline.bold())
-            .foregroundStyle(Color.white)
+            .foregroundStyle(Theme.onAccent)
             .padding(.horizontal, small ? 10 : 16)
             .padding(.vertical, small ? 6 : 11)
             .background(
@@ -2931,25 +2992,6 @@ struct AirSecondaryButtonStyle: ButtonStyle {
 
 enum AirAppearance {
     static func apply() {
-        let accent = UIColor(red: 0.13, green: 0.77, blue: 0.43, alpha: 1)
-        let dim = UIColor.white.withAlphaComponent(0.45)
-
-        let tabBar = UITabBarAppearance()
-        tabBar.configureWithOpaqueBackground()
-        tabBar.backgroundColor = UIColor(red: 0.070, green: 0.074, blue: 0.080, alpha: 1)
-        tabBar.shadowColor = UIColor.white.withAlphaComponent(0.06)
-        let items = [tabBar.stackedLayoutAppearance,
-                     tabBar.inlineLayoutAppearance,
-                     tabBar.compactInlineLayoutAppearance]
-        for item in items {
-            item.selected.iconColor = accent
-            item.selected.titleTextAttributes = [.foregroundColor: accent]
-            item.normal.iconColor = dim
-            item.normal.titleTextAttributes = [.foregroundColor: dim]
-        }
-        UITabBar.appearance().standardAppearance = tabBar
-        UITabBar.appearance().scrollEdgeAppearance = tabBar
-
         let base = UIFont.systemFont(ofSize: 32, weight: .heavy)
         let large: UIFont
         if let rounded = base.fontDescriptor.withDesign(.rounded) {
@@ -2960,7 +3002,6 @@ enum AirAppearance {
 
         let standard = UINavigationBarAppearance()
         standard.configureWithDefaultBackground()
-        standard.backgroundColor = UIColor(red: 0.039, green: 0.043, blue: 0.047, alpha: 0.85)
         standard.titleTextAttributes = [.foregroundColor: UIColor.white]
         standard.largeTitleTextAttributes = [.foregroundColor: UIColor.white, .font: large]
 
@@ -2972,5 +3013,458 @@ enum AirAppearance {
         UINavigationBar.appearance().standardAppearance = standard
         UINavigationBar.appearance().compactAppearance = standard
         UINavigationBar.appearance().scrollEdgeAppearance = edge
+    }
+}
+
+// MARK: - Home hub
+
+enum HubColors {
+    static let blue: [Color] = [Color(red: 0.30, green: 0.55, blue: 1.00), Color(red: 0.20, green: 0.40, blue: 0.95)]
+    static let green: [Color] = [Color(red: 0.45, green: 0.88, blue: 0.52), Color(red: 0.28, green: 0.72, blue: 0.40)]
+    static let orange: [Color] = [Color(red: 1.00, green: 0.66, blue: 0.30), Color(red: 0.95, green: 0.50, blue: 0.20)]
+    static let teal: [Color] = [Color(red: 0.40, green: 0.85, blue: 0.95), Color(red: 0.20, green: 0.68, blue: 0.82)]
+}
+
+func hubDeviceModel() -> String {
+    var sys = utsname()
+    uname(&sys)
+    let id = Mirror(reflecting: sys.machine).children.reduce("") { acc, element in
+        guard let v = element.value as? Int8, v != 0 else { return acc }
+        return acc + String(UnicodeScalar(UInt8(bitPattern: v)))
+    }
+    let names: [String: String] = [
+        "iPhone12,1": "iPhone 11", "iPhone12,3": "iPhone 11 Pro", "iPhone12,5": "iPhone 11 Pro Max",
+        "iPhone12,8": "iPhone SE (2nd gen)",
+        "iPhone13,1": "iPhone 12 mini", "iPhone13,2": "iPhone 12",
+        "iPhone13,3": "iPhone 12 Pro", "iPhone13,4": "iPhone 12 Pro Max",
+        "iPhone14,4": "iPhone 13 mini", "iPhone14,5": "iPhone 13",
+        "iPhone14,2": "iPhone 13 Pro", "iPhone14,3": "iPhone 13 Pro Max",
+        "iPhone14,6": "iPhone SE (3rd gen)",
+        "iPhone14,7": "iPhone 14", "iPhone14,8": "iPhone 14 Plus",
+        "iPhone15,2": "iPhone 14 Pro", "iPhone15,3": "iPhone 14 Pro Max",
+        "iPhone15,4": "iPhone 15", "iPhone15,5": "iPhone 15 Plus",
+        "iPhone16,1": "iPhone 15 Pro", "iPhone16,2": "iPhone 15 Pro Max",
+        "iPhone17,3": "iPhone 16", "iPhone17,4": "iPhone 16 Plus",
+        "iPhone17,1": "iPhone 16 Pro", "iPhone17,2": "iPhone 16 Pro Max",
+        "iPhone17,5": "iPhone 16e"
+    ]
+    return names[id] ?? (id.isEmpty ? "iPhone" : id)
+}
+
+struct HubTile: View {
+    let symbol: String
+    let colors: [Color]
+
+    var body: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .fill(LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing))
+            Image(systemName: symbol)
+                .font(.system(size: 19, weight: .semibold))
+                .foregroundStyle(Color.white)
+        }
+        .frame(width: 44, height: 44)
+    }
+}
+
+struct HubRowLabel: View {
+    let symbol: String
+    let colors: [Color]
+    let title: String
+    var subtitle: String? = nil
+    var showChevron: Bool = true
+    var titleColor: Color = .primary
+
+    var body: some View {
+        HStack(spacing: 14) {
+            HubTile(symbol: symbol, colors: colors)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(title)
+                    .font(.headline)
+                    .foregroundStyle(titleColor)
+                if let subtitle = subtitle {
+                    Text(subtitle)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.leading)
+                }
+            }
+            Spacer(minLength: 8)
+            if showChevron {
+                Image(systemName: "chevron.right")
+                    .font(.footnote.bold())
+                    .foregroundStyle(.tertiary)
+            }
+        }
+        .padding(14)
+        .hubCard()
+        .contentShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+    }
+}
+
+struct HubLink<Destination: View>: View {
+    let symbol: String
+    let colors: [Color]
+    let title: String
+    let subtitle: String
+    let destination: () -> Destination
+
+    init(symbol: String, colors: [Color], title: String, subtitle: String,
+         @ViewBuilder destination: @escaping () -> Destination) {
+        self.symbol = symbol
+        self.colors = colors
+        self.title = title
+        self.subtitle = subtitle
+        self.destination = destination
+    }
+
+    var body: some View {
+        NavigationLink {
+            destination()
+        } label: {
+            HubRowLabel(symbol: symbol, colors: colors, title: title, subtitle: subtitle)
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+struct HubSectionTitle: View {
+    let symbol: String
+    let title: String
+
+    var body: some View {
+        HStack(spacing: 10) {
+            Image(systemName: symbol)
+                .font(.system(size: 15, weight: .semibold))
+            Text(title)
+                .font(.system(size: 17, weight: .semibold, design: .rounded))
+        }
+        .foregroundStyle(.secondary)
+        .padding(.top, 14)
+        .padding(.horizontal, 4)
+    }
+}
+
+struct HubStatusRow: View {
+    let symbol: String
+    let ok: Bool
+    let title: String
+    let subtitle: String
+    var showChevron: Bool = false
+
+    var body: some View {
+        HStack(spacing: 14) {
+            ZStack {
+                Circle().fill((ok ? Color.green : Color.orange).opacity(0.18))
+                Image(systemName: symbol)
+                    .font(.system(size: 19, weight: .semibold))
+                    .foregroundStyle(ok ? Color.green : Color.orange)
+            }
+            .frame(width: 50, height: 50)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(title).font(.headline)
+                Text(subtitle)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.leading)
+            }
+            Spacer(minLength: 8)
+            if showChevron {
+                Image(systemName: "chevron.right")
+                    .font(.footnote.bold())
+                    .foregroundStyle(.tertiary)
+            } else {
+                Circle()
+                    .fill(ok ? Color.green : Color.orange)
+                    .frame(width: 9, height: 9)
+            }
+        }
+        .contentShape(Rectangle())
+    }
+}
+
+struct HubLogScreen: View {
+    @EnvironmentObject var vm: AppViewModel
+
+    var body: some View {
+        ScrollView {
+            CompactLogView(
+                title: "Activity Log (\(vm.log.count) lines)",
+                lines: vm.log,
+                onClear: { vm.log.removeAll() }
+            )
+            .padding(16)
+        }
+        .airScreen()
+        .navigationTitle("Системный журнал")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+struct HomeView: View {
+    @EnvironmentObject var vm: AppViewModel
+    @Binding var showThemes: Bool
+    @AppStorage(ThemeOption.storageKey) private var themeID: String = ThemeOption.defaultID
+    @State private var showRespringConfirm = false
+
+    init(showThemes: Binding<Bool>) {
+        _showThemes = showThemes
+    }
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 14) {
+                    header
+                    deviceCard
+
+                    HubSectionTitle(symbol: "network", title: "Сеть и сопряжение")
+                    networkCard
+
+                    HubSectionTitle(symbol: "sparkles", title: "Функции")
+                    HubLink(symbol: "creditcard.fill", colors: HubColors.blue,
+                            title: "Карты Wallet",
+                            subtitle: "Свои обложки для карт Apple Pay") { WalletCardsTab() }
+                    HubLink(symbol: "circle.grid.3x3.fill", colors: HubColors.teal,
+                            title: "Темы экрана пароля",
+                            subtitle: "Создавайте свой стиль кнопок код-пароля") { PasscodeThemeTab() }
+                    HubLink(symbol: "photo.stack.fill", colors: HubColors.green,
+                            title: "Анимированные обои",
+                            subtitle: "Импорт пакетов .tendies и сброс коллекций") { TendiesView() }
+
+                    HubSectionTitle(symbol: "arrow.triangle.2.circlepath", title: "Действия")
+                    Button {
+                        showRespringConfirm = true
+                    } label: {
+                        HubRowLabel(symbol: "arrow.clockwise", colors: HubColors.blue,
+                                    title: "Быстрый перезапуск (Respring)",
+                                    showChevron: false, titleColor: Theme.accent)
+                    }
+                    .buttonStyle(.plain)
+
+                    HubSectionTitle(symbol: "doc.text", title: "Диагностика")
+                    HubLink(symbol: "text.alignleft", colors: HubColors.green,
+                            title: "Системный журнал",
+                            subtitle: "Просмотр и экспорт логов работы приложения") { HubLogScreen() }
+                }
+                .padding(.horizontal, 18)
+                .padding(.bottom, 32)
+            }
+            .airScreen()
+            .toolbar(.hidden, for: .navigationBar)
+            .confirmationDialog("Выполнить Respring?",
+                                isPresented: $showRespringConfirm,
+                                titleVisibility: .visible) {
+                Button("Respring") { vm.respringDevice() }
+                Button("Отмена", role: .cancel) {}
+            }
+            .onAppear {
+                vm.refreshNetworkStatus()
+                vm.refreshPairingFile()
+            }
+            .refreshable {
+                vm.refreshNetworkStatus()
+                vm.refreshPairingFile()
+            }
+        }
+    }
+
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text("AirCard")
+                .font(.system(size: 46, weight: .heavy, design: .rounded))
+            Link(destination: URL(string: "https://t.me/mtech2027")!) {
+                HStack(spacing: 10) {
+                    Image(systemName: "paperplane.fill")
+                    Text("by Mtech").fontWeight(.semibold)
+                }
+                .foregroundStyle(Theme.onAccent)
+                .padding(.horizontal, 22)
+                .padding(.vertical, 12)
+                .background(
+                    Capsule().fill(
+                        LinearGradient(colors: [Theme.accent, Theme.accentDeep],
+                                       startPoint: .leading,
+                                       endPoint: .trailing)
+                    )
+                )
+                .shadow(color: Theme.accent.opacity(0.35), radius: 14, x: 0, y: 4)
+            }
+        }
+        .padding(.top, 28)
+        .padding(.horizontal, 4)
+    }
+
+    private var deviceCard: some View {
+        VStack(spacing: 0) {
+            HStack(spacing: 16) {
+                Image(systemName: "iphone")
+                    .font(.system(size: 64, weight: .thin))
+                    .foregroundStyle(
+                        LinearGradient(colors: [Theme.accent, Theme.accentDeep],
+                                       startPoint: .top,
+                                       endPoint: .bottom)
+                    )
+                    .frame(width: 84)
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(hubDeviceModel())
+                        .font(.title2.bold())
+                    Text("iOS \(UIDevice.current.systemVersion)")
+                        .font(.title3)
+                        .foregroundStyle(.secondary)
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text("AirLift").font(.footnote.bold())
+                        Text("iOS 18.0 – 27.2 beta 2").font(.caption)
+                    }
+                    .foregroundStyle(Theme.accent)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 7)
+                    .background(Capsule().fill(Theme.accent.opacity(0.16)))
+                }
+                Spacer(minLength: 0)
+            }
+            .padding(18)
+
+            Rectangle().fill(Theme.stroke).frame(height: 1).padding(.horizontal, 18)
+
+            Button {
+                showThemes = true
+            } label: {
+                HStack {
+                    Image(systemName: "paintpalette.fill")
+                        .foregroundStyle(Theme.accent)
+                    Text("Тема оформления")
+                        .font(.headline)
+                    Spacer()
+                    Text(ThemeOption.find(themeID).name)
+                        .foregroundStyle(.secondary)
+                    Image(systemName: "chevron.right")
+                        .font(.footnote.bold())
+                        .foregroundStyle(.tertiary)
+                }
+                .padding(.horizontal, 18)
+                .padding(.vertical, 15)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+        }
+        .hubCard()
+    }
+
+    private var networkCard: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HubStatusRow(symbol: "wifi",
+                         ok: vm.wifiUp,
+                         title: vm.wifiUp ? "Wi-Fi подключён" : "Wi-Fi не подключён",
+                         subtitle: vm.wifiUp ? "Беспроводной интерфейс доступен" : "Подключитесь к сети Wi-Fi")
+            HubStatusRow(symbol: vm.vpnUp ? "checkmark.shield.fill" : "exclamationmark.shield.fill",
+                         ok: vm.vpnUp,
+                         title: vm.vpnUp ? "Local Dev VPN активен" : "Local Dev VPN отключён",
+                         subtitle: vm.vpnUp ? "Туннель готов к работе" : "Включите подсеть 10.7.x.x")
+            if !vm.vpnUp {
+                Link(destination: URL(string: "localdevvpn://")!) {
+                    HStack(spacing: 10) {
+                        Image(systemName: "shield.lefthalf.filled")
+                        Text("Открыть LocalDevVPN").fontWeight(.semibold)
+                        Spacer()
+                        Image(systemName: "arrow.up.right")
+                    }
+                    .foregroundStyle(Color.orange)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 12)
+                    .background(
+                        RoundedRectangle(cornerRadius: 14, style: .continuous)
+                            .fill(Color.orange.opacity(0.18))
+                    )
+                }
+            }
+            NavigationLink {
+                PairingTab()
+            } label: {
+                HubStatusRow(symbol: "link",
+                             ok: vm.hasPairingFile,
+                             title: vm.hasPairingFile ? "Сопряжение активно" : "Нет сопряжения",
+                             subtitle: vm.hasPairingFile
+                                ? vm.pairingFileName
+                                : "Импортируйте файл или сопрягите на устройстве",
+                             showChevron: true)
+            }
+            .buttonStyle(.plain)
+        }
+        .padding(16)
+        .hubCard()
+    }
+}
+
+// MARK: - Theme picker
+
+struct ThemeSwatchCard: View {
+    let option: ThemeOption
+    let selected: Bool
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(spacing: -6) {
+                Circle().fill(option.accent).frame(width: 28, height: 28)
+                Circle().fill(option.accentDeep).frame(width: 28, height: 28)
+                Circle().fill(option.card)
+                    .frame(width: 28, height: 28)
+                    .overlay(Circle().stroke(Color.white.opacity(0.25), lineWidth: 1))
+            }
+            HStack {
+                Text(option.name)
+                    .font(.subheadline.bold())
+                    .foregroundStyle(Color.white)
+                Spacer()
+                if selected {
+                    Image(systemName: "checkmark.circle.fill")
+                        .foregroundStyle(option.accent)
+                }
+            }
+        }
+        .padding(14)
+        .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(option.bg))
+        .overlay(
+            RoundedRectangle(cornerRadius: 18, style: .continuous)
+                .stroke(selected ? option.accent : Color.white.opacity(0.12),
+                        lineWidth: selected ? 2 : 1)
+        )
+    }
+}
+
+struct ThemePickerSheet: View {
+    @AppStorage(ThemeOption.storageKey) private var themeID: String = ThemeOption.defaultID
+    @Environment(\.dismiss) private var dismiss
+
+    private let columns = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                LazyVGrid(columns: columns, spacing: 12) {
+                    ForEach(ThemeOption.all) { option in
+                        Button {
+                            themeID = option.id
+                        } label: {
+                            ThemeSwatchCard(option: option, selected: option.id == themeID)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+                .padding(16)
+            }
+            .airScreen()
+            .navigationTitle("Тема оформления")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Готово") { dismiss() }
+                }
+            }
+        }
+        .id(themeID)
+        .tint(Theme.accent)
+        .preferredColorScheme(.dark)
+        .presentationDetents([.medium, .large])
     }
 }
