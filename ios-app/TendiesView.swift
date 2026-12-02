@@ -61,8 +61,8 @@ struct TendiesView: View {
                         .frame(maxWidth: .infinity)
                         .frame(height: 48)
                     }
-                    .buttonStyle(.borderedProminent)
-                    .tint(.blue)
+                    .buttonStyle(AirPrimaryButtonStyle())
+                    .tint(Theme.accent)
                 } footer: {
                     if vm.posterBoardContainer.isEmpty {
                         Text("PosterBoard container will be auto-detected automatically on flash.")
@@ -158,8 +158,8 @@ struct TendiesView: View {
                                 .frame(maxWidth: .infinity)
                                 .frame(height: 48)
                             }
-                            .buttonStyle(.borderedProminent)
-                            .tint(.blue)
+                            .buttonStyle(AirPrimaryButtonStyle())
+                            .tint(Theme.accent)
                             .disabled(selectedCount == 0)
                         }
 
@@ -178,7 +178,7 @@ struct TendiesView: View {
                             .frame(maxWidth: .infinity)
                             .frame(height: 48)
                         }
-                        .buttonStyle(.borderedProminent)
+                        .buttonStyle(AirPrimaryButtonStyle())
                         .tint(.red)
                     }
                     .listRowInsets(EdgeInsets(top: 12, leading: 14, bottom: 12, trailing: 14))
@@ -200,6 +200,7 @@ struct TendiesView: View {
             .safeAreaInset(edge: .bottom) {
                 Color.clear.frame(height: 60)
             }
+            .airScreen()
             .navigationTitle("Wallpapers")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -269,7 +270,7 @@ struct TendieRowView: View {
                     .clipped()
             } else {
                 RoundedRectangle(cornerRadius: 6)
-                    .fill(Color(UIColor.tertiarySystemFill))
+                    .fill(Theme.fill)
                     .frame(width: 44, height: 60)
                     .overlay {
                         Image(systemName: item.posterType.systemIcon)
@@ -303,7 +304,7 @@ struct TendieRowView: View {
                 onInspect()
             } label: {
                 Image(systemName: "info.circle")
-                    .foregroundColor(.blue)
+                    .foregroundColor(Theme.accent)
                     .frame(width: 32, height: 32)
                     .contentShape(Rectangle())
             }
@@ -356,6 +357,7 @@ struct TendieDetailSheet: View {
                     }
                 }
             }
+            .airScreen()
             .navigationTitle(item.name)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

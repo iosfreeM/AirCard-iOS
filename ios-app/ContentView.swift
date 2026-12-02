@@ -61,10 +61,10 @@ struct CryptoDonationRow: View {
                         Text(isCopied ? "Copied!" : "Copy")
                     }
                     .font(.caption.bold())
-                    .foregroundStyle(isCopied ? .green : .blue)
+                    .foregroundStyle(isCopied ? Color.green : Theme.accent)
                     .padding(.horizontal, 10)
                     .padding(.vertical, 5)
-                    .background(isCopied ? Color.green.opacity(0.12) : Color.blue.opacity(0.12))
+                    .background(isCopied ? Color.green.opacity(0.12) : Theme.accent.opacity(0.12))
                     .clipShape(Capsule())
                 }
             }
@@ -76,7 +76,7 @@ struct CryptoDonationRow: View {
                 .textSelection(.enabled)
         }
         .padding(12)
-        .background(Color(uiColor: .secondarySystemBackground))
+        .background(Theme.card)
         .clipShape(RoundedRectangle(cornerRadius: 12))
     }
 }
@@ -120,8 +120,8 @@ struct DonateView: View {
                         .font(.caption.bold())
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 10)
-                        .background(Color.blue.opacity(0.12))
-                        .foregroundStyle(.blue)
+                        .background(Theme.accent.opacity(0.12))
+                        .foregroundStyle(Theme.accent)
                         .clipShape(RoundedRectangle(cornerRadius: 10))
                     }
 
@@ -140,7 +140,7 @@ struct DonateView: View {
                 }
             }
             .padding(14)
-            .background(Color(uiColor: .secondarySystemBackground))
+            .background(Theme.card)
             .clipShape(RoundedRectangle(cornerRadius: 14))
 
             // Payment Methods
@@ -170,7 +170,7 @@ struct DonateView: View {
                     .foregroundStyle(.white)
                     .background(
                         LinearGradient(
-                            colors: [Color.blue, Color(red: 0.05, green: 0.35, blue: 0.85)],
+                            colors: [Theme.accent, Theme.accentDeep],
                             startPoint: .leading,
                             endPoint: .trailing
                         )
@@ -248,7 +248,7 @@ struct SupportPopupSheet: View {
                                 .font(.headline)
                                 .frame(maxWidth: .infinity)
                                 .padding(.vertical, 14)
-                                .background(Color.blue)
+                                .background(Theme.accent)
                                 .foregroundStyle(.white)
                                 .clipShape(RoundedRectangle(cornerRadius: 14))
                         }
@@ -341,7 +341,7 @@ struct CreditsSheet: View {
             VStack(spacing: 8) {
                 Image(systemName: "creditcard.circle.fill")
                     .font(.system(size: 64))
-                    .foregroundStyle(.blue)
+                    .foregroundStyle(Theme.accent)
 
                 Text("AirCard-iOS")
                     .font(.title2.bold())
@@ -414,7 +414,7 @@ struct CreditsSheet: View {
                             }
                             .font(.caption.bold())
                         }
-                        .buttonStyle(.bordered)
+                        .buttonStyle(AirSecondaryButtonStyle())
                         .controlSize(.small)
 
                         Link(destination: URL(string: "https://x.com/mak5er")!) {
@@ -424,12 +424,12 @@ struct CreditsSheet: View {
                             }
                             .font(.caption.bold())
                         }
-                        .buttonStyle(.bordered)
+                        .buttonStyle(AirSecondaryButtonStyle())
                         .controlSize(.small)
                     }
                 }
                 .padding(14)
-                .background(Color(uiColor: .secondarySystemBackground))
+                .background(Theme.card)
                 .clipShape(RoundedRectangle(cornerRadius: 14))
 
                 // merybist (Base IPA Developer)
@@ -437,14 +437,14 @@ struct CreditsSheet: View {
                     HStack {
                         Label("Base IPA Developer", systemImage: "hammer.fill")
                             .font(.caption.bold().uppercaseSmallCaps())
-                            .foregroundStyle(.blue)
+                            .foregroundStyle(Theme.accent)
                         Spacer()
                         Text("Base")
                             .font(.system(size: 10, weight: .bold, design: .rounded))
                             .padding(.horizontal, 6)
                             .padding(.vertical, 2)
-                            .background(Color.blue.opacity(0.15))
-                            .foregroundStyle(.blue)
+                            .background(Theme.accent.opacity(0.15))
+                            .foregroundStyle(Theme.accent)
                             .clipShape(Capsule())
                     }
 
@@ -461,7 +461,7 @@ struct CreditsSheet: View {
                             }
                             .font(.caption.bold())
                         }
-                        .buttonStyle(.bordered)
+                        .buttonStyle(AirSecondaryButtonStyle())
                         .controlSize(.small)
 
                         Link(destination: URL(string: "https://x.com/merybist")!) {
@@ -471,12 +471,12 @@ struct CreditsSheet: View {
                             }
                             .font(.caption.bold())
                         }
-                        .buttonStyle(.bordered)
+                        .buttonStyle(AirSecondaryButtonStyle())
                         .controlSize(.small)
                     }
                 }
                 .padding(14)
-                .background(Color(uiColor: .secondarySystemBackground))
+                .background(Theme.card)
                 .clipShape(RoundedRectangle(cornerRadius: 14))
 
                 // Technology acknowledgments
@@ -525,7 +525,7 @@ struct CreditsSheet: View {
                     }
                 }
                 .padding(14)
-                .background(Color(uiColor: .tertiarySystemBackground))
+                .background(Theme.card2)
                 .clipShape(RoundedRectangle(cornerRadius: 14))
             }
             .padding(.horizontal)
@@ -560,15 +560,15 @@ struct PairingGuideSheet: View {
                         HStack(spacing: 8) {
                             Image(systemName: "app.badge.checkmark.fill")
                                 .font(.title3)
-                                .foregroundStyle(.blue)
+                                .foregroundStyle(Theme.accent)
                             Text("SideStore")
                                 .font(.headline.bold())
                             Spacer()
                             Text("Recommended")
                                 .font(.caption2.bold())
                                 .padding(.horizontal, 6).padding(.vertical, 2)
-                                .background(Color.blue.opacity(0.12))
-                                .foregroundStyle(.blue)
+                                .background(Theme.accent.opacity(0.12))
+                                .foregroundStyle(Theme.accent)
                                 .clipShape(Capsule())
                         }
 
@@ -584,12 +584,12 @@ struct PairingGuideSheet: View {
                                 .font(.caption.monospaced())
                                 .padding(8)
                                 .frame(maxWidth: .infinity, alignment: .leading)
-                                .background(Color(uiColor: .systemBackground))
+                                .background(Theme.bg)
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                     }
                     .padding(14)
-                    .background(Color(uiColor: .secondarySystemBackground))
+                    .background(Theme.card)
                     .clipShape(RoundedRectangle(cornerRadius: 14))
 
                     // LiveContainer Card
@@ -614,12 +614,12 @@ struct PairingGuideSheet: View {
                                 .font(.caption.monospaced())
                                 .padding(8)
                                 .frame(maxWidth: .infinity, alignment: .leading)
-                                .background(Color(uiColor: .systemBackground))
+                                .background(Theme.bg)
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                         }
                     }
                     .padding(14)
-                    .background(Color(uiColor: .secondarySystemBackground))
+                    .background(Theme.card)
                     .clipShape(RoundedRectangle(cornerRadius: 14))
 
                     // iLoader / Jitterbug / AltStore Card
@@ -637,7 +637,7 @@ struct PairingGuideSheet: View {
                             .foregroundStyle(.secondary)
                     }
                     .padding(14)
-                    .background(Color(uiColor: .secondarySystemBackground))
+                    .background(Theme.card)
                     .clipShape(RoundedRectangle(cornerRadius: 14))
 
                     // Direct Placement Card
@@ -658,7 +658,7 @@ struct PairingGuideSheet: View {
                             .font(.caption.monospaced())
                             .padding(8)
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .background(Color(uiColor: .systemBackground))
+                            .background(Theme.bg)
                             .clipShape(RoundedRectangle(cornerRadius: 8))
 
                         Text("It will immediately appear under 'Discovered in Documents' in AirCard-iOS.")
@@ -666,7 +666,7 @@ struct PairingGuideSheet: View {
                             .foregroundStyle(.secondary)
                     }
                     .padding(14)
-                    .background(Color(uiColor: .secondarySystemBackground))
+                    .background(Theme.card)
                     .clipShape(RoundedRectangle(cornerRadius: 14))
 
                     // Action Button
@@ -683,7 +683,7 @@ struct PairingGuideSheet: View {
                         .font(.headline)
                         .frame(height: 48)
                     }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(AirPrimaryButtonStyle())
                     .padding(.top, 4)
                 }
                 .padding()
@@ -745,10 +745,10 @@ struct CompactLogView: View {
                         Text(copied ? "Copied" : "Copy")
                             .font(.system(size: 11, weight: .bold))
                     }
-                    .foregroundStyle(copied ? .green : .blue)
+                    .foregroundStyle(copied ? Color.green : Theme.accent)
                     .padding(.horizontal, 9)
                     .padding(.vertical, 4)
-                    .background(Color(uiColor: .tertiarySystemFill))
+                    .background(Theme.fill)
                     .clipShape(Capsule())
                 }
                 .buttonStyle(.borderless)
@@ -770,7 +770,7 @@ struct CompactLogView: View {
                     .padding(8)
                 }
                 .frame(maxHeight: 180)
-                .background(Color(uiColor: .tertiarySystemBackground))
+                .background(Theme.card2)
                 .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                 .overlay(
                     RoundedRectangle(cornerRadius: 10, style: .continuous)
@@ -837,6 +837,8 @@ struct ContentView: View {
     @AppStorage("aircard.dont_show_support_on_launch") private var dontShowSupportOnLaunch: Bool = false
     @State private var showSupportPopup: Bool = false
 
+    init() { AirAppearance.apply() }
+
     var body: some View {
         TabView(selection: $vm.selectedTab) {
             PairingTab()
@@ -855,6 +857,8 @@ struct ContentView: View {
                 .tabItem { Label("Wallpapers", systemImage: "photo.stack.fill") }
                 .tag(AppTab.wallpapers)
         }
+        .tint(Theme.accent)
+        .preferredColorScheme(.dark)
         .alert("Notice", isPresented: Binding(
             get: { vm.errorMessage != nil },
             set: { if !$0 { vm.errorMessage = nil } }
@@ -915,17 +919,24 @@ struct PairingTab: View {
                 Section {
                     VStack(alignment: .leading, spacing: 6) {
                         HStack(spacing: 8) {
-                            Image(systemName: "creditcard.circle.fill")
-                                .font(.title2)
-                                .foregroundStyle(.blue)
+                            ZStack {
+                                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                    .fill(LinearGradient(colors: [Theme.accent, Theme.accentDeep],
+                                                         startPoint: .topLeading,
+                                                         endPoint: .bottomTrailing))
+                                    .frame(width: 40, height: 40)
+                                Image(systemName: "creditcard.fill")
+                                    .font(.system(size: 18, weight: .semibold))
+                                    .foregroundStyle(.white)
+                            }
                             Text("AirCard-iOS")
                                 .font(.title2.bold())
                             Spacer()
                             Text("iOS \(ProcessInfo.processInfo.operatingSystemVersion.majorVersion) · v1.3.2")
                                 .font(.caption.monospaced().bold())
                                 .padding(.horizontal, 8).padding(.vertical, 3)
-                                .background(Color.blue.opacity(0.12))
-                                .foregroundStyle(.blue)
+                                .background(Theme.accent.opacity(0.12))
+                                .foregroundStyle(Theme.accent)
                                 .clipShape(Capsule())
                         }
                         Text("Apply custom wallet card skins and passcode themes on-device. Supports iOS 18.0 – 27.2 beta 2 (iOS 27.2 beta 3+ patched).")
@@ -1021,7 +1032,7 @@ struct PairingTab: View {
                         } label: {
                             HStack(spacing: 8) {
                                 Image(systemName: "square.and.arrow.down.fill")
-                                    .foregroundStyle(.blue)
+                                    .foregroundStyle(Theme.accent)
                                 Text("Import Pairing File…")
                                     .font(.headline)
                                 Spacer()
@@ -1040,7 +1051,7 @@ struct PairingTab: View {
                                 Text("Where to find SideStore / LiveContainer pairing file?")
                             }
                             .font(.footnote)
-                            .foregroundStyle(.blue)
+                            .foregroundStyle(Theme.accent)
                         }
                         .buttonStyle(.plain)
 
@@ -1058,7 +1069,7 @@ struct PairingTab: View {
                             ForEach(vm.documentsPlistFiles, id: \.self) { filename in
                                 HStack {
                                     Image(systemName: "doc.text.fill")
-                                        .foregroundStyle(.blue)
+                                        .foregroundStyle(Theme.accent)
                                     Text(filename)
                                         .font(.caption.monospaced())
                                         .lineLimit(1)
@@ -1067,7 +1078,7 @@ struct PairingTab: View {
                                     Button("Use") {
                                         vm.selectPairingFile(filename: filename)
                                     }
-                                    .buttonStyle(.bordered)
+                                    .buttonStyle(AirSecondaryButtonStyle())
                                     .controlSize(.small)
                                 }
                             }
@@ -1106,7 +1117,7 @@ struct PairingTab: View {
                                                 Label("Copy", systemImage: "doc.on.doc")
                                                     .font(.caption.bold())
                                             }
-                                            .buttonStyle(.bordered)
+                                            .buttonStyle(AirSecondaryButtonStyle())
                                             .tint(.orange)
                                         }
 
@@ -1123,7 +1134,7 @@ struct PairingTab: View {
                                                 .bold()
                                                 .frame(maxWidth: .infinity, alignment: .center)
                                         }
-                                        .buttonStyle(.borderedProminent)
+                                        .buttonStyle(AirPrimaryButtonStyle())
                                         .tint(.orange)
                                     }
                                     .padding(14)
@@ -1144,7 +1155,7 @@ struct PairingTab: View {
                                     .frame(maxWidth: .infinity)
                                     .frame(height: 44)
                                 }
-                                .buttonStyle(.bordered)
+                                .buttonStyle(AirSecondaryButtonStyle())
                                 .tint(.red)
                             }
                         } else {
@@ -1175,7 +1186,7 @@ struct PairingTab: View {
                                     .frame(maxWidth: .infinity)
                                     .frame(height: 48)
                                 }
-                                .buttonStyle(.borderedProminent)
+                                .buttonStyle(AirPrimaryButtonStyle())
                             }
                             .listRowInsets(EdgeInsets(top: 12, leading: 14, bottom: 12, trailing: 14))
                         }
@@ -1195,6 +1206,7 @@ struct PairingTab: View {
             .safeAreaInset(edge: .bottom) {
                 Color.clear.frame(height: 60)
             }
+            .airScreen()
             .navigationTitle("AirCard-iOS")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -1305,7 +1317,7 @@ struct VPNStatusRow: View {
                     .autocorrectionDisabled()
                     .padding(.horizontal, 8)
                     .padding(.vertical, 4)
-                    .background(Color(uiColor: .tertiarySystemFill))
+                    .background(Theme.fill)
                     .clipShape(RoundedRectangle(cornerRadius: 6))
                     .frame(width: 120)
                 Spacer()
@@ -1315,7 +1327,7 @@ struct VPNStatusRow: View {
                     Image(systemName: "arrow.clockwise")
                         .font(.caption.bold())
                 }
-                .buttonStyle(.bordered)
+                .buttonStyle(AirSecondaryButtonStyle())
                 .controlSize(.mini)
             }
 
@@ -1387,8 +1399,8 @@ struct WalletCardView: View {
                                 .fill(
                                     LinearGradient(
                                         colors: [
-                                            Color(uiColor: .secondarySystemBackground),
-                                            Color(uiColor: .tertiarySystemBackground)
+                                            Theme.card,
+                                            Theme.card2
                                         ],
                                         startPoint: .topLeading,
                                         endPoint: .bottomTrailing
@@ -1420,7 +1432,7 @@ struct WalletCardView: View {
                             VStack(spacing: 8) {
                                 Image(systemName: "photo.badge.plus")
                                     .font(.system(size: 32))
-                                    .foregroundStyle(.blue)
+                                    .foregroundStyle(Theme.accent)
 
                                 Text("Assign Card Skin")
                                     .font(.subheadline.bold())
@@ -1459,8 +1471,8 @@ struct WalletCardView: View {
                                 .font(.system(size: 9, weight: .bold))
                                 .padding(.horizontal, 6)
                                 .padding(.vertical, 2)
-                                .background(Color.blue.opacity(0.12))
-                                .foregroundStyle(.blue)
+                                .background(Theme.accent.opacity(0.12))
+                                .foregroundStyle(Theme.accent)
                                 .clipShape(Capsule())
                         }
                     }
@@ -1519,11 +1531,11 @@ struct WalletCardView: View {
         .padding(14)
         .background(
             RoundedRectangle(cornerRadius: 20, style: .continuous)
-                .fill(Color(uiColor: .secondarySystemGroupedBackground))
+                .fill(Theme.card)
         )
         .overlay(
             RoundedRectangle(cornerRadius: 20, style: .continuous)
-                .stroke(card.isSelected ? Color.blue.opacity(0.35) : Color.clear, lineWidth: 1.5)
+                .stroke(card.isSelected ? Theme.accent.opacity(0.35) : Color.clear, lineWidth: 1.5)
         )
         .alert("Rename Card", isPresented: $isRenaming) {
             TextField("Card Name (e.g. Monobank)", text: $renameText)
@@ -1589,7 +1601,8 @@ struct WalletCardsTab: View {
             .safeAreaInset(edge: .bottom) {
                 Color.clear.frame(height: 60)
             }
-            .background(Color(uiColor: .systemGroupedBackground))
+            .background(AirBackground())
+            .airScreen()
             .navigationTitle("Wallet Cards (\(vm.cards.count))")
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
@@ -1601,7 +1614,7 @@ struct WalletCardsTab: View {
                             Text(vm.isScanningCards ? "Stop Scan" : "Scan Cards")
                         }
                         .font(.subheadline.bold())
-                        .foregroundStyle(vm.isScanningCards ? .red : .blue)
+                        .foregroundStyle(vm.isScanningCards ? .red : Theme.accent)
                     }
                     .transaction { $0.animation = nil }
                 }
@@ -1758,7 +1771,7 @@ struct WalletCardsTab: View {
                         ProgressView().scaleEffect(0.85)
                         Text("Live Scanner Active")
                             .font(.subheadline.bold())
-                            .foregroundStyle(.blue)
+                            .foregroundStyle(Theme.accent)
                     } else {
                         Image(systemName: "wave.3.left.circle")
                             .foregroundStyle(.secondary)
@@ -1772,7 +1785,7 @@ struct WalletCardsTab: View {
                             vm.stopCardScanning()
                         }
                         .font(.caption.bold())
-                        .buttonStyle(.borderedProminent)
+                        .buttonStyle(AirPrimaryButtonStyle())
                         .tint(.red)
                         .controlSize(.small)
                     }
@@ -1782,7 +1795,7 @@ struct WalletCardsTab: View {
                     .foregroundStyle(vm.scanStatusText.contains("stopped") || vm.scanStatusText.contains("error") ? .orange : .secondary)
             }
             .padding(14)
-            .background(vm.isScanningCards ? Color.blue.opacity(0.12) : Color(uiColor: .secondarySystemBackground))
+            .background(vm.isScanningCards ? Theme.accent.opacity(0.12) : Theme.card)
             .clipShape(RoundedRectangle(cornerRadius: 14))
             .padding(.horizontal)
             .transaction { $0.animation = nil }
@@ -1859,12 +1872,12 @@ struct WalletCardsTab: View {
             .padding(.horizontal, 4)
             .frame(minHeight: 28)
         }
-        .buttonStyle(.borderedProminent)
+        .buttonStyle(AirPrimaryButtonStyle())
         .tint({
             if case .done(let ok) = vm.cardFlashPhase, !ok {
                 return Color.orange
             }
-            return Color.blue
+            return Theme.accent
         }())
         .disabled(!vm.canFlashCards || vm.cardFlashPhase == .running)
         .animation(.easeInOut(duration: 0.2), value: vm.cardFlashPhase)
@@ -1874,7 +1887,7 @@ struct WalletCardsTab: View {
         VStack(spacing: 18) {
             Image(systemName: "creditcard.viewfinder")
                 .font(.system(size: 56))
-                .foregroundStyle(.blue.opacity(0.8))
+                .foregroundStyle(Theme.accent.opacity(0.8))
 
             Text("No Cards Detected Yet")
                 .font(.title3.bold())
@@ -1883,26 +1896,26 @@ struct WalletCardsTab: View {
                 HStack(alignment: .top, spacing: 10) {
                     Text("1.")
                         .bold()
-                        .foregroundStyle(.blue)
+                        .foregroundStyle(Theme.accent)
                     Text("Tap **Scan Cards** in the toolbar above.")
                 }
                 HStack(alignment: .top, spacing: 10) {
                     Text("2.")
                         .bold()
-                        .foregroundStyle(.blue)
+                        .foregroundStyle(Theme.accent)
                     Text("On this iPhone, **double-click the Side button** (Apple Pay), authenticate with **Face ID**, and **tap your card**.")
                 }
                 HStack(alignment: .top, spacing: 10) {
                     Text("3.")
                         .bold()
-                        .foregroundStyle(.blue)
+                        .foregroundStyle(Theme.accent)
                     Text("Your card will appear here automatically!")
                 }
             }
             .font(.subheadline)
             .foregroundStyle(.secondary)
             .padding(16)
-            .background(Color(uiColor: .secondarySystemGroupedBackground))
+            .background(Theme.card)
             .clipShape(RoundedRectangle(cornerRadius: 14))
             .padding(.horizontal, 24)
 
@@ -1920,8 +1933,8 @@ struct WalletCardsTab: View {
                     .frame(maxWidth: .infinity)
                     .frame(height: 48)
                 }
-                .buttonStyle(.borderedProminent)
-                .tint(vm.isScanningCards ? .red : .blue)
+                .buttonStyle(AirPrimaryButtonStyle())
+                .tint(vm.isScanningCards ? .red : Theme.accent)
                 .transaction { $0.animation = nil }
 
                 Button {
@@ -1937,7 +1950,7 @@ struct WalletCardsTab: View {
                     .frame(maxWidth: .infinity)
                     .frame(height: 48)
                 }
-                .buttonStyle(.bordered)
+                .buttonStyle(AirSecondaryButtonStyle())
                 .transaction { $0.animation = nil }
             }
             .padding(.horizontal, 24)
@@ -1971,6 +1984,7 @@ struct AddCardSheet: View {
                         .foregroundStyle(.secondary)
                 }
             }
+            .airScreen()
             .navigationTitle("Add Card")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -2026,6 +2040,7 @@ struct PasscodeThemeTab: View {
             .safeAreaInset(edge: .bottom) {
                 Color.clear.frame(height: 60)
             }
+            .airScreen()
             .navigationTitle("Passcode Theme")
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
@@ -2066,7 +2081,7 @@ struct ApplyThemeSection: View {
                             vm.loadPassthmFromDocuments(filename: file)
                         }
                         .font(.caption.bold())
-                        .buttonStyle(.borderedProminent)
+                        .buttonStyle(AirPrimaryButtonStyle())
                         .controlSize(.small)
                     }
                 }
@@ -2122,7 +2137,7 @@ struct ApplyThemeSection: View {
                     Label("Edit in Theme Creator", systemImage: "pencil")
                         .frame(maxWidth: .infinity, alignment: .center)
                 }
-                .buttonStyle(.bordered)
+                .buttonStyle(AirSecondaryButtonStyle())
             }
 
             PasscodeTargetSection()
@@ -2144,7 +2159,7 @@ struct ApplyThemeSection: View {
                         .frame(maxWidth: .infinity)
                         .frame(height: 48)
                     }
-                    .buttonStyle(.bordered)
+                    .buttonStyle(AirSecondaryButtonStyle())
                     .tint(.red)
                 }
                 .listRowInsets(EdgeInsets(top: 12, leading: 14, bottom: 12, trailing: 14))
@@ -2177,7 +2192,7 @@ struct ApplyThemeSection: View {
                 .frame(maxWidth: .infinity)
                 .frame(height: 48)
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(AirPrimaryButtonStyle())
             .tint(.orange)
             .disabled(!vm.canFlashPassthm)
         } else {
@@ -2194,7 +2209,7 @@ struct ApplyThemeSection: View {
                 .frame(maxWidth: .infinity)
                 .frame(height: 48)
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(AirPrimaryButtonStyle())
             .disabled(!vm.canFlashPassthm)
         }
     }
@@ -2210,7 +2225,7 @@ struct PasscodeTargetSection: View {
             VStack(alignment: .leading, spacing: 12) {
                 HStack(spacing: 8) {
                     Image(systemName: "bolt.badge.clock")
-                        .foregroundColor(.blue)
+                        .foregroundColor(Theme.accent)
                         .font(.headline)
                     Text("Flash & Language Target")
                         .font(.headline)
@@ -2347,7 +2362,7 @@ struct ThemeCreatorSection: View {
                         .frame(maxWidth: .infinity)
                         .frame(height: 48)
                     }
-                    .buttonStyle(.bordered)
+                    .buttonStyle(AirSecondaryButtonStyle())
 
                     Button(role: .destructive) {
                         vm.clearAllCreator()
@@ -2362,7 +2377,7 @@ struct ThemeCreatorSection: View {
                         .frame(maxWidth: .infinity)
                         .frame(height: 48)
                     }
-                    .buttonStyle(.bordered)
+                    .buttonStyle(AirSecondaryButtonStyle())
                     .tint(.red)
                 }
             }
@@ -2502,7 +2517,7 @@ struct ThemeCreatorSection: View {
                 HStack(spacing: 12) {
                     ZStack {
                         Circle()
-                            .fill(Color(uiColor: .secondarySystemBackground))
+                            .fill(Theme.card)
                             .frame(width: 44, height: 44)
                         if let img = vm.customKeys[btn.digit] {
                             Image(uiImage: img)
@@ -2539,7 +2554,7 @@ struct ThemeCreatorSection: View {
                         .buttonStyle(.borderless)
                     } else {
                         Image(systemName: "plus.circle.fill")
-                            .foregroundStyle(.blue)
+                            .foregroundStyle(Theme.accent)
                             .font(.title3)
                     }
                 }
@@ -2629,7 +2644,7 @@ struct ThemeCreatorSection: View {
                 .frame(maxWidth: .infinity)
                 .frame(height: 48)
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(AirPrimaryButtonStyle())
             .tint(.orange)
             .disabled(!vm.canFlashPassthm)
         } else {
@@ -2646,7 +2661,7 @@ struct ThemeCreatorSection: View {
                 .frame(maxWidth: .infinity)
                 .frame(height: 48)
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(AirPrimaryButtonStyle())
             .disabled(!vm.canFlashPassthm)
         }
     }
@@ -2836,5 +2851,126 @@ struct KeypadPreviewView: View {
             }
         }
         .frame(width: btnD, height: btnD)
+    }
+}
+
+
+// MARK: - Design system (dark + green)
+
+enum Theme {
+    static let bg = Color(red: 0.039, green: 0.043, blue: 0.047)
+    static let card = Color(red: 0.110, green: 0.110, blue: 0.118)
+    static let card2 = Color(red: 0.150, green: 0.152, blue: 0.162)
+    static let fill = Color.white.opacity(0.08)
+    static let stroke = Color.white.opacity(0.08)
+    static let accent = Color(red: 0.13, green: 0.77, blue: 0.43)
+    static let accentDeep = Color(red: 0.05, green: 0.52, blue: 0.30)
+}
+
+struct AirBackground: View {
+    var body: some View {
+        ZStack(alignment: .top) {
+            Theme.bg
+            LinearGradient(colors: [Theme.accent.opacity(0.16), Color.clear],
+                           startPoint: .top,
+                           endPoint: .bottom)
+                .frame(height: 320)
+        }
+        .ignoresSafeArea()
+    }
+}
+
+extension View {
+    func airScreen() -> some View {
+        self
+            .scrollContentBackground(.hidden)
+            .background(AirBackground())
+    }
+}
+
+struct AirPrimaryButtonStyle: ButtonStyle {
+    @Environment(\.controlSize) private var controlSize
+    @Environment(\.isEnabled) private var isEnabled
+
+    func makeBody(configuration: Configuration) -> some View {
+        let small = controlSize == .mini || controlSize == .small
+        return configuration.label
+            .font(small ? .caption.bold() : .subheadline.bold())
+            .foregroundStyle(Color.white)
+            .padding(.horizontal, small ? 10 : 16)
+            .padding(.vertical, small ? 6 : 11)
+            .background(
+                RoundedRectangle(cornerRadius: small ? 9 : 14, style: .continuous)
+                    .fill(.tint)
+            )
+            .opacity(isEnabled ? (configuration.isPressed ? 0.75 : 1.0) : 0.4)
+            .scaleEffect(configuration.isPressed ? 0.98 : 1.0)
+    }
+}
+
+struct AirSecondaryButtonStyle: ButtonStyle {
+    @Environment(\.controlSize) private var controlSize
+    @Environment(\.isEnabled) private var isEnabled
+
+    func makeBody(configuration: Configuration) -> some View {
+        let small = controlSize == .mini || controlSize == .small
+        return configuration.label
+            .font(small ? .caption.bold() : .subheadline.bold())
+            .foregroundStyle(.tint)
+            .padding(.horizontal, small ? 10 : 16)
+            .padding(.vertical, small ? 6 : 11)
+            .background(
+                RoundedRectangle(cornerRadius: small ? 9 : 14, style: .continuous)
+                    .fill(.tint)
+                    .opacity(0.16)
+            )
+            .opacity(isEnabled ? (configuration.isPressed ? 0.7 : 1.0) : 0.4)
+            .scaleEffect(configuration.isPressed ? 0.98 : 1.0)
+    }
+}
+
+enum AirAppearance {
+    static func apply() {
+        let accent = UIColor(red: 0.13, green: 0.77, blue: 0.43, alpha: 1)
+        let dim = UIColor.white.withAlphaComponent(0.45)
+
+        let tabBar = UITabBarAppearance()
+        tabBar.configureWithOpaqueBackground()
+        tabBar.backgroundColor = UIColor(red: 0.070, green: 0.074, blue: 0.080, alpha: 1)
+        tabBar.shadowColor = UIColor.white.withAlphaComponent(0.06)
+        let items = [tabBar.stackedLayoutAppearance,
+                     tabBar.inlineLayoutAppearance,
+                     tabBar.compactInlineLayoutAppearance]
+        for item in items {
+            item.selected.iconColor = accent
+            item.selected.titleTextAttributes = [.foregroundColor: accent]
+            item.normal.iconColor = dim
+            item.normal.titleTextAttributes = [.foregroundColor: dim]
+        }
+        UITabBar.appearance().standardAppearance = tabBar
+        UITabBar.appearance().scrollEdgeAppearance = tabBar
+
+        let base = UIFont.systemFont(ofSize: 32, weight: .heavy)
+        let large: UIFont
+        if let rounded = base.fontDescriptor.withDesign(.rounded) {
+            large = UIFont(descriptor: rounded, size: 32)
+        } else {
+            large = base
+        }
+
+        let standard = UINavigationBarAppearance()
+        standard.configureWithDefaultBackground()
+        standard.backgroundColor = UIColor(red: 0.039, green: 0.043, blue: 0.047, alpha: 0.85)
+        standard.titleTextAttributes = [.foregroundColor: UIColor.white]
+        standard.largeTitleTextAttributes = [.foregroundColor: UIColor.white, .font: large]
+
+        let edge = UINavigationBarAppearance()
+        edge.configureWithTransparentBackground()
+        edge.titleTextAttributes = [.foregroundColor: UIColor.white]
+        edge.largeTitleTextAttributes = [.foregroundColor: UIColor.white, .font: large]
+
+        UINavigationBar.appearance().standardAppearance = standard
+        UINavigationBar.appearance().compactAppearance = standard
+        UINavigationBar.appearance().scrollEdgeAppearance = edge
     }
 }
