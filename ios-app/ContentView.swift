@@ -38,9 +38,9 @@ struct CreditRow: View {
             HubTile(symbol: symbol, colors: colors)
             VStack(alignment: .leading, spacing: 3) {
                 HStack(spacing: 8) {
-                    Text(LocalizedStringKey(name)).font(.headline)
+                    Text(tk(name)).font(.headline)
                     if let badge = badge {
-                        Text(LocalizedStringKey(badge))
+                        Text(tk(badge))
                             .font(.caption2.bold())
                             .foregroundStyle(Theme.accent)
                             .padding(.horizontal, 7)
@@ -48,7 +48,7 @@ struct CreditRow: View {
                             .background(Capsule().fill(Theme.accent.opacity(0.16)))
                     }
                 }
-                Text(LocalizedStringKey(role))
+                Text(tk(role))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
@@ -67,9 +67,9 @@ struct CreditsSheet: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     VStack(alignment: .leading, spacing: 6) {
-                        Text("AirCard-iOS")
+                        Text(tk("AirCard-iOS"))
                             .font(.system(size: 30, weight: .heavy, design: .rounded))
-                        Text("Apple Wallet Skins & Passcode Themes (iOS 18.0 – 27.2 b2)")
+                        Text(tk("Apple Wallet Skins & Passcode Themes (iOS 18.0 – 27.2 b2)"))
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }
@@ -94,11 +94,11 @@ struct CreditsSheet: View {
                 .padding(.bottom, 24)
             }
             .airScreen()
-            .navigationTitle("Credits")
+            .navigationTitle(tk("Credits"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }
+                    Button(tk("Done")) { dismiss() }
                 }
             }
         }
@@ -117,9 +117,9 @@ struct PairingGuideSheet: View {
                 VStack(alignment: .leading, spacing: 18) {
                     // Header
                     VStack(alignment: .leading, spacing: 6) {
-                        Text("Where to find your pairing file")
+                        Text(tk("Where to find your pairing file"))
                             .font(.title2.bold())
-                        Text("AirCard-iOS can import pairing files exported by SideStore, LiveContainer, iLoader, or your computer.")
+                        Text(tk("AirCard-iOS can import pairing files exported by SideStore, LiveContainer, iLoader, or your computer."))
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }
@@ -130,10 +130,10 @@ struct PairingGuideSheet: View {
                             Image(systemName: "app.badge.checkmark.fill")
                                 .font(.title3)
                                 .foregroundStyle(Theme.accent)
-                            Text("SideStore")
+                            Text(tk("SideStore"))
                                 .font(.headline.bold())
                             Spacer()
-                            Text("Recommended")
+                            Text(tk("Recommended"))
                                 .font(.caption2.bold())
                                 .padding(.horizontal, 6).padding(.vertical, 2)
                                 .background(Theme.accent.opacity(0.12))
@@ -141,15 +141,15 @@ struct PairingGuideSheet: View {
                                 .clipShape(Capsule())
                         }
 
-                        Text("SideStore automatically creates a pairing file during setup. You can pick it directly in the Files app:")
+                        Text(tk("SideStore automatically creates a pairing file during setup. You can pick it directly in the Files app:"))
                             .font(.footnote)
                             .foregroundStyle(.secondary)
 
                         VStack(alignment: .leading, spacing: 4) {
-                            Text("Path in Files app:")
+                            Text(tk("Path in Files app:"))
                                 .font(.caption2.bold())
                                 .foregroundStyle(.secondary)
-                            Text("On My iPhone › SideStore › ALTPairingFile.mobiledevicepairing")
+                            Text(tk("On My iPhone › SideStore › ALTPairingFile.mobiledevicepairing"))
                                 .font(.caption.monospaced())
                                 .padding(8)
                                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -167,19 +167,19 @@ struct PairingGuideSheet: View {
                             Image(systemName: "shippingbox.fill")
                                 .font(.title3)
                                 .foregroundStyle(.purple)
-                            Text("LiveContainer (SideStore inside)")
+                            Text(tk("LiveContainer (SideStore inside)"))
                                 .font(.headline.bold())
                         }
 
-                        Text("If you run SideStore inside LiveContainer, the pairing file is stored inside LiveContainer's app storage:")
+                        Text(tk("If you run SideStore inside LiveContainer, the pairing file is stored inside LiveContainer's app storage:"))
                             .font(.footnote)
                             .foregroundStyle(.secondary)
 
                         VStack(alignment: .leading, spacing: 4) {
-                            Text("Path in Files app:")
+                            Text(tk("Path in Files app:"))
                                 .font(.caption2.bold())
                                 .foregroundStyle(.secondary)
-                            Text("On My iPhone › LiveContainer › SideStore › Documents › ALTPairingFile.mobiledevicepairing")
+                            Text(tk("On My iPhone › LiveContainer › SideStore › Documents › ALTPairingFile.mobiledevicepairing"))
                                 .font(.caption.monospaced())
                                 .padding(8)
                                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -197,11 +197,11 @@ struct PairingGuideSheet: View {
                             Image(systemName: "arrow.down.doc.fill")
                                 .font(.title3)
                                 .foregroundStyle(.orange)
-                            Text("iLoader / Jitterbug / AltStore")
+                            Text(tk("iLoader / Jitterbug / AltStore"))
                                 .font(.headline.bold())
                         }
 
-                        Text("• In iLoader: Settings › Export Pairing File › save to Files.\n• In Jitterbug: Export your <UDID>.mobiledevicepairing.\n• On PC/Mac: Run jitterbugpair or export from SideServer / AltServer, then AirDrop to your iPhone.")
+                        Text(tk("• In iLoader: Settings › Export Pairing File › save to Files.\n• In Jitterbug: Export your <UDID>.mobiledevicepairing.\n• On PC/Mac: Run jitterbugpair or export from SideServer / AltServer, then AirDrop to your iPhone."))
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                     }
@@ -215,22 +215,22 @@ struct PairingGuideSheet: View {
                             Image(systemName: "folder.fill")
                                 .font(.title3)
                                 .foregroundStyle(.green)
-                            Text("Manual Drop in Files App")
+                            Text(tk("Manual Drop in Files App"))
                                 .font(.headline.bold())
                         }
 
-                        Text("You can also copy any .mobiledevicepairing or .plist file directly into:")
+                        Text(tk("You can also copy any .mobiledevicepairing or .plist file directly into:"))
                             .font(.footnote)
                             .foregroundStyle(.secondary)
 
-                        Text("Files app › On My iPhone › AirCard-iOS")
+                        Text(tk("Files app › On My iPhone › AirCard-iOS"))
                             .font(.caption.monospaced())
                             .padding(8)
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .background(Theme.bg)
                             .clipShape(RoundedRectangle(cornerRadius: 8))
 
-                        Text("It will immediately appear under 'Discovered in Documents' in AirCard-iOS.")
+                        Text(tk("It will immediately appear under 'Discovered in Documents' in AirCard-iOS."))
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
@@ -246,7 +246,7 @@ struct PairingGuideSheet: View {
                         HStack {
                             Spacer()
                             Image(systemName: "square.and.arrow.down.fill")
-                            Text("Import Pairing File Now")
+                            Text(tk("Import Pairing File Now"))
                             Spacer()
                         }
                         .font(.headline)
@@ -257,11 +257,11 @@ struct PairingGuideSheet: View {
                 }
                 .padding()
             }
-            .navigationTitle("Pairing Guide")
+            .navigationTitle(tk("Pairing Guide"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
-                    Button("Done") { dismiss() }.bold()
+                    Button(tk("Done")) { dismiss() }.bold()
                 }
             }
         }
@@ -311,7 +311,7 @@ struct CompactLogView: View {
                     HStack(spacing: 4) {
                         Image(systemName: copied ? "checkmark" : "doc.on.doc")
                             .font(.system(size: 11, weight: .bold))
-                        Text(LocalizedStringKey(copied ? "Copied" : "Copy"))
+                        Text(tk(copied ? "Copied" : "Copy"))
                             .font(.system(size: 11, weight: .bold))
                     }
                     .foregroundStyle(copied ? Color.green : Theme.accent)
@@ -416,16 +416,16 @@ struct ContentView: View {
         .preferredColorScheme(.dark)
         .environment(\.locale, Locale(identifier: lang))
         .sheet(isPresented: $showThemes) { ThemePickerSheet() }
-        .alert("Notice", isPresented: Binding(
+        .alert(tk("Notice"), isPresented: Binding(
             get: { vm.errorMessage != nil },
             set: { if !$0 { vm.errorMessage = nil } }
         )) {
-            Button("OK") { vm.errorMessage = nil }
+            Button(tk("OK")) { vm.errorMessage = nil }
         } message: {
             Text(vm.errorMessage ?? "")
         }
-        .alert("Success! 🎉", isPresented: $vm.showSuccessAlert) {
-            Button("OK") {}
+        .alert(tk("Success! 🎉"), isPresented: $vm.showSuccessAlert) {
+            Button(tk("OK")) {}
         } message: {
             Text(vm.successAlertMessage)
         }
@@ -478,7 +478,7 @@ struct PairingTab: View {
                                     .font(.system(size: 18, weight: .semibold))
                                     .foregroundStyle(.white)
                             }
-                            Text("AirCard-iOS")
+                            Text(tk("AirCard-iOS"))
                                 .font(.title2.bold())
                             Spacer()
                             Text("iOS \(ProcessInfo.processInfo.operatingSystemVersion.majorVersion) · v1.3.2")
@@ -488,7 +488,7 @@ struct PairingTab: View {
                                 .foregroundStyle(Theme.accent)
                                 .clipShape(Capsule())
                         }
-                        Text("Apply custom wallet card skins and passcode themes on-device. Supports iOS 18.0 – 27.2 beta 2 (iOS 27.2 beta 3+ patched).")
+                        Text(tk("Apply custom wallet card skins and passcode themes on-device. Supports iOS 18.0 – 27.2 beta 2 (iOS 27.2 beta 3+ patched)."))
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
 
@@ -496,7 +496,7 @@ struct PairingTab: View {
                             HStack(alignment: .top, spacing: 8) {
                                 Image(systemName: "exclamationmark.triangle.fill")
                                     .foregroundStyle(.orange)
-                                Text("iOS 27.2 beta 3 or newer detected: Apple patched the AirTraffic exploit on this version. Operations will likely fail.")
+                                Text(tk("iOS 27.2 beta 3 or newer detected: Apple patched the AirTraffic exploit on this version. Operations will likely fail."))
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
                             }
@@ -507,17 +507,17 @@ struct PairingTab: View {
                 }
 
                 // Network / VPN Status
-                Section("Network") {
+                Section(tk("Network")) {
                     VPNStatusRow(vm: vm)
                 }
 
                 // Pairing Status
-                Section("Active Pairing") {
+                Section(tk("Active Pairing")) {
                     HStack(spacing: 10) {
                         if vm.hasPairingFile {
                             Image(systemName: "checkmark.seal.fill").foregroundStyle(.green)
                             VStack(alignment: .leading, spacing: 2) {
-                                Text("Ready to exploit ✅")
+                                Text(tk("Ready to exploit ✅"))
                                     .font(.subheadline.bold())
                                 Text("\(vm.pairingFileName) (\(vm.pairingFileSizeString))")
                                     .font(.caption.monospaced())
@@ -526,9 +526,9 @@ struct PairingTab: View {
                         } else {
                             Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
                             VStack(alignment: .leading, spacing: 2) {
-                                Text("Not Paired")
+                                Text(tk("Not Paired"))
                                     .font(.subheadline.bold())
-                                Text(LocalizedStringKey(isIOS27OrNewer
+                                Text(tk(isIOS27OrNewer
                                      ? "Pair on this iPhone below or import a pairing file."
                                      : "Import a pairing file from SideStore, iLoader, or PC below."))
                                     .font(.caption)
@@ -554,7 +554,7 @@ struct PairingTab: View {
                             HStack {
                                 Spacer()
                                 Image(systemName: "trash.fill")
-                                Text("Delete Pairing File")
+                                Text(tk("Delete Pairing File"))
                                 Spacer()
                             }
                             .font(.subheadline.bold())
@@ -562,19 +562,18 @@ struct PairingTab: View {
                         }
                     }
                 }
-                .confirmationDialog(
-                    "Delete pairing session?",
+                .confirmationDialog(tk("Delete pairing session?"),
                     isPresented: $showDeleteConfirm,
                     titleVisibility: .visible
                 ) {
-                    Button("Delete Pairing", role: .destructive) { vm.deletePairingFile() }
-                    Button("Cancel", role: .cancel) {}
+                    Button(tk("Delete Pairing"), role: .destructive) { vm.deletePairingFile() }
+                    Button(tk("Cancel"), role: .cancel) {}
                 } message: {
-                    Text("The active pairing credentials will be removed so you can re-pair or import another file.")
+                    Text(tk("The active pairing credentials will be removed so you can re-pair or import another file."))
                 }
 
                 // Pairing File Import (SideStore / iLoader / PC)
-                Section("Pairing File") {
+                Section(tk("Pairing File")) {
                     VStack(alignment: .leading, spacing: 8) {
                         Button {
                             showFilePicker = true
@@ -582,7 +581,7 @@ struct PairingTab: View {
                             HStack(spacing: 8) {
                                 Image(systemName: "square.and.arrow.down.fill")
                                     .foregroundStyle(Theme.accent)
-                                Text("Import Pairing File…")
+                                Text(tk("Import Pairing File…"))
                                     .font(.headline)
                                 Spacer()
                                 Image(systemName: "chevron.right")
@@ -597,21 +596,21 @@ struct PairingTab: View {
                         } label: {
                             HStack(spacing: 6) {
                                 Image(systemName: "questionmark.circle")
-                                Text("Where to find SideStore / LiveContainer pairing file?")
+                                Text(tk("Where to find SideStore / LiveContainer pairing file?"))
                             }
                             .font(.footnote)
                             .foregroundStyle(Theme.accent)
                         }
                         .buttonStyle(.plain)
 
-                        Text("Supports .mobiledevicepairing, .plist, or .mobilepair exported from SideStore, iLoader, AltStore, Jitterbug, or Mac/PC.")
+                        Text(tk("Supports .mobiledevicepairing, .plist, or .mobilepair exported from SideStore, iLoader, AltStore, Jitterbug, or Mac/PC."))
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
 
                     if !vm.documentsPlistFiles.isEmpty {
                         VStack(alignment: .leading, spacing: 8) {
-                            Text("Discovered in Documents:")
+                            Text(tk("Discovered in Documents:"))
                                 .font(.caption.bold())
                                 .foregroundStyle(.secondary)
 
@@ -624,7 +623,7 @@ struct PairingTab: View {
                                         .lineLimit(1)
                                         .truncationMode(.middle)
                                     Spacer()
-                                    Button("Use") {
+                                    Button(tk("Use")) {
                                         vm.selectPairingFile(filename: filename)
                                     }
                                     .buttonStyle(AirSecondaryButtonStyle())
@@ -638,7 +637,7 @@ struct PairingTab: View {
 
                 // On-Device Pairing Section (shown ONLY on iOS 27+)
                 if isIOS27OrNewer {
-                    Section("Pair on This iPhone") {
+                    Section(tk("Pair on This iPhone")) {
                         if vm.pairingPhase == .pairing {
                             VStack(alignment: .leading, spacing: 12) {
                                 HStack(spacing: 8) {
@@ -650,7 +649,7 @@ struct PairingTab: View {
 
                                 if let pin = vm.pairingPIN {
                                     VStack(alignment: .leading, spacing: 12) {
-                                        Text("ENTER THIS PIN ON THIS IPHONE:")
+                                        Text(tk("ENTER THIS PIN ON THIS IPHONE:"))
                                             .font(.caption2.bold().uppercaseSmallCaps())
                                             .foregroundStyle(.secondary)
 
@@ -663,14 +662,14 @@ struct PairingTab: View {
                                                 UIPasteboard.general.string = pin
                                                 UIImpactFeedbackGenerator(style: .medium).impactOccurred()
                                             } label: {
-                                                Label("Copy", systemImage: "doc.on.doc")
+                                                Label(tk("Copy"), systemImage: "doc.on.doc")
                                                     .font(.caption.bold())
                                             }
                                             .buttonStyle(AirSecondaryButtonStyle())
                                             .tint(.orange)
                                         }
 
-                                        Text("Settings › Privacy & Security › Developer Mode › Pair with AirCard-iOS")
+                                        Text(tk("Settings › Privacy & Security › Developer Mode › Pair with AirCard-iOS"))
                                             .font(.footnote.weight(.semibold))
                                             .foregroundStyle(.primary)
 
@@ -679,7 +678,7 @@ struct PairingTab: View {
                                                 UIApplication.shared.open(url)
                                             }
                                         } label: {
-                                            Label("Open Settings App Now", systemImage: "arrow.up.forward.app")
+                                            Label(tk("Open Settings App Now"), systemImage: "arrow.up.forward.app")
                                                 .bold()
                                                 .frame(maxWidth: .infinity, alignment: .center)
                                         }
@@ -697,7 +696,7 @@ struct PairingTab: View {
                                     HStack(spacing: 8) {
                                         Spacer()
                                         Image(systemName: "xmark")
-                                        Text("Cancel Pairing")
+                                        Text(tk("Cancel Pairing"))
                                         Spacer()
                                     }
                                     .font(.headline)
@@ -728,7 +727,7 @@ struct PairingTab: View {
                                         Spacer()
                                         Image(systemName: "antenna.radiowaves.left.and.right")
                                             .font(.body.weight(.semibold))
-                                        Text(LocalizedStringKey(vm.hasPairingFile ? "Re-Pair This iPhone" : "Pair This iPhone"))
+                                        Text(tk(vm.hasPairingFile ? "Re-Pair This iPhone" : "Pair This iPhone"))
                                             .font(.headline)
                                         Spacer()
                                     }
@@ -753,7 +752,7 @@ struct PairingTab: View {
                 }
             }
             .airScreen()
-            .navigationTitle("AirCard-iOS")
+            .navigationTitle(tk("AirCard-iOS"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
@@ -763,7 +762,7 @@ struct PairingTab: View {
                         HStack(spacing: 4) {
                             Image(systemName: "heart.fill")
                                 .font(.caption)
-                            Text("Credits")
+                            Text(tk("Credits"))
                                 .font(.caption.bold())
                         }
                         .foregroundStyle(.pink)
@@ -822,9 +821,9 @@ struct VPNStatusRow: View {
                     .font(.title3)
                     .foregroundStyle(vm.vpnUp ? .green : .orange)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(LocalizedStringKey(vm.vpnUp ? "Loopback VPN Active" : "Loopback VPN Not Detected"))
+                    Text(tk(vm.vpnUp ? "Loopback VPN Active" : "Loopback VPN Not Detected"))
                         .font(.subheadline.bold())
-                    Text(LocalizedStringKey(vm.vpnUp
+                    Text(tk(vm.vpnUp
                          ? "RSD tunnel ready — exploit will connect."
                          : "Connect LocalDevVPN before running flashes."))
                         .font(.caption)
@@ -834,17 +833,17 @@ struct VPNStatusRow: View {
 
             if !vm.vpnUp {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("Setup LocalDevVPN:")
+                    Text(tk("Setup LocalDevVPN:"))
                         .font(.caption.bold())
                     ForEach([
                         "1. Open LocalDevVPN app and tap Connect.",
                         "2. Return to AirCard-iOS — status indicator turns green."
                     ], id: \.self) { step in
-                        Text(LocalizedStringKey(step))
+                        Text(tk(step))
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
-                    Link("Launch LocalDevVPN",
+                    Link(tk("Launch LocalDevVPN"),
                          destination: URL(string: "localdevvpn://")!)
                         .font(.caption.bold())
                 }
@@ -854,10 +853,10 @@ struct VPNStatusRow: View {
             }
 
             HStack(spacing: 8) {
-                Text("Device IP:")
+                Text(tk("Device IP:"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                TextField("10.7.0.1", text: $vm.deviceIP)
+                TextField(tk("10.7.0.1"), text: $vm.deviceIP)
                     .font(.caption.monospaced())
                     .keyboardType(.decimalPad)
                     .autocorrectionDisabled()
@@ -980,11 +979,11 @@ struct WalletCardView: View {
                                     .font(.system(size: 32))
                                     .foregroundStyle(Theme.accent)
 
-                                Text("Assign Card Skin")
+                                Text(tk("Assign Card Skin"))
                                     .font(.subheadline.bold())
                                     .foregroundStyle(.primary)
 
-                                Text("Tap to choose photo")
+                                Text(tk("Tap to choose photo"))
                                     .font(.caption2)
                                     .foregroundStyle(.secondary)
                             }
@@ -1000,7 +999,7 @@ struct WalletCardView: View {
 
             // Card Controls & Meta Bar
             HStack(spacing: 8) {
-                Toggle("", isOn: Binding(
+                Toggle(tk(""), isOn: Binding(
                     get: { card.isSelected },
                     set: { onToggleSelected($0) }
                 ))
@@ -1083,14 +1082,14 @@ struct WalletCardView: View {
             RoundedRectangle(cornerRadius: 20, style: .continuous)
                 .stroke(card.isSelected ? Theme.accent.opacity(0.35) : Color.clear, lineWidth: 1.5)
         )
-        .alert("Rename Card", isPresented: $isRenaming) {
-            TextField("Card Name (e.g. Monobank)", text: $renameText)
-            Button("Save") {
+        .alert(tk("Rename Card"), isPresented: $isRenaming) {
+            TextField(tk("Card Name (e.g. Monobank)"), text: $renameText)
+            Button(tk("Save")) {
                 onRename?(renameText)
             }
-            Button("Cancel", role: .cancel) {}
+            Button(tk("Cancel"), role: .cancel) {}
         } message: {
-            Text("Enter a custom display name or bank name for this card.")
+            Text(tk("Enter a custom display name or bank name for this card."))
         }
     }
 }
@@ -1154,7 +1153,7 @@ struct WalletCardsTab: View {
                     } label: {
                         HStack(spacing: 4) {
                             Image(systemName: vm.isScanningCards ? "stop.circle.fill" : "wave.3.left.circle")
-                            Text(LocalizedStringKey(vm.isScanningCards ? "Stop Scan" : "Scan Cards"))
+                            Text(tk(vm.isScanningCards ? "Stop Scan" : "Scan Cards"))
                         }
                         .font(.subheadline.bold())
                         .foregroundStyle(vm.isScanningCards ? .red : Theme.accent)
@@ -1166,14 +1165,14 @@ struct WalletCardsTab: View {
                         Button {
                             showAddSheet = true
                         } label: {
-                            Label("Add Card Manually", systemImage: "plus")
+                            Label(tk("Add Card Manually"), systemImage: "plus")
                         }
                         if !vm.cards.isEmpty {
                             Button {
                                 activePicker = .bulkAll
                                 showSourceDialog = true
                             } label: {
-                                Label("Set Skin for All Cards...", systemImage: "photo.on.rectangle.angled")
+                                Label(tk("Set Skin for All Cards..."), systemImage: "photo.on.rectangle.angled")
                             }
 
                             Divider()
@@ -1181,13 +1180,13 @@ struct WalletCardsTab: View {
                             Button {
                                 vm.selectAllCards(true)
                             } label: {
-                                Label("Select All", systemImage: "checkmark.circle")
+                                Label(tk("Select All"), systemImage: "checkmark.circle")
                             }
 
                             Button {
                                 vm.selectAllCards(false)
                             } label: {
-                                Label("Deselect All", systemImage: "circle")
+                                Label(tk("Deselect All"), systemImage: "circle")
                             }
 
                             Divider()
@@ -1197,7 +1196,7 @@ struct WalletCardsTab: View {
                                     vm.clearAllCards()
                                 }
                             } label: {
-                                Label("Clear All Cards", systemImage: "trash")
+                                Label(tk("Clear All Cards"), systemImage: "trash")
                             }
 
                             Divider()
@@ -1205,7 +1204,7 @@ struct WalletCardsTab: View {
                             Button {
                                 showCredits = true
                             } label: {
-                                Label("Credits", systemImage: "heart.fill")
+                                Label(tk("Credits"), systemImage: "heart.fill")
                             }
                         }
                     } label: {
@@ -1228,18 +1227,18 @@ struct WalletCardsTab: View {
                     showAddSheet = false
                 }
             }
-            .confirmationDialog("Choose Image Source", isPresented: $showSourceDialog, titleVisibility: .visible) {
+            .confirmationDialog(tk("Choose Image Source"), isPresented: $showSourceDialog, titleVisibility: .visible) {
                 Button {
                     isPhotosPickerPresented = true
                 } label: {
-                    Label("Photo Library", systemImage: "photo.on.rectangle")
+                    Label(tk("Photo Library"), systemImage: "photo.on.rectangle")
                 }
                 Button {
                     isDocumentPickerPresented = true
                 } label: {
-                    Label("Choose from Files…", systemImage: "folder")
+                    Label(tk("Choose from Files…"), systemImage: "folder")
                 }
-                Button("Cancel", role: .cancel) {
+                Button(tk("Cancel"), role: .cancel) {
                     activePicker = nil
                 }
             }
@@ -1275,10 +1274,10 @@ struct WalletCardsTab: View {
                     activePicker = nil
                 }
             }
-            .alert("Couldn't Load Photo", isPresented: $photoLoadFailed) {
-                Button("OK", role: .cancel) { }
+            .alert(tk("Couldn't Load Photo"), isPresented: $photoLoadFailed) {
+                Button(tk("OK"), role: .cancel) { }
             } message: {
-                Text("Choose another image or try downloading the photo to your iPhone first.")
+                Text(tk("Choose another image or try downloading the photo to your iPhone first."))
             }
         }
     }
@@ -1312,19 +1311,19 @@ struct WalletCardsTab: View {
                 HStack {
                     if vm.isScanningCards {
                         ProgressView().scaleEffect(0.85)
-                        Text("Live Scanner Active")
+                        Text(tk("Live Scanner Active"))
                             .font(.subheadline.bold())
                             .foregroundStyle(Theme.accent)
                     } else {
                         Image(systemName: "wave.3.left.circle")
                             .foregroundStyle(.secondary)
-                        Text("Scanner Status")
+                        Text(tk("Scanner Status"))
                             .font(.subheadline.bold())
                             .foregroundStyle(.secondary)
                     }
                     Spacer()
                     if vm.isScanningCards {
-                        Button("Stop") {
+                        Button(tk("Stop")) {
                             vm.stopCardScanning()
                         }
                         .font(.caption.bold())
@@ -1398,17 +1397,17 @@ struct WalletCardsTab: View {
                     ProgressView()
                         .progressViewStyle(CircularProgressViewStyle(tint: .white))
                         .scaleEffect(0.75)
-                    Text("Flashing…")
+                    Text(tk("Flashing…"))
                         .font(.system(size: 13, weight: .semibold))
                 } else if case .done(let ok) = vm.cardFlashPhase, !ok {
                     Image(systemName: "arrow.clockwise")
                         .font(.system(size: 12, weight: .semibold))
-                    Text("Retry")
+                    Text(tk("Retry"))
                         .font(.system(size: 13, weight: .semibold))
                 } else {
                     Image(systemName: "bolt.fill")
                         .font(.system(size: 12, weight: .semibold))
-                    Text("Flash")
+                    Text(tk("Flash"))
                         .font(.system(size: 13, weight: .semibold))
                 }
             }
@@ -1432,27 +1431,27 @@ struct WalletCardsTab: View {
                 .font(.system(size: 56))
                 .foregroundStyle(Theme.accent.opacity(0.8))
 
-            Text("No Cards Detected Yet")
+            Text(tk("No Cards Detected Yet"))
                 .font(.title3.bold())
 
             VStack(alignment: .leading, spacing: 10) {
                 HStack(alignment: .top, spacing: 10) {
-                    Text("1.")
+                    Text(tk("1."))
                         .bold()
                         .foregroundStyle(Theme.accent)
-                    Text("Tap **Scan Cards** in the toolbar above.")
+                    Text(tk("Tap **Scan Cards** in the toolbar above."))
                 }
                 HStack(alignment: .top, spacing: 10) {
-                    Text("2.")
+                    Text(tk("2."))
                         .bold()
                         .foregroundStyle(Theme.accent)
-                    Text("On this iPhone, **double-click the Side button** (Apple Pay), authenticate with **Face ID**, and **tap your card**.")
+                    Text(tk("On this iPhone, **double-click the Side button** (Apple Pay), authenticate with **Face ID**, and **tap your card**."))
                 }
                 HStack(alignment: .top, spacing: 10) {
-                    Text("3.")
+                    Text(tk("3."))
                         .bold()
                         .foregroundStyle(Theme.accent)
-                    Text("Your card will appear here automatically!")
+                    Text(tk("Your card will appear here automatically!"))
                 }
             }
             .font(.subheadline)
@@ -1469,7 +1468,7 @@ struct WalletCardsTab: View {
                     HStack(spacing: 6) {
                         Spacer()
                         Image(systemName: vm.isScanningCards ? "stop.circle.fill" : "wave.3.left.circle")
-                        Text(LocalizedStringKey(vm.isScanningCards ? "Stop Scan" : "Scan Cards"))
+                        Text(tk(vm.isScanningCards ? "Stop Scan" : "Scan Cards"))
                         Spacer()
                     }
                     .font(.headline)
@@ -1486,7 +1485,7 @@ struct WalletCardsTab: View {
                     HStack(spacing: 6) {
                         Spacer()
                         Image(systemName: "plus")
-                        Text("Add Manually")
+                        Text(tk("Add Manually"))
                         Spacer()
                     }
                     .font(.headline)
@@ -1514,28 +1513,28 @@ struct AddCardSheet: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section("Card Hash") {
-                    TextField("Paste card hash (e.g. M6nDwZrkYbFl…)", text: $hashText, axis: .vertical)
+                Section(tk("Card Hash")) {
+                    TextField(tk("Paste card hash (e.g. M6nDwZrkYbFl…)"), text: $hashText, axis: .vertical)
                         .font(.system(.body, design: .monospaced))
                         .autocorrectionDisabled()
                         .textInputAutocapitalization(.never)
                         .lineLimit(4...8)
                 }
                 Section {
-                    Text("You can add multiple hashes at once — separate them with spaces, commas, or newlines.")
+                    Text(tk("You can add multiple hashes at once — separate them with spaces, commas, or newlines."))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
             }
             .airScreen()
-            .navigationTitle("Add Card")
+            .navigationTitle(tk("Add Card"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
-                    Button("Cancel") { dismiss() }
+                    Button(tk("Cancel")) { dismiss() }
                 }
                 ToolbarItem(placement: .navigationBarTrailing) {
-                    Button("Add") { onAdd() }
+                    Button(tk("Add")) { onAdd() }
                         .disabled(hashText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                         .bold()
                 }
@@ -1555,9 +1554,9 @@ struct PasscodeThemeTab: View {
             Form {
                 // Mode picker
                 Section {
-                    Picker("Mode", selection: $vm.passcodeMode) {
+                    Picker(tk("Mode"), selection: $vm.passcodeMode) {
                         ForEach(CreatorMode.allCases) { mode in
-                            Text(LocalizedStringKey(mode.rawValue)).tag(mode)
+                            Text(tk(mode.rawValue)).tag(mode)
                         }
                     }
                     .pickerStyle(.segmented)
@@ -1581,7 +1580,7 @@ struct PasscodeThemeTab: View {
                 }
             }
             .airScreen()
-            .navigationTitle("Passcode Theme")
+            .navigationTitle(tk("Passcode Theme"))
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button {
@@ -1609,7 +1608,7 @@ struct ApplyThemeSection: View {
     var body: some View {
         // Themes dropped directly into Documents folder
         if !vm.documentsThemes.isEmpty {
-            Section("Themes in App Folder (On My iPhone › AirCard-iOS)") {
+            Section(tk("Themes in App Folder (On My iPhone › AirCard-iOS)")) {
                 ForEach(vm.documentsThemes, id: \.self) { file in
                     HStack {
                         Image(systemName: "paintpalette.fill")
@@ -1617,7 +1616,7 @@ struct ApplyThemeSection: View {
                         Text(file)
                             .font(.system(size: 13, design: .monospaced))
                         Spacer()
-                        Button("Load") {
+                        Button(tk("Load")) {
                             vm.loadPassthmFromDocuments(filename: file)
                         }
                         .font(.caption.bold())
@@ -1628,7 +1627,7 @@ struct ApplyThemeSection: View {
             }
         }
 
-        Section("Browse Files") {
+        Section(tk("Browse Files")) {
             HStack {
                 Button {
                     showDocumentPicker = true
@@ -1642,7 +1641,7 @@ struct ApplyThemeSection: View {
                     Button {
                         vm.clearLoadedTheme()
                     } label: {
-                        Text("Clear")
+                        Text(tk("Clear"))
                             .font(.caption.bold())
                             .foregroundStyle(.red)
                     }
@@ -1661,20 +1660,20 @@ struct ApplyThemeSection: View {
         }
 
         if let theme = vm.loadedTheme {
-            Section("Interactive Lock Screen Preview") {
+            Section(tk("Interactive Lock Screen Preview")) {
                 KeypadPreviewView(keys: theme.keysPreview)
                     .listRowInsets(EdgeInsets(top: 6, leading: 6, bottom: 6, trailing: 6))
                     .listRowBackground(Color.clear)
             }
 
-            Section("Theme Information") {
-                LabeledContent("Files in theme", value: "\(theme.fileCount)")
-                LabeledContent("Digits styled", value: "\(theme.keysPreview.count) keys")
+            Section(tk("Theme Information")) {
+                LabeledContent(tk("Files in theme"), value: "\(theme.fileCount)")
+                LabeledContent(tk("Digits styled"), value: "\(theme.keysPreview.count) keys")
 
                 Button {
                     vm.adoptThemeIntoCreator()
                 } label: {
-                    Label("Edit in Theme Creator", systemImage: "pencil")
+                    Label(tk("Edit in Theme Creator"), systemImage: "pencil")
                         .frame(maxWidth: .infinity, alignment: .center)
                 }
                 .buttonStyle(AirSecondaryButtonStyle())
@@ -1692,7 +1691,7 @@ struct ApplyThemeSection: View {
                         HStack(spacing: 8) {
                             Spacer()
                             Image(systemName: "trash")
-                            Text("Remove / Unload Theme")
+                            Text(tk("Remove / Unload Theme"))
                             Spacer()
                         }
                         .font(.headline)
@@ -1713,7 +1712,7 @@ struct ApplyThemeSection: View {
             HStack(spacing: 10) {
                 ProgressView()
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Flashing Theme…").font(.subheadline.bold())
+                    Text(tk("Flashing Theme…")).font(.subheadline.bold())
                     ProgressView(value: vm.passthmFlashProgress)
                 }
             }
@@ -1725,7 +1724,7 @@ struct ApplyThemeSection: View {
                 HStack(spacing: 8) {
                     Spacer()
                     Image(systemName: "arrow.clockwise")
-                    Text("Retry Flash Theme")
+                    Text(tk("Retry Flash Theme"))
                     Spacer()
                 }
                 .font(.headline)
@@ -1742,7 +1741,7 @@ struct ApplyThemeSection: View {
                 HStack(spacing: 8) {
                     Spacer()
                     Image(systemName: "bolt.fill")
-                    Text("Flash Theme to iPhone")
+                    Text(tk("Flash Theme to iPhone"))
                     Spacer()
                 }
                 .font(.headline)
@@ -1767,20 +1766,20 @@ struct PasscodeTargetSection: View {
                     Image(systemName: "bolt.badge.clock")
                         .foregroundColor(Theme.accent)
                         .font(.headline)
-                    Text("Flash & Language Target")
+                    Text(tk("Flash & Language Target"))
                         .font(.headline)
                 }
 
                 // 1. Target System
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("System Caches")
+                    Text(tk("System Caches"))
                         .font(.caption.bold())
                         .foregroundColor(.secondary)
-                    Picker("System Caches", selection: $vm.targetTelephonyVersion) {
-                        Text("TelephonyUI-10 (iOS 18+)").tag("TelephonyUI-10")
-                        Text("TelephonyUI-9 (iOS 16–17)").tag("TelephonyUI-9")
-                        Text("TelephonyUI-8 (iOS 14–15)").tag("TelephonyUI-8")
-                        Text("Universal (All)").tag("all")
+                    Picker(tk("System Caches"), selection: $vm.targetTelephonyVersion) {
+                        Text(tk("TelephonyUI-10 (iOS 18+)")).tag("TelephonyUI-10")
+                        Text(tk("TelephonyUI-9 (iOS 16–17)")).tag("TelephonyUI-9")
+                        Text(tk("TelephonyUI-8 (iOS 14–15)")).tag("TelephonyUI-8")
+                        Text(tk("Universal (All)")).tag("all")
                     }
                     .pickerStyle(.menu)
                     .labelsHidden()
@@ -1790,12 +1789,12 @@ struct PasscodeTargetSection: View {
 
                 // 2. System Language
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("System Language")
+                    Text(tk("System Language"))
                         .font(.caption.bold())
                         .foregroundColor(.secondary)
-                    Picker("System Language", selection: $vm.passcodeLanguageTarget) {
+                    Picker(tk("System Language"), selection: $vm.passcodeLanguageTarget) {
                         ForEach(PasscodeLanguageTarget.allCases) { item in
-                            Text(LocalizedStringKey(item.rawValue)).tag(item)
+                            Text(tk(item.rawValue)).tag(item)
                         }
                     }
                     .pickerStyle(.menu)
@@ -1806,12 +1805,12 @@ struct PasscodeTargetSection: View {
 
                 // 3. Font Weight / Style
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Font Weight / Style")
+                    Text(tk("Font Weight / Style"))
                         .font(.caption.bold())
                         .foregroundColor(.secondary)
-                    Picker("Font Weight / Style", selection: $vm.passcodeBoldTarget) {
+                    Picker(tk("Font Weight / Style"), selection: $vm.passcodeBoldTarget) {
                         ForEach(PasscodeBoldTarget.allCases) { item in
-                            Text(LocalizedStringKey(item.rawValue)).tag(item)
+                            Text(tk(item.rawValue)).tag(item)
                         }
                     }
                     .pickerStyle(.menu)
@@ -1826,7 +1825,7 @@ struct PasscodeTargetSection: View {
                         .padding(.top, 1)
 
                     if vm.passcodeLanguageTarget == .all && vm.passcodeBoldTarget == .both {
-                        Text("Universal mode flashes ~600 files for all languages & Bold text. Selecting a specific language (e.g. Ukrainian) speeds up flashing dramatically.")
+                        Text(tk("Universal mode flashes ~600 files for all languages & Bold text. Selecting a specific language (e.g. Ukrainian) speeds up flashing dramatically."))
                             .font(.caption2)
                             .foregroundColor(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
@@ -1859,10 +1858,10 @@ struct ThemeCreatorSection: View {
     @State private var selectedPoster: [PhotosPickerItem] = []
 
     var body: some View {
-        Section("Slice Mode") {
-            Picker("", selection: $vm.sliceMode) {
+        Section(tk("Slice Mode")) {
+            Picker(tk(""), selection: $vm.sliceMode) {
                 ForEach(SliceMode.allCases) { m in
-                    Text(LocalizedStringKey(m.rawValue)).tag(m)
+                    Text(tk(m.rawValue)).tag(m)
                 }
             }
             .pickerStyle(.segmented)
@@ -1875,7 +1874,7 @@ struct ThemeCreatorSection: View {
         }
 
         // Preview
-        Section("Interactive Lock Screen Preview") {
+        Section(tk("Interactive Lock Screen Preview")) {
             KeypadPreviewView(keys: vm.effectiveKeys)
                 .listRowInsets(EdgeInsets(top: 6, leading: 6, bottom: 6, trailing: 6))
                 .listRowBackground(Color.clear)
@@ -1895,7 +1894,7 @@ struct ThemeCreatorSection: View {
                         HStack(spacing: 8) {
                             Spacer()
                             Image(systemName: "square.and.arrow.up")
-                            Text("Export .passthm...")
+                            Text(tk("Export .passthm..."))
                             Spacer()
                         }
                         .font(.headline)
@@ -1910,7 +1909,7 @@ struct ThemeCreatorSection: View {
                         HStack(spacing: 8) {
                             Spacer()
                             Image(systemName: "trash")
-                            Text("Clear All")
+                            Text(tk("Clear All"))
                             Spacer()
                         }
                         .font(.headline)
@@ -1927,7 +1926,7 @@ struct ThemeCreatorSection: View {
 
     private var posterSliceSection: some View {
         Group {
-            Section("Poster Image") {
+            Section(tk("Poster Image")) {
                 Button {
                     showPosterSourceDialog = true
                 } label: {
@@ -1936,18 +1935,18 @@ struct ThemeCreatorSection: View {
                         .frame(maxWidth: .infinity, alignment: .center)
                 }
             }
-            .confirmationDialog("Choose Poster Image Source", isPresented: $showPosterSourceDialog, titleVisibility: .visible) {
+            .confirmationDialog(tk("Choose Poster Image Source"), isPresented: $showPosterSourceDialog, titleVisibility: .visible) {
                 Button {
                     isPosterPhotosPickerPresented = true
                 } label: {
-                    Label("Photo Library", systemImage: "photo.on.rectangle")
+                    Label(tk("Photo Library"), systemImage: "photo.on.rectangle")
                 }
                 Button {
                     isPosterDocumentPickerPresented = true
                 } label: {
-                    Label("Choose from Files…", systemImage: "folder")
+                    Label(tk("Choose from Files…"), systemImage: "folder")
                 }
-                Button("Cancel", role: .cancel) {}
+                Button(tk("Cancel"), role: .cancel) {}
             }
             .photosPicker(
                 isPresented: $isPosterPhotosPickerPresented,
@@ -1978,18 +1977,18 @@ struct ThemeCreatorSection: View {
             }
 
             if vm.posterImage != nil {
-                Section("Slicing Style") {
+                Section(tk("Slicing Style")) {
                     VStack(alignment: .leading, spacing: 6) {
-                        Picker("", selection: $vm.maskToCircles) {
-                            Text("Seamless Poster").tag(false)
-                            Text("Circle Buttons").tag(true)
+                        Picker(tk(""), selection: $vm.maskToCircles) {
+                            Text(tk("Seamless Poster")).tag(false)
+                            Text(tk("Circle Buttons")).tag(true)
                         }
                         .pickerStyle(.segmented)
                         .onChange(of: vm.maskToCircles) { _, _ in
                             vm.updatePosterSlicing()
                         }
 
-                        Text(LocalizedStringKey(vm.maskToCircles ? "Artwork is clipped into individual circular button icons." : "Seamless artwork spans across dialer keys without circular cuts (Adobe Dog style)."))
+                        Text(tk(vm.maskToCircles ? "Artwork is clipped into individual circular button icons." : "Seamless artwork spans across dialer keys without circular cuts (Adobe Dog style)."))
                             .font(.caption2)
                             .foregroundColor(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
@@ -2000,11 +1999,11 @@ struct ThemeCreatorSection: View {
                 Section {
                     VStack(alignment: .leading, spacing: 8) {
                         HStack {
-                            Text("Zoom & Framing")
+                            Text(tk("Zoom & Framing"))
                                 .font(.caption.bold())
                                 .foregroundColor(.secondary)
                             Spacer()
-                            Button("Reset Position") {
+                            Button(tk("Reset Position")) {
                                 withAnimation(.spring()) {
                                     vm.resetPosterPosition()
                                 }
@@ -2036,7 +2035,7 @@ struct ThemeCreatorSection: View {
                             Image(systemName: "hand.draw")
                                 .foregroundColor(.secondary)
                                 .font(.caption2)
-                            Text("Drag anywhere on the dialer preview to reposition")
+                            Text(tk("Drag anywhere on the dialer preview to reposition"))
                                 .font(.caption2)
                                 .foregroundColor(.secondary)
                         }
@@ -2048,8 +2047,8 @@ struct ThemeCreatorSection: View {
     }
 
     private var individualKeysSection: some View {
-        Section("Individual Keys") {
-            Text("Tap a button row to assign a custom image.")
+        Section(tk("Individual Keys")) {
+            Text(tk("Tap a button row to assign a custom image."))
                 .font(.caption)
                 .foregroundStyle(.secondary)
 
@@ -2109,14 +2108,14 @@ struct ThemeCreatorSection: View {
             Button {
                 isKeyPhotosPickerPresented = true
             } label: {
-                Label("Photo Library", systemImage: "photo.on.rectangle")
+                Label(tk("Photo Library"), systemImage: "photo.on.rectangle")
             }
             Button {
                 isKeyDocumentPickerPresented = true
             } label: {
-                Label("Choose from Files…", systemImage: "folder")
+                Label(tk("Choose from Files…"), systemImage: "folder")
             }
-            Button("Cancel", role: .cancel) {
+            Button(tk("Cancel"), role: .cancel) {
                 selectedDigitForPicker = nil
             }
         }
@@ -2165,7 +2164,7 @@ struct ThemeCreatorSection: View {
             HStack(spacing: 10) {
                 ProgressView()
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Flashing Theme…").font(.subheadline.bold())
+                    Text(tk("Flashing Theme…")).font(.subheadline.bold())
                     ProgressView(value: vm.passthmFlashProgress)
                 }
             }
@@ -2177,7 +2176,7 @@ struct ThemeCreatorSection: View {
                 HStack(spacing: 8) {
                     Spacer()
                     Image(systemName: "arrow.clockwise")
-                    Text("Retry Flash Theme")
+                    Text(tk("Retry Flash Theme"))
                     Spacer()
                 }
                 .font(.headline)
@@ -2194,7 +2193,7 @@ struct ThemeCreatorSection: View {
                 HStack(spacing: 8) {
                     Spacer()
                     Image(systemName: "bolt.fill")
-                    Text("Flash Theme to iPhone")
+                    Text(tk("Flash Theme to iPhone"))
                     Spacer()
                 }
                 .font(.headline)
@@ -2308,7 +2307,7 @@ struct KeypadPreviewView: View {
                     HStack(spacing: 5) {
                         Image(systemName: "hand.draw.fill")
                             .font(.system(size: 10))
-                        Text("Drag preview to reposition")
+                        Text(tk("Drag preview to reposition"))
                             .font(.system(size: 11, weight: .medium))
                     }
                     .foregroundStyle(.white.opacity(0.65))
@@ -2640,11 +2639,11 @@ struct HubRowLabel: View {
         HStack(spacing: 14) {
             HubTile(symbol: symbol, colors: colors)
             VStack(alignment: .leading, spacing: 3) {
-                Text(LocalizedStringKey(title))
+                Text(tk(title))
                     .font(.headline)
                     .foregroundStyle(titleColor)
                 if let subtitle = subtitle {
-                    Text(LocalizedStringKey(subtitle))
+                    Text(tk(subtitle))
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.leading)
@@ -2697,7 +2696,7 @@ struct HubSectionTitle: View {
         HStack(spacing: 10) {
             Image(systemName: symbol)
                 .font(.system(size: 15, weight: .semibold))
-            Text(LocalizedStringKey(title))
+            Text(tk(title))
                 .font(.system(size: 17, weight: .semibold, design: .rounded))
         }
         .foregroundStyle(.secondary)
@@ -2723,8 +2722,8 @@ struct HubStatusRow: View {
             }
             .frame(width: 50, height: 50)
             VStack(alignment: .leading, spacing: 3) {
-                Text(LocalizedStringKey(title)).font(.headline)
-                Text(LocalizedStringKey(subtitle))
+                Text(tk(title)).font(.headline)
+                Text(tk(subtitle))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.leading)
@@ -2757,7 +2756,7 @@ struct HubLogScreen: View {
             .padding(16)
         }
         .airScreen()
-        .navigationTitle("System Log")
+        .navigationTitle(tk("System Log"))
         .navigationBarTitleDisplayMode(.inline)
     }
 }
@@ -2789,11 +2788,11 @@ struct HomeView: View {
             }
             .airScreen()
             .toolbar(.hidden, for: .navigationBar)
-            .confirmationDialog("Run Respring?",
+            .confirmationDialog(tk("Run Respring?"),
                                 isPresented: $showRespringConfirm,
                                 titleVisibility: .visible) {
-                Button("Respring") { vm.respringDevice() }
-                Button("Cancel", role: .cancel) {}
+                Button(tk("Respring")) { vm.respringDevice() }
+                Button(tk("Cancel"), role: .cancel) {}
             }
             .onAppear {
                 vm.refreshNetworkStatus()
@@ -2829,7 +2828,7 @@ struct HomeView: View {
         HStack(alignment: .top) {
             VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: 6) {
-                    Text("AirCard")
+                    Text(tk("AirCard"))
                         .font(.system(size: 30, weight: .black, design: .monospaced))
                     Rectangle()
                         .fill(Theme.accent)
@@ -2837,7 +2836,7 @@ struct HomeView: View {
                 }
                 Link(destination: URL(string: "https://t.me/mtech2027")!) {
                     HStack(spacing: 4) {
-                        Text("by Mtech")
+                        Text(tk("by Mtech"))
                         Image(systemName: "arrow.up.right")
                     }
                     .font(.system(size: 12, weight: .semibold, design: .monospaced))
@@ -2873,13 +2872,13 @@ struct HomeView: View {
         .padding(.horizontal, 2)
     }
 
-    private func statusChip(_ title: LocalizedStringKey, ok: Bool) -> some View {
+    private func statusChip(_ title: String, ok: Bool) -> some View {
         HStack(spacing: 8) {
             Circle()
                 .fill(ok ? Color.green : Color.orange)
                 .frame(width: 8, height: 8)
                 .shadow(color: (ok ? Color.green : Color.orange).opacity(0.8), radius: 4)
-            Text(title)
+            Text(tk(title))
                 .font(.system(size: 13, weight: .semibold, design: .monospaced))
                 .foregroundStyle(Color.primary)
             Spacer(minLength: 0)
@@ -2924,7 +2923,7 @@ struct HomeView: View {
                 Text("iOS \(UIDevice.current.systemVersion)")
                     .font(.system(size: 15, design: .monospaced))
                     .foregroundStyle(.secondary)
-                Text("AirLift · iOS 18.0 – 27.2 beta 2")
+                Text(tk("AirLift · iOS 18.0 – 27.2 beta 2"))
                     .font(.system(size: 11, weight: .semibold, design: .monospaced))
                     .foregroundStyle(Theme.accent)
                     .padding(.top, 4)
@@ -2953,7 +2952,7 @@ struct HomeView: View {
                         .foregroundStyle(Theme.accent)
                         .frame(width: 44)
                     VStack(alignment: .leading, spacing: 3) {
-                        Text("Pairing")
+                        Text(tk("Pairing"))
                             .font(.system(size: 16, weight: .bold))
                         Text(vm.hasPairingFile ? vm.pairingFileName : L("Import a file or pair on this device"))
                             .font(.system(size: 12))
@@ -3018,7 +3017,7 @@ struct HomeView: View {
                 HStack(spacing: 12) {
                     Image(systemName: "text.alignleft")
                         .foregroundStyle(Theme.accent)
-                    Text("System Log")
+                    Text(tk("System Log"))
                         .font(.system(size: 15, weight: .semibold))
                     Spacer()
                     Image(systemName: "chevron.right")
@@ -3036,8 +3035,8 @@ struct HomeView: View {
 
 struct BentoTile: View {
     let symbol: String
-    let title: LocalizedStringKey
-    let subtitle: LocalizedStringKey
+    let title: String
+    let subtitle: String
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -3051,10 +3050,10 @@ struct BentoTile: View {
                     .foregroundStyle(.tertiary)
             }
             Spacer(minLength: 12)
-            Text(title)
+            Text(tk(title))
                 .font(.system(size: 16, weight: .bold))
                 .multilineTextAlignment(.leading)
-            Text(subtitle)
+            Text(tk(subtitle))
                 .font(.system(size: 12))
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.leading)
@@ -3085,7 +3084,7 @@ struct ThemeSwatchCard: View {
                     .overlay(Circle().stroke(Color.white.opacity(0.25), lineWidth: 1))
             }
             HStack {
-                Text(LocalizedStringKey(option.name))
+                Text(tk(option.name))
                     .font(.subheadline.bold())
                     .foregroundStyle(Color.white)
                 Spacer()
@@ -3127,11 +3126,11 @@ struct ThemePickerSheet: View {
                 .padding(16)
             }
             .airScreen()
-            .navigationTitle("Appearance")
+            .navigationTitle(tk("Appearance"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }
+                    Button(tk("Done")) { dismiss() }
                 }
             }
         }
@@ -3159,15 +3158,344 @@ enum AppLanguage {
 
 /// Translates a string for the language chosen inside the app.
 func L(_ key: String) -> String {
-    let lang = AppLanguage.current
-    if lang != "en",
-       let path = Bundle.main.path(forResource: lang, ofType: "lproj"),
-       let bundle = Bundle(path: path) {
-        return bundle.localizedString(forKey: key, value: key, table: nil)
+    tr(key)
+}
+func LF(_ key: String, _ args: CVarArg...) -> String {
+    String(format: L(key), arguments: args)
+}
+
+// MARK: - Built-in translations (no bundle resources needed)
+
+func tr(_ key: String) -> String {
+    if AppLanguage.current == "ru", let value = AppStrings.ru[key] {
+        return value
     }
     return key
 }
 
-func LF(_ key: String, _ args: CVarArg...) -> String {
-    String(format: L(key), arguments: args)
+func tk(_ key: String) -> LocalizedStringKey {
+    LocalizedStringKey(tr(key))
+}
+
+enum AppStrings {
+    static let ru: [String: String] = [
+        "AirCard-iOS": "AirCard-iOS",
+        "Apple Wallet Skins & Passcode Themes (iOS 18.0 – 27.2 b2)": "Скины Apple Wallet и темы пароля (iOS 18.0 – 27.2 b2)",
+        "@mak5er": "@mak5er",
+        "Lead & Core Developer": "Ведущий и основной разработчик",
+        "Chief": "Автор",
+        "@merybist": "@merybist",
+        "Base IPA Developer": "Разработчик базового IPA",
+        "Base": "База",
+        "Core Exploit": "Основной эксплойт",
+        "airlift (AirTraffic sync sandbox escape)": "airlift (обход песочницы через AirTraffic sync)",
+        "Passcode Themes": "Темы пароля",
+        ".passthm standard (Cowabunga / Nugget)": "Стандарт .passthm (Cowabunga / Nugget)",
+        "NeoSpring & PosterBoard": "NeoSpring и PosterBoard",
+        "SpringBoard reload & .tendies wallpapers (@neonmodder123, @skadz108, @rooootdev)": "Перезапуск SpringBoard и обои .tendies (@neonmodder123, @skadz108, @rooootdev)",
+        "@mtech": "@mtech",
+        "Fork, redesign & localization": "Форк, редизайн и локализация",
+        "Fork": "Форк",
+        "Credits": "Авторы",
+        "Done": "Готово",
+        "Where to find your pairing file": "Где найти файл сопряжения",
+        "AirCard-iOS can import pairing files exported by SideStore, LiveContainer, iLoader, or your computer.": "AirCard-iOS может импортировать файлы сопряжения, экспортированные SideStore, LiveContainer, iLoader или компьютером.",
+        "SideStore": "SideStore",
+        "Recommended": "Рекомендуется",
+        "SideStore automatically creates a pairing file during setup. You can pick it directly in the Files app:": "SideStore автоматически создаёт файл сопряжения при настройке. Его можно выбрать прямо в приложении «Файлы»:",
+        "Path in Files app:": "Путь в приложении «Файлы»:",
+        "On My iPhone › SideStore › ALTPairingFile.mobiledevicepairing": "На iPhone › SideStore › ALTPairingFile.mobiledevicepairing",
+        "LiveContainer (SideStore inside)": "LiveContainer (SideStore внутри)",
+        "If you run SideStore inside LiveContainer, the pairing file is stored inside LiveContainer's app storage:": "Если SideStore запущен внутри LiveContainer, файл сопряжения хранится в хранилище приложения LiveContainer:",
+        "On My iPhone › LiveContainer › SideStore › Documents › ALTPairingFile.mobiledevicepairing": "На iPhone › LiveContainer › SideStore › Documents › ALTPairingFile.mobiledevicepairing",
+        "iLoader / Jitterbug / AltStore": "iLoader / Jitterbug / AltStore",
+        "• In iLoader: Settings › Export Pairing File › save to Files.\n• In Jitterbug: Export your <UDID>.mobiledevicepairing.\n• On PC/Mac: Run jitterbugpair or export from SideServer / AltServer, then AirDrop to your iPhone.": "• В iLoader: Настройки › Экспорт файла сопряжения › сохранить в «Файлы».\n• В Jitterbug: экспортируйте <UDID>.mobiledevicepairing.\n• На ПК/Mac: запустите jitterbugpair или экспортируйте из SideServer / AltServer, затем отправьте на iPhone через AirDrop.",
+        "Manual Drop in Files App": "Вручную через приложение «Файлы»",
+        "You can also copy any .mobiledevicepairing or .plist file directly into:": "Также можно скопировать файл .mobiledevicepairing или .plist прямо в:",
+        "Files app › On My iPhone › AirCard-iOS": "Файлы › На iPhone › AirCard-iOS",
+        "It will immediately appear under 'Discovered in Documents' in AirCard-iOS.": "Он сразу появится в разделе «Найдено в документах» в AirCard-iOS.",
+        "Import Pairing File Now": "Импортировать файл сопряжения",
+        "Pairing Guide": "Инструкция по сопряжению",
+        "Copied": "Скопировано",
+        "Copy": "Копировать",
+        "Notice": "Уведомление",
+        "Success! 🎉": "Готово! 🎉",
+        "iOS \\(ProcessInfo.processInfo.operatingSystemVersion.majorVersion) · v1.3.2": "iOS \\(ProcessInfo.processInfo.operatingSystemVersion.majorVersion) · v1.3.2",
+        "Apply custom wallet card skins and passcode themes on-device. Supports iOS 18.0 – 27.2 beta 2 (iOS 27.2 beta 3+ patched).": "Применяйте свои скины карт Wallet и темы пароля прямо на устройстве. Поддержка iOS 18.0 – 27.2 beta 2 (в iOS 27.2 beta 3+ уязвимость закрыта).",
+        "iOS 27.2 beta 3 or newer detected: Apple patched the AirTraffic exploit on this version. Operations will likely fail.": "Обнаружена iOS 27.2 beta 3 или новее: Apple закрыла эксплойт AirTraffic в этой версии. Операции, скорее всего, не сработают.",
+        "Network": "Сеть",
+        "Active Pairing": "Активное сопряжение",
+        "Ready to exploit ✅": "Готово к работе ✅",
+        "\\(vm.pairingFileName) (\\(vm.pairingFileSizeString))": "\\(vm.pairingFileName) (\\(vm.pairingFileSizeString))",
+        "Not Paired": "Не сопряжено",
+        "Pair on this iPhone below or import a pairing file.": "Сопрягите этот iPhone ниже или импортируйте файл сопряжения.",
+        "Import a pairing file from SideStore, iLoader, or PC below.": "Импортируйте файл сопряжения из SideStore, iLoader или ПК ниже.",
+        "Delete Pairing File": "Удалить файл сопряжения",
+        "Delete pairing session?": "Удалить сессию сопряжения?",
+        "Delete Pairing": "Удалить сопряжение",
+        "Cancel": "Отмена",
+        "The active pairing credentials will be removed so you can re-pair or import another file.": "Активные данные сопряжения будут удалены, после чего можно будет сопрячься заново или импортировать другой файл.",
+        "Pairing File": "Файл сопряжения",
+        "Import Pairing File…": "Импорт файла сопряжения…",
+        "Where to find SideStore / LiveContainer pairing file?": "Где найти файл сопряжения SideStore / LiveContainer?",
+        "Supports .mobiledevicepairing, .plist, or .mobilepair exported from SideStore, iLoader, AltStore, Jitterbug, or Mac/PC.": "Поддерживаются файлы .mobiledevicepairing, .plist или .mobilepair, экспортированные из SideStore, iLoader, AltStore, Jitterbug или с Mac/ПК.",
+        "Discovered in Documents:": "Найдено в документах:",
+        "Use": "Выбрать",
+        "Pair on This iPhone": "Сопряжение на этом iPhone",
+        "Starting local pairing host…": "Запуск локального хоста сопряжения…",
+        "ENTER THIS PIN ON THIS IPHONE:": "ВВЕДИТЕ ЭТОТ PIN НА ЭТОМ IPHONE:",
+        "Settings › Privacy & Security › Developer Mode › Pair with AirCard-iOS": "Настройки › Конфиденциальность и безопасность › Режим разработчика › Сопряжение с AirCard-iOS",
+        "Open Settings App Now": "Открыть Настройки",
+        "Cancel Pairing": "Отменить сопряжение",
+        "Re-Pair This iPhone": "Пересопрячь этот iPhone",
+        "Pair This iPhone": "Сопрячь этот iPhone",
+        "Activity Log (%lld lines)": "Журнал действий (строк: %lld)",
+        "Loopback VPN Active": "Loopback VPN активен",
+        "Loopback VPN Not Detected": "Loopback VPN не обнаружен",
+        "RSD tunnel ready — exploit will connect.": "Туннель RSD готов — эксплойт подключится.",
+        "Connect LocalDevVPN before running flashes.": "Подключите LocalDevVPN перед прошивкой.",
+        "Setup LocalDevVPN:": "Настройка LocalDevVPN:",
+        "1. Open LocalDevVPN app and tap Connect.": "1. Откройте приложение LocalDevVPN и нажмите «Подключиться».",
+        "2. Return to AirCard-iOS — status indicator turns green.": "2. Вернитесь в AirCard-iOS — индикатор статуса станет зелёным.",
+        "Launch LocalDevVPN": "Открыть LocalDevVPN",
+        "Device IP:": "IP устройства:",
+        "Assign Card Skin": "Назначить скин карты",
+        "Tap to choose photo": "Нажмите, чтобы выбрать фото",
+        "Rename Card": "Переименовать карту",
+        "Card Name (e.g. Monobank)": "Название карты (например, Monobank)",
+        "Save": "Сохранить",
+        "Enter a custom display name or bank name for this card.": "Укажите своё название или банк для этой карты.",
+        "Wallet Cards (%lld)": "Карты Wallet (%lld)",
+        "Stop Scan": "Остановить сканирование",
+        "Scan Cards": "Сканировать карты",
+        "Add Card Manually": "Добавить карту вручную",
+        "Set Skin for All Cards...": "Задать скин для всех карт…",
+        "Select All": "Выбрать все",
+        "Deselect All": "Снять выделение",
+        "Clear All Cards": "Удалить все карты",
+        "Credits & Donate": "Авторы",
+        "Choose Image Source": "Выберите источник изображения",
+        "Photo Library": "Фотопленка",
+        "Choose from Files…": "Выбрать из «Файлов»…",
+        "Couldn't Load Photo": "Не удалось загрузить фото",
+        "Choose another image or try downloading the photo to your iPhone first.": "Выберите другое изображение или сначала загрузите фото на iPhone.",
+        "Live Scanner Active": "Сканер работает",
+        "Scanner Status": "Статус сканера",
+        "Stop": "Стоп",
+        "Flash Log (%lld lines)": "Журнал прошивки (строк: %lld)",
+        "Flashing…": "Прошивка…",
+        "Retry": "Повторить",
+        "Flash": "Прошить",
+        "No Cards Detected Yet": "Карты пока не обнаружены",
+        "Tap **Scan Cards** in the toolbar above.": "Нажмите **«Сканировать карты»** на панели выше.",
+        "On this iPhone, **double-click the Side button** (Apple Pay), authenticate with **Face ID**, and **tap your card**.": "На этом iPhone **дважды нажмите боковую кнопку** (Apple Pay), подтвердите через **Face ID** и **приложите карту**.",
+        "Your card will appear here automatically!": "Ваша карта появится здесь автоматически!",
+        "Add Manually": "Добавить вручную",
+        "Card Hash": "Хеш карты",
+        "Paste card hash (e.g. M6nDwZrkYbFl…)": "Вставьте хеш карты (например, M6nDwZrkYbFl…)",
+        "You can add multiple hashes at once — separate them with spaces, commas, or newlines.": "Можно добавить сразу несколько хешей — разделяйте их пробелами, запятыми или переносами строк.",
+        "Add Card": "Добавить карту",
+        "Add": "Добавить",
+        "Mode": "Режим",
+        "Passcode Theme": "Тема пароля",
+        "Themes in App Folder (On My iPhone › AirCard-iOS)": "Темы в папке приложения (На iPhone › AirCard-iOS)",
+        "Load": "Загрузить",
+        "Browse Files": "Обзор файлов",
+        "Choose .passthm from Files…": "Выбрать .passthm из «Файлов»…",
+        "Change .passthm…": "Сменить .passthm…",
+        "Clear": "Очистить",
+        "Interactive Lock Screen Preview": "Интерактивное превью экрана блокировки",
+        "Theme Information": "Информация о теме",
+        "Files in theme": "Файлов в теме",
+        "\\(theme.fileCount)": "\\(theme.fileCount)",
+        "Digits styled": "Оформлено цифр",
+        "\\(theme.keysPreview.count) keys": "клавиш: \\(theme.keysPreview.count)",
+        "Edit in Theme Creator": "Изменить в конструкторе тем",
+        "Remove / Unload Theme": "Удалить / выгрузить тему",
+        "Flashing Theme…": "Прошивка темы…",
+        "Retry Flash Theme": "Повторить прошивку темы",
+        "Flash Theme to iPhone": "Прошить тему на iPhone",
+        "Flash & Language Target": "Цель прошивки и язык",
+        "System Caches": "Системные кэши",
+        "TelephonyUI-10 (iOS 18+)": "TelephonyUI-10 (iOS 18+)",
+        "TelephonyUI-10": "TelephonyUI-10",
+        "TelephonyUI-9 (iOS 16–17)": "TelephonyUI-9 (iOS 16–17)",
+        "TelephonyUI-9": "TelephonyUI-9",
+        "TelephonyUI-8 (iOS 14–15)": "TelephonyUI-8 (iOS 14–15)",
+        "TelephonyUI-8": "TelephonyUI-8",
+        "Universal (All)": "Универсально (все)",
+        "System Language": "Системный язык",
+        "Font Weight / Style": "Насыщенность / стиль шрифта",
+        "Universal mode flashes ~600 files for all languages & Bold text. Selecting a specific language (e.g. Ukrainian) speeds up flashing dramatically.": "Универсальный режим прошивает ~600 файлов для всех языков и жирного текста. Выбор конкретного языка (например, украинского) значительно ускоряет прошивку.",
+        "Fast mode selected: only targets %@ with %@.": "Выбран быстрый режим: затронет только %@ с %@.",
+        "Slice Mode": "Режим нарезки",
+        "Export .passthm...": "Экспорт .passthm…",
+        "Clear All": "Очистить всё",
+        "Poster Image": "Изображение постера",
+        "Select Photo for Keypad…": "Выбрать фото для клавиатуры…",
+        "Change Photo…": "Сменить фото…",
+        "Choose Poster Image Source": "Выберите источник изображения постера",
+        "Slicing Style": "Стиль нарезки",
+        "Seamless Poster": "Сплошной постер",
+        "Circle Buttons": "Круглые кнопки",
+        "Artwork is clipped into individual circular button icons.": "Изображение нарезается на отдельные круглые иконки кнопок.",
+        "Seamless artwork spans across dialer keys without circular cuts (Adobe Dog style).": "Изображение растягивается по клавишам без круглой нарезки (стиль Adobe Dog).",
+        "Zoom & Framing": "Масштаб и кадрирование",
+        "Reset Position": "Сбросить позицию",
+        "Drag anywhere on the dialer preview to reposition": "Перетащите в любом месте превью клавиатуры, чтобы сместить изображение",
+        "Individual Keys": "Отдельные клавиши",
+        "Tap a button row to assign a custom image.": "Нажмите на строку кнопки, чтобы назначить своё изображение.",
+        "Choose Key %@ Image Source": "Источник изображения для клавиши %@",
+        "Drag preview to reposition": "Перетащите превью, чтобы сместить",
+        "Mint": "Мята",
+        "Green": "Зелёная",
+        "Ocean": "Океан",
+        "Violet": "Фиолет",
+        "Sunset": "Закат",
+        "Rose": "Роза",
+        "System Log": "Журнал системы",
+        "Network & Pairing": "Сеть и сопряжение",
+        "Features": "Функции",
+        "Wallet Cards": "Карты Apple Pay",
+        "Custom skins for Apple Pay cards": "Собственные оформления карт Apple Pay",
+        "Passcode Screen Themes": "Темы экрана блокировки",
+        "Create your own passcode keypad style": "Создайте собственный стиль цифровой клавиатуры",
+        "Animated Wallpapers": "Анимированные обои",
+        "Import .tendies packs and reset collections": "Импорт пакетов .tendies и управление коллекциями",
+        "Actions": "Действия",
+        "Quick Restart (Respring)": "Быстрый перезапуск (Respring)",
+        "Diagnostics": "Диагностика",
+        "View and export app logs": "Просмотр и экспорт логов работы приложения",
+        "Run Respring?": "Выполнить Respring?",
+        "Respring": "Перезапуск интерфейса",
+        "Tunnel %@ · %@": "Туннель %@ · %@",
+        "Tunnel is ready": "Туннель готов к работе",
+        "Open LocalDevVPN and tap Connect": "Откройте LocalDevVPN и нажмите «Подключиться»",
+        "AirCard": "AirCard",
+        "by Mtech": "от Mtech",
+        "iOS \\(UIDevice.current.systemVersion)": "iOS \\(UIDevice.current.systemVersion)",
+        "AirLift": "AirLift",
+        "iOS 18.0 – 27.2 beta 2": "iOS 18.0 – 27.2 beta 2",
+        "Appearance": "Тема оформления",
+        "Language": "Язык",
+        "English": "English",
+        "Wi-Fi connected": "Wi-Fi подключён",
+        "Wi-Fi not connected": "Wi-Fi не подключён",
+        "Wireless interface available": "Беспроводной интерфейс доступен",
+        "Connect to a Wi-Fi network": "Подключитесь к сети Wi-Fi",
+        "Local Dev VPN active": "Local Dev VPN активен",
+        "Local Dev VPN off": "Local Dev VPN отключён",
+        "Open LocalDevVPN": "Открыть LocalDevVPN",
+        "Pairing active": "Сопряжение активно",
+        "Not paired": "Нет сопряжения",
+        "Import a file or pair on this device": "Импортируйте файл или сопрягите на устройстве",
+        "Choose .tendies from Files…": "Выбрать .tendies из «Файлов»…",
+        "Import More Wallpapers…": "Импортировать ещё обои…",
+        "PosterBoard container will be auto-detected automatically on flash.": "Контейнер PosterBoard будет определён автоматически при прошивке.",
+        "Target: PosterBoard container detected ✅": "Цель: контейнер PosterBoard обнаружен ✅",
+        "Force PosterBoard Cache Refresh": "Принудительно обновить кэш PosterBoard",
+        "Resets file protections so iOS re-indexes wallpapers immediately": "Сбрасывает защиту файлов, чтобы iOS сразу переиндексировала обои",
+        "%lld Wallpapers Imported": "Импортировано обоев: %lld",
+        "Wallpapers Gallery": "Галерея обоев",
+        "No .tendies wallpapers loaded yet": "Обои .tendies пока не загружены",
+        "Tap 'Choose .tendies from Files' or copy wallpapers into On My iPhone › AirCard-iOS.": "Нажмите «Выбрать .tendies из Файлов» или скопируйте обои в На iPhone › AirCard-iOS.",
+        "Flashing Wallpapers…": "Прошивка обоев…",
+        "Flash 1 Wallpaper": "Прошить 1 обои",
+        "Flash %lld Wallpapers": "Прошить обоев: %lld",
+        "Respring (NeoSpring)": "Respring (NeoSpring)",
+        "Flashing will automatically trigger NeoSpring to respring the device and apply your new wallpapers.": "Прошивка автоматически запустит NeoSpring для перезапуска устройства и применения новых обоев.",
+        "Wallpapers": "Обои",
+        "1 item": "1 элемент",
+        "%lld items": "элементов: %lld",
+        "Information": "Информация",
+        "Name": "Название",
+        "File Name": "Имя файла",
+        "Type": "Тип",
+        "Descriptors": "Дескрипторы",
+        "\\(item.descriptorCount)": "\\(item.descriptorCount)",
+        "Target Extension": "Целевое расширение",
+        "Format": "Формат",
+        "App Container": "Контейнер приложения",
+        "Descriptor Archive": "Архив дескрипторов",
+        "Warning": "Предупреждение",
+        "Contains SQLite database": "Содержит базу данных SQLite",
+        "Photo crop": "Обрезка фото",
+        "Move the photo to choose the part shown on your card. Use the Zoom slider to resize it.": "Переместите фото, чтобы выбрать нужную часть для карты. Используйте ползунок масштаба, чтобы изменить размер.",
+        "Move photo left": "Сдвинуть фото влево",
+        "Move photo right": "Сдвинуть фото вправо",
+        "Move photo up": "Сдвинуть фото вверх",
+        "Move photo down": "Сдвинуть фото вниз",
+        "Drag to position. Pinch to zoom.": "Перетащите, чтобы задать позицию. Сведите пальцы для масштаба.",
+        "Zoom": "Масштаб",
+        "%lld percent": "процентов: %lld",
+        "\\(editor.zoom, specifier: ": "\\(editor.zoom, specifier: ",
+        "Reset": "Сбросить",
+        "Adjust Photo": "Настроить фото",
+        "Back": "Назад",
+        "Use Photo": "Использовать фото",
+        "init(coder:) has not been implemented": "init(coder:) не реализован",
+        "Pairing": "Сопряжение",
+        "Passcode": "Пароль",
+        "Apply .passthm": "Применить .passthm",
+        "Create Theme": "Создать тему",
+        "Poster Slice": "Нарезка постера",
+        "All Languages (Universal)": "Все языки (универсально)",
+        "Ukrainian (uk)": "Украинский (uk)",
+        "Russian (ru)": "Русский (ru)",
+        "English (en)": "Английский (en)",
+        "Other / Fallback": "Другой / резервный",
+        "Spanish (es)": "Испанский (es)",
+        "German (de)": "Немецкий (de)",
+        "French (fr)": "Французский (fr)",
+        "Polish (pl)": "Польский (pl)",
+        "Italian (it)": "Итальянский (it)",
+        "Portuguese (pt)": "Португальский (pt)",
+        "Turkish (tr)": "Турецкий (tr)",
+        "Japanese (ja)": "Японский (ja)",
+        "Korean (ko)": "Корейский (ko)",
+        "Chinese (zh)": "Китайский (zh)",
+        "Arabic (ar)": "Арабский (ar)",
+        "Hebrew (he)": "Иврит (he)",
+        "Universal (Regular + Bold)": "Универсально (обычный + жирный)",
+        "Bold Text Only (Fast)": "Только жирный текст (быстро)",
+        "Regular Font Only (Fast)": "Только обычный шрифт (быстро)",
+        "Selected pairing file is empty or could not be read.": "Выбранный файл сопряжения пуст или не читается.",
+        "Pairing file loaded ✅ (%@)": "Файл сопряжения загружен ✅ (%@)",
+        "Failed to save pairing file: %@": "Не удалось сохранить файл сопряжения: %@",
+        "Active: %@ ✅": "Активно: %@ ✅",
+        "Starting local host…": "Запуск локального хоста…",
+        "Paired successfully! ✅": "Сопряжение выполнено! ✅",
+        "Cancelled.": "Отменено.",
+        "Pairing failed: %@": "Сопряжение не удалось: %@",
+        "Pairing file deleted": "Файл сопряжения удалён",
+        "Pairing file is required before scanning. Pair this iPhone or select a .plist first.": "Перед сканированием нужен файл сопряжения. Сначала сопрягите iPhone или выберите файл .plist.",
+        "Open Apple Pay (double-click Side button) and tap your card…": "Откройте Apple Pay (дважды нажмите боковую кнопку) и приложите карту…",
+        "Scanner stopped: %@": "Сканер остановлен: %@",
+        "Card scanner error: %@": "Ошибка сканера карт: %@",
+        "Scanning stopped. Total cards: %lld.": "Сканирование остановлено. Всего карт: %lld.",
+        "Found card: %@%@": "Найдена карта: %@%@",
+        "Skins successfully applied to %lld card(s)!\n\nImportant Notes:\n• Force-close the Wallet app from the App Switcher (or reboot) to refresh cached card art.\n• Apple Card uses dynamic Metal GPU rendering and cannot have custom static artwork applied.": "Скины успешно применены к картам: %lld!\n\nВажные заметки:\n• Принудительно закройте Wallet через переключатель приложений (или перезагрузите устройство), чтобы обновить кэш изображений карт.\n• Apple Card использует динамическую отрисовку через Metal GPU, и к ней нельзя применить своё статичное изображение.",
+        "Failed to read .passthm — invalid or unsupported format.": "Не удалось прочитать .passthm — неверный или неподдерживаемый формат.",
+        "No key images loaded.": "Изображения клавиш не загружены.",
+        "Passcode theme successfully applied!\n\nLock your iPhone (or restart) to see your new passcode keypad.": "Тема пароля успешно применена!\n\nЗаблокируйте iPhone (или перезагрузите), чтобы увидеть новую клавиатуру пароля.",
+        "Please configure at least one key before exporting.": "Настройте хотя бы одну клавишу перед экспортом.",
+        "Failed to export theme: %@": "Не удалось экспортировать тему: %@",
+        "Failed to import %@: %@": "Не удалось импортировать %@: %@",
+        "No pairing file active. Pair your device first in the Pairing tab.": "Нет активного файла сопряжения. Сначала сопрягите устройство на вкладке «Сопряжение».",
+        "Auto-detect failed: %@\nEnsure LocalDevVPN is connected and device is unlocked.": "Автоопределение не удалось: %@\nУбедитесь, что LocalDevVPN подключён, а устройство разблокировано.",
+        "No wallpapers selected to flash.": "Не выбраны обои для прошивки.",
+        "No pairing file active. Please pair your device first.": "Нет активного файла сопряжения. Сначала сопрягите устройство.",
+        "PosterBoard container could not be found automatically. Ensure LocalDevVPN is connected and iPhone is unlocked.": "Не удалось автоматически найти контейнер PosterBoard. Убедитесь, что LocalDevVPN подключён, а iPhone разблокирован.",
+        "Cancelled": "Отменено",
+        "Broadcasting… open Settings to pair": "Трансляция… откройте Настройки для сопряжения",
+        "Failed: empty pairing file": "Ошибка: пустой файл сопряжения",
+        "Paired: %@ (%lldB)": "Сопряжено: %@ (%lld Б)",
+        "Failed: %@": "Ошибка: %@",
+        "Advertising — open Settings › Privacy & Security › Developer Mode": "Трансляция — откройте Настройки › Конфиденциальность и безопасность › Режим разработчика",
+        "Enter PIN %@ in Settings › Privacy & Security › Developer Mode › Pair with AirCard-iOS": "Введите PIN %@ в Настройки › Конфиденциальность и безопасность › Режим разработчика › Сопряжение с AirCard-iOS",
+        "Key %@": "Клавиша %@",
+        "Wi-Fi": "Wi-Fi",
+        "VPN": "VPN",
+        "Quick restart": "Быстрый перезапуск интерфейса",
+    ]
 }

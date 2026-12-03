@@ -28,22 +28,22 @@ struct CardPhotoCropView: View {
                         }
                         .position(x: geometry.size.width / 2, y: geometry.size.height / 2)
                         .accessibilityElement(children: .ignore)
-                        .accessibilityLabel("Photo crop")
-                        .accessibilityHint("Move the photo to choose the part shown on your card. Use the Zoom slider to resize it.")
-                        .accessibilityAction(named: Text("Move photo left")) { editor.pan(x: 0.1, y: 0) }
-                        .accessibilityAction(named: Text("Move photo right")) { editor.pan(x: -0.1, y: 0) }
-                        .accessibilityAction(named: Text("Move photo up")) { editor.pan(x: 0, y: 0.1) }
-                        .accessibilityAction(named: Text("Move photo down")) { editor.pan(x: 0, y: -0.1) }
+                        .accessibilityLabel(tk("Photo crop"))
+                        .accessibilityHint(tk("Move the photo to choose the part shown on your card. Use the Zoom slider to resize it."))
+                        .accessibilityAction(named: Text(tk("Move photo left"))) { editor.pan(x: 0.1, y: 0) }
+                        .accessibilityAction(named: Text(tk("Move photo right"))) { editor.pan(x: -0.1, y: 0) }
+                        .accessibilityAction(named: Text(tk("Move photo up"))) { editor.pan(x: 0, y: 0.1) }
+                        .accessibilityAction(named: Text(tk("Move photo down"))) { editor.pan(x: 0, y: -0.1) }
                 }
 
-                Text("Drag to position. Pinch to zoom.")
+                Text(tk("Drag to position. Pinch to zoom."))
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
 
                 HStack(spacing: 12) {
                     Slider(value: Binding(get: { editor.zoom }, set: { editor.setZoom($0) }), in: 1...5) {
-                        Text("Zoom")
+                        Text(tk("Zoom"))
                     }
                     .accessibilityValue(LF("%lld percent", Int((editor.zoom * 100).rounded())))
 
@@ -51,20 +51,20 @@ struct CardPhotoCropView: View {
                         .font(.subheadline.monospacedDigit())
                         .fixedSize()
 
-                    Button("Reset") { editor.reset() }
+                    Button(tk("Reset")) { editor.reset() }
                         .fixedSize()
                 }
             }
             .padding()
             .background(Color(uiColor: .systemGroupedBackground))
-            .navigationTitle("Adjust Photo")
+            .navigationTitle(tk("Adjust Photo"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Back") { dismiss() }
+                    Button(tk("Back")) { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Use Photo") {
+                    Button(tk("Use Photo")) {
                         guard let cropped = editor.canvas?.croppedImage() else { return }
                         onUse(cropped)
                         dismiss()

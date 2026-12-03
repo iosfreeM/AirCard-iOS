@@ -54,7 +54,7 @@ struct TendiesView: View {
                         HStack(spacing: 8) {
                             Spacer()
                             Image(systemName: "doc.badge.plus")
-                            Text(LocalizedStringKey(vm.tendieItems.isEmpty ? "Choose .tendies from Files…" : "Import More Wallpapers…"))
+                            Text(tk(vm.tendieItems.isEmpty ? "Choose .tendies from Files…" : "Import More Wallpapers…"))
                             Spacer()
                         }
                         .font(.headline)
@@ -65,9 +65,9 @@ struct TendiesView: View {
                     .tint(Theme.accent)
                 } footer: {
                     if vm.posterBoardContainer.isEmpty {
-                        Text("PosterBoard container will be auto-detected automatically on flash.")
+                        Text(tk("PosterBoard container will be auto-detected automatically on flash."))
                     } else {
-                        Text("Target: PosterBoard container detected ✅")
+                        Text(tk("Target: PosterBoard container detected ✅"))
                     }
                 }
 
@@ -75,9 +75,9 @@ struct TendiesView: View {
                 Section {
                     Toggle(isOn: $vm.resetPBProtections) {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("Force PosterBoard Cache Refresh")
+                            Text(tk("Force PosterBoard Cache Refresh"))
                                 .font(.subheadline.weight(.medium))
-                            Text("Resets file protections so iOS re-indexes wallpapers immediately")
+                            Text(tk("Resets file protections so iOS re-indexes wallpapers immediately"))
                                 .font(.caption2)
                                 .foregroundColor(.secondary)
                         }
@@ -109,7 +109,7 @@ struct TendiesView: View {
                             }
                         }
                     } header: {
-                        Text("Wallpapers Gallery")
+                        Text(tk("Wallpapers Gallery"))
                     }
                 } else {
                     Section {
@@ -117,10 +117,10 @@ struct TendiesView: View {
                             Image(systemName: "photo.stack")
                                 .font(.system(size: 32))
                                 .foregroundColor(.secondary)
-                            Text("No .tendies wallpapers loaded yet")
+                            Text(tk("No .tendies wallpapers loaded yet"))
                                 .font(.subheadline)
                                 .foregroundColor(.secondary)
-                            Text("Tap 'Choose .tendies from Files' or copy wallpapers into On My iPhone › AirCard-iOS.")
+                            Text(tk("Tap 'Choose .tendies from Files' or copy wallpapers into On My iPhone › AirCard-iOS."))
                                 .font(.caption)
                                 .foregroundColor(.secondary)
                                 .multilineTextAlignment(.center)
@@ -137,7 +137,7 @@ struct TendiesView: View {
                             HStack(spacing: 10) {
                                 ProgressView()
                                 VStack(alignment: .leading, spacing: 4) {
-                                    Text("Flashing Wallpapers…").font(.subheadline.bold())
+                                    Text(tk("Flashing Wallpapers…")).font(.subheadline.bold())
                                     ProgressView(value: vm.tendiesFlashProgress)
                                 }
                             }
@@ -171,7 +171,7 @@ struct TendiesView: View {
                             HStack(spacing: 8) {
                                 Spacer()
                                 Image(systemName: "bolt.fill")
-                                Text("Respring (NeoSpring)")
+                                Text(tk("Respring (NeoSpring)"))
                                 Spacer()
                             }
                             .font(.headline)
@@ -183,7 +183,7 @@ struct TendiesView: View {
                     }
                     .listRowInsets(EdgeInsets(top: 12, leading: 14, bottom: 12, trailing: 14))
                 } footer: {
-                    Text("Flashing will automatically trigger NeoSpring to respring the device and apply your new wallpapers.")
+                    Text(tk("Flashing will automatically trigger NeoSpring to respring the device and apply your new wallpapers."))
                 }
 
                 // Section 5: Flash Log (CompactLogView)
@@ -198,7 +198,7 @@ struct TendiesView: View {
                 }
             }
             .airScreen()
-            .navigationTitle("Wallpapers")
+            .navigationTitle(tk("Wallpapers"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
@@ -255,7 +255,7 @@ struct TendieRowView: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            Toggle("", isOn: $item.isSelected)
+            Toggle(tk(""), isOn: $item.isSelected)
                 .labelsHidden()
 
             if let imgData = item.previewImageData, let uiImg = UIImage(data: imgData) {
@@ -281,11 +281,11 @@ struct TendieRowView: View {
                     .lineLimit(1)
 
                 HStack(spacing: 6) {
-                    Text(LocalizedStringKey(item.posterType.rawValue))
+                    Text(tk(item.posterType.rawValue))
                         .font(.caption2.bold())
                         .foregroundColor(item.posterType.badgeColor)
 
-                    Text("•")
+                    Text(tk("•"))
                         .font(.caption2)
                         .foregroundColor(.secondary)
 
@@ -342,7 +342,7 @@ struct TendieDetailSheet: View {
                     }
                 }
 
-                Section("Information") {
+                Section(tk("Information")) {
                     detailRow(title: L("Name"), value: item.name)
                     detailRow(title: L("File Name"), value: item.fileName)
                     detailRow(title: L("Type"), value: L(item.posterType.rawValue))
@@ -359,7 +359,7 @@ struct TendieDetailSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
-                    Button("Done") {
+                    Button(tk("Done")) {
                         dismiss()
                     }
                 }
@@ -369,11 +369,11 @@ struct TendieDetailSheet: View {
 
     private func detailRow(title: String, value: String) -> some View {
         HStack {
-            Text(LocalizedStringKey(title))
+            Text(tk(title))
                 .font(.subheadline)
                 .foregroundColor(.secondary)
             Spacer()
-            Text(LocalizedStringKey(value))
+            Text(tk(value))
                 .font(.subheadline.bold())
                 .foregroundColor(.primary)
                 .lineLimit(1)
