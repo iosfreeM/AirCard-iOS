@@ -2808,6 +2808,8 @@ struct HomeView: View {
                 if phase == .active { vm.refreshNetworkStatus() }
             }
         }
+        .environment(\.locale, Locale(identifier: lang))
+        .id(lang)
     }
 
     private var vpnSubtitle: String {
@@ -3122,7 +3124,8 @@ enum AppLanguage {
     }
 
     static var current: String {
-        UserDefaults.standard.string(forKey: storageKey) ?? systemDefault
+        let saved = UserDefaults.standard.string(forKey: storageKey) ?? systemDefault
+        return (saved == "ru" || saved == "en") ? saved : systemDefault
     }
 }
 
