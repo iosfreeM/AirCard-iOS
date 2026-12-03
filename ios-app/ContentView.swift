@@ -2780,7 +2780,6 @@ struct HomeView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     header
-                    statusStrip
                     deviceBanner
                     bento
                 }
@@ -2808,21 +2807,6 @@ struct HomeView: View {
                 if phase == .active { vm.refreshNetworkStatus() }
             }
         }
-    }
-
-    private var vpnSubtitle: String {
-        if vm.vpnUp {
-            if let t = NetworkStatus.activeTunnel(deviceIP: vm.deviceIP) {
-                return LF("Tunnel %@ · %@", t.name, t.ip)
-            }
-            return L("Tunnel is ready")
-        }
-        return L("Open LocalDevVPN and tap Connect")
-    }
-
-    private var statusCaption: String {
-        let pairing = vm.hasPairingFile ? vm.pairingFileName : L("Not paired")
-        return "VPN: \(vpnSubtitle)  ·  \(pairing)"
     }
 
     private var header: some View {
@@ -2871,49 +2855,6 @@ struct HomeView: View {
         }
         .padding(.top, 24)
         .padding(.horizontal, 2)
-    }
-
-    private func statusChip(_ title: LocalizedStringKey, ok: Bool) -> some View {
-        HStack(spacing: 8) {
-            Circle()
-                .fill(ok ? Color.green : Color.orange)
-                .frame(width: 8, height: 8)
-                .shadow(color: (ok ? Color.green : Color.orange).opacity(0.8), radius: 4)
-            Text(title)
-                .font(.system(size: 13, weight: .semibold, design: .monospaced))
-                .foregroundStyle(Color.primary)
-            Spacer(minLength: 0)
-        }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 12)
-        .frame(maxWidth: .infinity)
-        .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Theme.card))
-        .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(Theme.stroke, lineWidth: 1))
-    }
-
-    private var statusStrip: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack(spacing: 8) {
-                statusChip("Wi-Fi", ok: vm.wifiUp)
-                if vm.vpnUp {
-                    statusChip("VPN", ok: true)
-                } else {
-                    Link(destination: URL(string: "localdevvpn://")!) {
-                        statusChip("VPN", ok: false)
-                    }
-                }
-                NavigationLink {
-                    PairingTab()
-                } label: {
-                    statusChip("Pairing", ok: vm.hasPairingFile)
-                }
-                .buttonStyle(.plain)
-            }
-            Text(statusCaption)
-                .font(.system(size: 11, design: .monospaced))
-                .foregroundStyle(.secondary)
-                .padding(.horizontal, 4)
-        }
     }
 
     private var deviceBanner: some View {
