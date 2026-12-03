@@ -148,3 +148,19 @@ enum NetworkStatus {
         return value
     }
 }
+
+
+extension NetworkStatus {
+    /// The tunnel interface (utunX) that carries the LocalDevVPN subnet, falling back to any tunnel with an IPv4 address.
+    static func activeTunnel(deviceIP: String) -> (name: String, ip: String)? {
+        let tunnels = interfaces().filter { isTunnelInterface($0.name) }
+        if let target = ipv4Value(deviceIP),
+           let hit = tunnels.first(where: { subnet($0, contains: target) }) {
+            return (hit.name, hit.ipv4)
+        }
+        if let any = tunnels.first {
+            return (any.name, any.ipv4)
+        }
+        return nil
+    }
+}

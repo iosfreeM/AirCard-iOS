@@ -24,515 +24,84 @@ struct ShareSheet: UIViewControllerRepresentable {
     func updateUIViewController(_ uiViewController: UIActivityViewController, context: Context) {}
 }
 
-// MARK: - Crypto Donation Row
+// MARK: - Credits
 
-struct CryptoDonationRow: View {
-    let title: String
-    let address: String
-    let icon: String
-    let iconColor: Color
-
-    @State private var isCopied = false
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack {
-                Image(systemName: icon)
-                    .foregroundStyle(iconColor)
-                    .font(.subheadline.bold())
-                Text(title)
-                    .font(.subheadline.bold())
-                Spacer()
-                Button {
-                    UIPasteboard.general.string = address
-                    let generator = UIImpactFeedbackGenerator(style: .medium)
-                    generator.impactOccurred()
-                    withAnimation(.easeInOut(duration: 0.15)) {
-                        isCopied = true
-                    }
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
-                        withAnimation {
-                            isCopied = false
-                        }
-                    }
-                } label: {
-                    HStack(spacing: 4) {
-                        Image(systemName: isCopied ? "checkmark" : "doc.on.doc.fill")
-                        Text(isCopied ? "Copied!" : "Copy")
-                    }
-                    .font(.caption.bold())
-                    .foregroundStyle(isCopied ? Color.green : Theme.accent)
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 5)
-                    .background(isCopied ? Color.green.opacity(0.12) : Theme.accent.opacity(0.12))
-                    .clipShape(Capsule())
-                }
-            }
-
-            Text(address)
-                .font(.system(.caption2, design: .monospaced))
-                .foregroundStyle(.secondary)
-                .lineLimit(2)
-                .textSelection(.enabled)
-        }
-        .padding(12)
-        .background(Theme.card)
-        .clipShape(RoundedRectangle(cornerRadius: 12))
-    }
-}
-
-// MARK: - Donate View
-
-struct DonateView: View {
-    var isPopup: Bool = false
-    var onDismiss: (() -> Void)? = nil
+struct CreditRow: View {
+    let symbol: String
+    let colors: [Color]
+    let name: String
+    let role: String
+    var badge: String? = nil
 
     var body: some View {
-        VStack(spacing: 16) {
-            // Creator Card
-            VStack(alignment: .leading, spacing: 12) {
-                HStack(spacing: 10) {
-                    Image(systemName: "heart.circle.fill")
-                        .font(.system(size: 40))
-                        .foregroundStyle(.pink)
-
-                    VStack(alignment: .leading, spacing: 2) {
-                        HStack(spacing: 6) {
-                            Text("Maksym Reva")
-                                .font(.headline.bold())
-                            Text("🇺🇦")
-                                .font(.subheadline)
-                        }
-                        Text("@mak5er • Lead & Core Developer")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-                    Spacer()
-                }
-
-                // Social Links (Twitter & GitHub)
-                HStack(spacing: 10) {
-                    Link(destination: URL(string: "https://x.com/mak5er")!) {
-                        HStack(spacing: 5) {
-                            Image(systemName: "bubble.left.and.bubble.right.fill")
-                            Text("Twitter / X")
-                        }
-                        .font(.caption.bold())
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 10)
-                        .background(Theme.accent.opacity(0.12))
-                        .foregroundStyle(Theme.accent)
-                        .clipShape(RoundedRectangle(cornerRadius: 10))
-                    }
-
-                    Link(destination: URL(string: "https://github.com/mak5er")!) {
-                        HStack(spacing: 5) {
-                            Image(systemName: "link")
-                            Text("GitHub")
-                        }
-                        .font(.caption.bold())
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 10)
-                        .background(Color.primary.opacity(0.08))
-                        .foregroundStyle(.primary)
-                        .clipShape(RoundedRectangle(cornerRadius: 10))
+        HStack(spacing: 14) {
+            HubTile(symbol: symbol, colors: colors)
+            VStack(alignment: .leading, spacing: 3) {
+                HStack(spacing: 8) {
+                    Text(LocalizedStringKey(name)).font(.headline)
+                    if let badge = badge {
+                        Text(LocalizedStringKey(badge))
+                            .font(.caption2.bold())
+                            .foregroundStyle(Theme.accent)
+                            .padding(.horizontal, 7)
+                            .padding(.vertical, 2)
+                            .background(Capsule().fill(Theme.accent.opacity(0.16)))
                     }
                 }
-            }
-            .padding(14)
-            .background(Theme.card)
-            .clipShape(RoundedRectangle(cornerRadius: 14))
-
-            // Payment Methods
-            VStack(alignment: .leading, spacing: 10) {
-                Text("Donate & Support")
-                    .font(.caption.bold().uppercaseSmallCaps())
+                Text(LocalizedStringKey(role))
+                    .font(.subheadline)
                     .foregroundStyle(.secondary)
-                    .padding(.horizontal, 4)
-
-                // PayPal Button
-                Link(destination: URL(string: "https://www.paypal.com/donate/?hosted_button_id=98QRTC2HFRA4Y")!) {
-                    HStack(spacing: 10) {
-                        Image(systemName: "creditcard.fill")
-                            .font(.title3)
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("Donate with PayPal")
-                                .font(.subheadline.bold())
-                            Text("Recipient: Maksym Reva")
-                                .font(.caption2)
-                                .opacity(0.85)
-                        }
-                        Spacer()
-                        Image(systemName: "arrow.up.right.square.fill")
-                            .font(.subheadline)
-                    }
-                    .padding(14)
-                    .foregroundStyle(.white)
-                    .background(
-                        LinearGradient(
-                            colors: [Theme.accent, Theme.accentDeep],
-                            startPoint: .leading,
-                            endPoint: .trailing
-                        )
-                    )
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
-                }
-
-                // TON
-                CryptoDonationRow(
-                    title: "💎 TON (The Open Network)",
-                    address: "UQBm9KPhtMw-XVVjirUoa09wzrlyWsbeZhKfefl1Uw-qNZ-r",
-                    icon: "diamond.fill",
-                    iconColor: .cyan
-                )
-
-                // USDT TRC20
-                CryptoDonationRow(
-                    title: "💵 USDT (TRC20)",
-                    address: "TDkDMCyjYxgvkWUnQiF5Erk2RyPQMT6G1n",
-                    icon: "dollarsign.circle.fill",
-                    iconColor: .green
-                )
-
-                // BEP20
-                CryptoDonationRow(
-                    title: "🪙 BEP20 (BNB / USDT)",
-                    address: "0x0954dc491c502849d04956ef74634aa5931a08e8",
-                    icon: "bitcoinsign.circle.fill",
-                    iconColor: .orange
-                )
             }
-
-            Text("Thank you so much for supporting AirCard-iOS development! ❤️")
-                .font(.caption)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
-                .padding(.top, 4)
+            Spacer(minLength: 0)
         }
-        .padding(.horizontal)
+        .padding(14)
+        .hubCard()
     }
 }
 
-// MARK: - Support Popup Sheet (Startup Welcome)
-
-struct SupportPopupSheet: View {
+struct CreditsSheet: View {
     @Environment(\.dismiss) private var dismiss
-    @Binding var dontShowOnLaunch: Bool
 
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 18) {
-                    // Header Brand
-                    VStack(spacing: 8) {
-                        Image(systemName: "heart.circle.fill")
-                            .font(.system(size: 56))
-                            .foregroundStyle(.pink)
-
-                        Text("Welcome to AirCard-iOS!")
-                            .font(.title2.bold())
-
-                        Text("Free & Open Source • Developed by @mak5er")
-                            .font(.caption)
+                VStack(alignment: .leading, spacing: 14) {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("AirCard-iOS")
+                            .font(.system(size: 30, weight: .heavy, design: .rounded))
+                        Text("Apple Wallet Skins & Passcode Themes (iOS 18.0 – 27.2 b2)")
+                            .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }
+                    .padding(.horizontal, 4)
                     .padding(.top, 8)
 
-                    DonateView(isPopup: true, onDismiss: { dismiss() })
-
-                    VStack(spacing: 12) {
-                        Button {
-                            dismiss()
-                        } label: {
-                            Text("Continue to AirCard")
-                                .font(.headline)
-                                .frame(maxWidth: .infinity)
-                                .padding(.vertical, 14)
-                                .background(Theme.accent)
-                                .foregroundStyle(.white)
-                                .clipShape(RoundedRectangle(cornerRadius: 14))
-                        }
-
-                        Toggle(isOn: $dontShowOnLaunch) {
-                            Text("Don't show this popup on startup")
-                                .font(.footnote)
-                                .foregroundStyle(.secondary)
-                        }
-                        .padding(.horizontal, 4)
-
-                        Text("You can reopen donation options anytime in Credits › Donate ❤️")
-                            .font(.caption2)
-                            .foregroundStyle(.tertiary)
-                            .multilineTextAlignment(.center)
-                    }
-                    .padding(.horizontal)
-                    .padding(.bottom, 24)
+                    CreditRow(symbol: "person.fill", colors: HubColors.blue,
+                              name: "@mak5er", role: "Lead & Core Developer", badge: "Chief")
+                    CreditRow(symbol: "shippingbox.fill", colors: HubColors.green,
+                              name: "@merybist", role: "Base IPA Developer", badge: "Base")
+                    CreditRow(symbol: "cpu.fill", colors: HubColors.orange,
+                              name: "Core Exploit", role: "airlift (AirTraffic sync sandbox escape)")
+                    CreditRow(symbol: "circle.grid.3x3.fill", colors: HubColors.teal,
+                              name: "Passcode Themes", role: ".passthm standard (Cowabunga / Nugget)")
+                    CreditRow(symbol: "photo.stack.fill", colors: HubColors.green,
+                              name: "NeoSpring & PosterBoard",
+                              role: "SpringBoard reload & .tendies wallpapers (@neonmodder123, @skadz108, @rooootdev)")
+                    CreditRow(symbol: "paintbrush.fill", colors: HubColors.blue,
+                              name: "Mtech", role: "Fork, redesign & localization", badge: "Fork")
                 }
-                .padding(.vertical)
+                .padding(.horizontal, 18)
+                .padding(.bottom, 24)
             }
-            .navigationTitle("Support Creator")
+            .airScreen()
+            .navigationTitle("Credits")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    Button("Close") {
-                        dismiss()
-                    }
-                    .bold()
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done") { dismiss() }
                 }
             }
         }
-    }
-}
-
-// MARK: - Credits Sheet
-
-struct CreditsSheet: View {
-    @Environment(\.dismiss) private var dismiss
-    @State private var selectedTab: Int
-
-    init(initialTab: Int = 0) {
-        _selectedTab = State(initialValue: initialTab)
-    }
-
-    var body: some View {
-        NavigationStack {
-            VStack(spacing: 0) {
-                Picker("Section", selection: $selectedTab) {
-                    Text("Credits").tag(0)
-                    Text("Donate ❤️").tag(1)
-                }
-                .pickerStyle(.segmented)
-                .padding(.horizontal)
-                .padding(.top, 10)
-                .padding(.bottom, 8)
-
-                Divider()
-
-                ScrollView {
-                    if selectedTab == 0 {
-                        creditsContent
-                    } else {
-                        VStack(spacing: 20) {
-                            DonateView()
-                            Spacer(minLength: 20)
-                        }
-                        .padding(.vertical)
-                    }
-                }
-            }
-            .navigationTitle(selectedTab == 0 ? "Credits" : "Donate & Support")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    Button("Done") {
-                        dismiss()
-                    }
-                    .bold()
-                }
-            }
-        }
-        .presentationDetents([.medium, .large])
-    }
-
-    @ViewBuilder
-    private var creditsContent: some View {
-        VStack(spacing: 20) {
-            // Header Brand
-            VStack(spacing: 8) {
-                Image(systemName: "creditcard.circle.fill")
-                    .font(.system(size: 64))
-                    .foregroundStyle(Theme.accent)
-
-                Text("AirCard-iOS")
-                    .font(.title2.bold())
-
-                Text("Apple Wallet Skins & Passcode Themes (iOS 18.0 – 27.2 b2)")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .multilineTextAlignment(.center)
-            }
-            .padding(.top, 10)
-
-            // Donate banner inside credits
-            Button {
-                withAnimation {
-                    selectedTab = 1
-                }
-            } label: {
-                HStack(spacing: 10) {
-                    Image(systemName: "heart.fill")
-                        .foregroundStyle(.pink)
-                        .font(.title3)
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("Support @mak5er Development")
-                            .font(.subheadline.bold())
-                            .foregroundStyle(.primary)
-                        Text("PayPal & Crypto donation options available")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-                    Spacer()
-                    Image(systemName: "chevron.right")
-                        .font(.caption.bold())
-                        .foregroundStyle(.secondary)
-                }
-                .padding(12)
-                .background(Color.pink.opacity(0.1))
-                .clipShape(RoundedRectangle(cornerRadius: 12))
-            }
-            .padding(.horizontal)
-
-            Divider()
-
-            VStack(alignment: .leading, spacing: 14) {
-                // mak5er (Lead & Core Developer)
-                VStack(alignment: .leading, spacing: 10) {
-                    HStack {
-                        Label("Lead & Core Developer", systemImage: "crown.fill")
-                            .font(.caption.bold().uppercaseSmallCaps())
-                            .foregroundStyle(.orange)
-                        Spacer()
-                        Text("Chief")
-                            .font(.system(size: 10, weight: .bold, design: .rounded))
-                            .padding(.horizontal, 6)
-                            .padding(.vertical, 2)
-                            .background(Color.orange.opacity(0.15))
-                            .foregroundStyle(.orange)
-                            .clipShape(Capsule())
-                    }
-
-                    HStack(spacing: 8) {
-                        Text("@mak5er")
-                            .font(.headline.bold())
-
-                        Spacer()
-
-                        Link(destination: URL(string: "https://github.com/mak5er")!) {
-                            HStack(spacing: 4) {
-                                Image(systemName: "link")
-                                Text("GitHub")
-                            }
-                            .font(.caption.bold())
-                        }
-                        .buttonStyle(AirSecondaryButtonStyle())
-                        .controlSize(.small)
-
-                        Link(destination: URL(string: "https://x.com/mak5er")!) {
-                            HStack(spacing: 4) {
-                                Image(systemName: "bubble.left.and.bubble.right.fill")
-                                Text("Twitter / X")
-                            }
-                            .font(.caption.bold())
-                        }
-                        .buttonStyle(AirSecondaryButtonStyle())
-                        .controlSize(.small)
-                    }
-                }
-                .padding(14)
-                .background(Theme.card)
-                .clipShape(RoundedRectangle(cornerRadius: 14))
-
-                // merybist (Base IPA Developer)
-                VStack(alignment: .leading, spacing: 10) {
-                    HStack {
-                        Label("Base IPA Developer", systemImage: "hammer.fill")
-                            .font(.caption.bold().uppercaseSmallCaps())
-                            .foregroundStyle(Theme.accent)
-                        Spacer()
-                        Text("Base")
-                            .font(.system(size: 10, weight: .bold, design: .rounded))
-                            .padding(.horizontal, 6)
-                            .padding(.vertical, 2)
-                            .background(Theme.accent.opacity(0.15))
-                            .foregroundStyle(Theme.accent)
-                            .clipShape(Capsule())
-                    }
-
-                    HStack(spacing: 8) {
-                        Text("@merybist")
-                            .font(.headline.bold())
-
-                        Spacer()
-
-                        Link(destination: URL(string: "https://github.com/merybist")!) {
-                            HStack(spacing: 4) {
-                                Image(systemName: "link")
-                                Text("GitHub")
-                            }
-                            .font(.caption.bold())
-                        }
-                        .buttonStyle(AirSecondaryButtonStyle())
-                        .controlSize(.small)
-
-                        Link(destination: URL(string: "https://x.com/merybist")!) {
-                            HStack(spacing: 4) {
-                                Image(systemName: "bubble.left.and.bubble.right.fill")
-                                Text("Twitter / X")
-                            }
-                            .font(.caption.bold())
-                        }
-                        .buttonStyle(AirSecondaryButtonStyle())
-                        .controlSize(.small)
-                    }
-                }
-                .padding(14)
-                .background(Theme.card)
-                .clipShape(RoundedRectangle(cornerRadius: 14))
-
-                // Technology acknowledgments
-                VStack(alignment: .leading, spacing: 12) {
-                    HStack(spacing: 12) {
-                        Image(systemName: "bolt.shield.fill")
-                            .font(.title3)
-                            .foregroundStyle(.orange)
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("Core Exploit")
-                                .font(.subheadline.bold())
-                            Text("airlift (AirTraffic sync sandbox escape)")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                        }
-                    }
-
-                    Divider()
-
-                    HStack(spacing: 12) {
-                        Image(systemName: "lock.shield.fill")
-                            .font(.title3)
-                            .foregroundStyle(.purple)
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("Passcode Themes")
-                                .font(.subheadline.bold())
-                            Text(".passthm standard (Cowabunga / Nugget)")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                        }
-                    }
-
-                    Divider()
-
-                    HStack(spacing: 12) {
-                        Image(systemName: "bolt.fill")
-                            .font(.title3)
-                            .foregroundStyle(.yellow)
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("NeoSpring & PosterBoard")
-                                .font(.subheadline.bold())
-                            Text("SpringBoard reload & .tendies wallpapers (@neonmodder123, @skadz108, @rooootdev)")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                        }
-                    }
-                }
-                .padding(14)
-                .background(Theme.card2)
-                .clipShape(RoundedRectangle(cornerRadius: 14))
-            }
-            .padding(.horizontal)
-
-            Spacer(minLength: 20)
-        }
-        .padding(.vertical)
     }
 }
 
@@ -742,7 +311,7 @@ struct CompactLogView: View {
                     HStack(spacing: 4) {
                         Image(systemName: copied ? "checkmark" : "doc.on.doc")
                             .font(.system(size: 11, weight: .bold))
-                        Text(copied ? "Copied" : "Copy")
+                        Text(LocalizedStringKey(copied ? "Copied" : "Copy"))
                             .font(.system(size: 11, weight: .bold))
                     }
                     .foregroundStyle(copied ? Color.green : Theme.accent)
@@ -834,18 +403,18 @@ struct DocumentPickerView: UIViewControllerRepresentable {
 
 struct ContentView: View {
     @EnvironmentObject var vm: AppViewModel
-    @AppStorage("aircard.dont_show_support_on_launch") private var dontShowSupportOnLaunch: Bool = false
-    @State private var showSupportPopup: Bool = false
     @State private var showThemes: Bool = false
     @AppStorage(ThemeOption.storageKey) private var themeID: String = ThemeOption.defaultID
+    @AppStorage(AppLanguage.storageKey) private var lang: String = AppLanguage.systemDefault
 
     init() { AirAppearance.apply() }
 
     var body: some View {
         HomeView(showThemes: $showThemes)
-            .id(themeID)
+            .id(themeID + lang)
         .tint(Theme.accent)
         .preferredColorScheme(.dark)
+        .environment(\.locale, Locale(identifier: lang))
         .sheet(isPresented: $showThemes) { ThemePickerSheet() }
         .alert("Notice", isPresented: Binding(
             get: { vm.errorMessage != nil },
@@ -865,17 +434,9 @@ struct ContentView: View {
                 ShareSheet(items: [url])
             }
         }
-        .sheet(isPresented: $showSupportPopup) {
-            SupportPopupSheet(dontShowOnLaunch: $dontShowSupportOnLaunch)
-        }
         .onAppear {
             vm.showSuccessAlert = false
             vm.successAlertMessage = ""
-            if !dontShowSupportOnLaunch {
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
-                    showSupportPopup = true
-                }
-            }
         }
     }
 }
@@ -967,9 +528,9 @@ struct PairingTab: View {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text("Not Paired")
                                     .font(.subheadline.bold())
-                                Text(isIOS27OrNewer
+                                Text(LocalizedStringKey(isIOS27OrNewer
                                      ? "Pair on this iPhone below or import a pairing file."
-                                     : "Import a pairing file from SideStore, iLoader, or PC below.")
+                                     : "Import a pairing file from SideStore, iLoader, or PC below."))
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
                             }
@@ -1082,7 +643,7 @@ struct PairingTab: View {
                             VStack(alignment: .leading, spacing: 12) {
                                 HStack(spacing: 8) {
                                     ProgressView().scaleEffect(0.85)
-                                    Text(vm.pairingStatus.isEmpty ? "Starting local pairing host…" : vm.pairingStatus)
+                                    Text(vm.pairingStatus.isEmpty ? L("Starting local pairing host…") : vm.pairingStatus)
                                         .font(.subheadline)
                                         .foregroundStyle(.secondary)
                                 }
@@ -1167,7 +728,7 @@ struct PairingTab: View {
                                         Spacer()
                                         Image(systemName: "antenna.radiowaves.left.and.right")
                                             .font(.body.weight(.semibold))
-                                        Text(vm.hasPairingFile ? "Re-Pair This iPhone" : "Pair This iPhone")
+                                        Text(LocalizedStringKey(vm.hasPairingFile ? "Re-Pair This iPhone" : "Pair This iPhone"))
                                             .font(.headline)
                                         Spacer()
                                     }
@@ -1184,7 +745,7 @@ struct PairingTab: View {
                 if !vm.log.isEmpty {
                     Section {
                         CompactLogView(
-                            title: "Activity Log (\(vm.log.count) lines)",
+                            title: LF("Activity Log (%lld lines)", vm.log.count),
                             lines: vm.log,
                             onClear: { vm.log.removeAll() }
                         )
@@ -1202,7 +763,7 @@ struct PairingTab: View {
                         HStack(spacing: 4) {
                             Image(systemName: "heart.fill")
                                 .font(.caption)
-                            Text("Credits & Donate")
+                            Text("Credits")
                                 .font(.caption.bold())
                         }
                         .foregroundStyle(.pink)
@@ -1261,11 +822,11 @@ struct VPNStatusRow: View {
                     .font(.title3)
                     .foregroundStyle(vm.vpnUp ? .green : .orange)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(vm.vpnUp ? "Loopback VPN Active" : "Loopback VPN Not Detected")
+                    Text(LocalizedStringKey(vm.vpnUp ? "Loopback VPN Active" : "Loopback VPN Not Detected"))
                         .font(.subheadline.bold())
-                    Text(vm.vpnUp
+                    Text(LocalizedStringKey(vm.vpnUp
                          ? "RSD tunnel ready — exploit will connect."
-                         : "Connect LocalDevVPN before running flashes.")
+                         : "Connect LocalDevVPN before running flashes."))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -1279,7 +840,7 @@ struct VPNStatusRow: View {
                         "1. Open LocalDevVPN app and tap Connect.",
                         "2. Return to AirCard-iOS — status indicator turns green."
                     ], id: \.self) { step in
-                        Text(step)
+                        Text(LocalizedStringKey(step))
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
@@ -1585,7 +1146,7 @@ struct WalletCardsTab: View {
             .transaction { $0.animation = nil }
             .background(AirBackground())
             .airScreen()
-            .navigationTitle("Wallet Cards (\(vm.cards.count))")
+            .navigationTitle(LF("Wallet Cards (%lld)", vm.cards.count))
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
                     Button {
@@ -1593,7 +1154,7 @@ struct WalletCardsTab: View {
                     } label: {
                         HStack(spacing: 4) {
                             Image(systemName: vm.isScanningCards ? "stop.circle.fill" : "wave.3.left.circle")
-                            Text(vm.isScanningCards ? "Stop Scan" : "Scan Cards")
+                            Text(LocalizedStringKey(vm.isScanningCards ? "Stop Scan" : "Scan Cards"))
                         }
                         .font(.subheadline.bold())
                         .foregroundStyle(vm.isScanningCards ? .red : Theme.accent)
@@ -1644,7 +1205,7 @@ struct WalletCardsTab: View {
                             Button {
                                 showCredits = true
                             } label: {
-                                Label("Credits & Donate", systemImage: "heart.fill")
+                                Label("Credits", systemImage: "heart.fill")
                             }
                         }
                     } label: {
@@ -1817,7 +1378,7 @@ struct WalletCardsTab: View {
 
             if !vm.cardFlashLog.isEmpty {
                 CompactLogView(
-                    title: "Flash Log (\(vm.cardFlashLog.count) lines)",
+                    title: LF("Flash Log (%lld lines)", vm.cardFlashLog.count),
                     lines: vm.cardFlashLog,
                     onClear: { vm.cardFlashLog.removeAll() }
                 )
@@ -1908,7 +1469,7 @@ struct WalletCardsTab: View {
                     HStack(spacing: 6) {
                         Spacer()
                         Image(systemName: vm.isScanningCards ? "stop.circle.fill" : "wave.3.left.circle")
-                        Text(vm.isScanningCards ? "Stop Scan" : "Scan Cards")
+                        Text(LocalizedStringKey(vm.isScanningCards ? "Stop Scan" : "Scan Cards"))
                         Spacer()
                     }
                     .font(.headline)
@@ -1996,7 +1557,7 @@ struct PasscodeThemeTab: View {
                 Section {
                     Picker("Mode", selection: $vm.passcodeMode) {
                         ForEach(CreatorMode.allCases) { mode in
-                            Text(mode.rawValue).tag(mode)
+                            Text(LocalizedStringKey(mode.rawValue)).tag(mode)
                         }
                     }
                     .pickerStyle(.segmented)
@@ -2012,7 +1573,7 @@ struct PasscodeThemeTab: View {
                 if !vm.passthmFlashLog.isEmpty {
                     Section {
                         CompactLogView(
-                            title: "Flash Log (\(vm.passthmFlashLog.count) lines)",
+                            title: LF("Flash Log (%lld lines)", vm.passthmFlashLog.count),
                             lines: vm.passthmFlashLog,
                             onClear: { vm.passthmFlashLog.removeAll() }
                         )
@@ -2234,7 +1795,7 @@ struct PasscodeTargetSection: View {
                         .foregroundColor(.secondary)
                     Picker("System Language", selection: $vm.passcodeLanguageTarget) {
                         ForEach(PasscodeLanguageTarget.allCases) { item in
-                            Text(item.rawValue).tag(item)
+                            Text(LocalizedStringKey(item.rawValue)).tag(item)
                         }
                     }
                     .pickerStyle(.menu)
@@ -2250,7 +1811,7 @@ struct PasscodeTargetSection: View {
                         .foregroundColor(.secondary)
                     Picker("Font Weight / Style", selection: $vm.passcodeBoldTarget) {
                         ForEach(PasscodeBoldTarget.allCases) { item in
-                            Text(item.rawValue).tag(item)
+                            Text(LocalizedStringKey(item.rawValue)).tag(item)
                         }
                     }
                     .pickerStyle(.menu)
@@ -2270,7 +1831,7 @@ struct PasscodeTargetSection: View {
                             .foregroundColor(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                     } else {
-                        Text("Fast mode selected: only targets \(vm.passcodeLanguageTarget.rawValue) with \(vm.passcodeBoldTarget.rawValue).")
+                        Text(LF("Fast mode selected: only targets %@ with %@.", L(vm.passcodeLanguageTarget.rawValue), L(vm.passcodeBoldTarget.rawValue)))
                             .font(.caption2)
                             .foregroundColor(.primary)
                             .fixedSize(horizontal: false, vertical: true)
@@ -2301,7 +1862,7 @@ struct ThemeCreatorSection: View {
         Section("Slice Mode") {
             Picker("", selection: $vm.sliceMode) {
                 ForEach(SliceMode.allCases) { m in
-                    Text(m.rawValue).tag(m)
+                    Text(LocalizedStringKey(m.rawValue)).tag(m)
                 }
             }
             .pickerStyle(.segmented)
@@ -2428,7 +1989,7 @@ struct ThemeCreatorSection: View {
                             vm.updatePosterSlicing()
                         }
 
-                        Text(vm.maskToCircles ? "Artwork is clipped into individual circular button icons." : "Seamless artwork spans across dialer keys without circular cuts (Adobe Dog style).")
+                        Text(LocalizedStringKey(vm.maskToCircles ? "Artwork is clipped into individual circular button icons." : "Seamless artwork spans across dialer keys without circular cuts (Adobe Dog style)."))
                             .font(.caption2)
                             .foregroundColor(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
@@ -2511,7 +2072,7 @@ struct ThemeCreatorSection: View {
                     }
 
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Key \(btn.digit)")
+                        Text(LF("Key %@", btn.digit))
                             .font(.subheadline.weight(.medium))
                         if !btn.letters.isEmpty {
                             Text(btn.letters)
@@ -2544,7 +2105,7 @@ struct ThemeCreatorSection: View {
                 }
             }
         }
-        .confirmationDialog("Choose Key \(selectedDigitForPicker ?? "") Image Source", isPresented: $showKeySourceDialog, titleVisibility: .visible) {
+        .confirmationDialog(LF("Choose Key %@ Image Source", selectedDigitForPicker ?? ""), isPresented: $showKeySourceDialog, titleVisibility: .visible) {
             Button {
                 isKeyPhotosPickerPresented = true
             } label: {
@@ -2849,42 +2410,42 @@ struct ThemeOption: Identifiable {
     static let storageKey = "aircard.theme"
 
     static let all: [ThemeOption] = [
-        ThemeOption(id: "mint", name: "Мята",
+        ThemeOption(id: "mint", name: "Mint",
                     accent: Color(red: 0.36, green: 0.85, blue: 0.93),
                     accentDeep: Color(red: 0.15, green: 0.66, blue: 0.80),
                     bg: Color(red: 0.035, green: 0.040, blue: 0.045),
                     card: Color(red: 0.105, green: 0.112, blue: 0.120),
                     card2: Color(red: 0.145, green: 0.153, blue: 0.165),
                     onAccent: Color.black.opacity(0.85)),
-        ThemeOption(id: "green", name: "Зелёная",
+        ThemeOption(id: "green", name: "Green",
                     accent: Color(red: 0.13, green: 0.77, blue: 0.43),
                     accentDeep: Color(red: 0.05, green: 0.52, blue: 0.30),
                     bg: Color(red: 0.030, green: 0.043, blue: 0.036),
                     card: Color(red: 0.100, green: 0.115, blue: 0.106),
                     card2: Color(red: 0.140, green: 0.158, blue: 0.147),
                     onAccent: Color.white),
-        ThemeOption(id: "ocean", name: "Океан",
+        ThemeOption(id: "ocean", name: "Ocean",
                     accent: Color(red: 0.30, green: 0.58, blue: 1.00),
                     accentDeep: Color(red: 0.12, green: 0.38, blue: 0.88),
                     bg: Color(red: 0.030, green: 0.038, blue: 0.070),
                     card: Color(red: 0.100, green: 0.112, blue: 0.150),
                     card2: Color(red: 0.140, green: 0.155, blue: 0.205),
                     onAccent: Color.white),
-        ThemeOption(id: "violet", name: "Фиолет",
+        ThemeOption(id: "violet", name: "Violet",
                     accent: Color(red: 0.63, green: 0.47, blue: 1.00),
                     accentDeep: Color(red: 0.43, green: 0.27, blue: 0.86),
                     bg: Color(red: 0.045, green: 0.034, blue: 0.070),
                     card: Color(red: 0.118, green: 0.104, blue: 0.150),
                     card2: Color(red: 0.160, green: 0.145, blue: 0.205),
                     onAccent: Color.white),
-        ThemeOption(id: "sunset", name: "Закат",
+        ThemeOption(id: "sunset", name: "Sunset",
                     accent: Color(red: 1.00, green: 0.58, blue: 0.22),
                     accentDeep: Color(red: 0.90, green: 0.36, blue: 0.12),
                     bg: Color(red: 0.060, green: 0.040, blue: 0.032),
                     card: Color(red: 0.135, green: 0.110, blue: 0.098),
                     card2: Color(red: 0.180, green: 0.150, blue: 0.135),
                     onAccent: Color.black.opacity(0.85)),
-        ThemeOption(id: "rose", name: "Роза",
+        ThemeOption(id: "rose", name: "Rose",
                     accent: Color(red: 1.00, green: 0.40, blue: 0.58),
                     accentDeep: Color(red: 0.86, green: 0.20, blue: 0.42),
                     bg: Color(red: 0.062, green: 0.032, blue: 0.044),
@@ -3079,11 +2640,11 @@ struct HubRowLabel: View {
         HStack(spacing: 14) {
             HubTile(symbol: symbol, colors: colors)
             VStack(alignment: .leading, spacing: 3) {
-                Text(title)
+                Text(LocalizedStringKey(title))
                     .font(.headline)
                     .foregroundStyle(titleColor)
                 if let subtitle = subtitle {
-                    Text(subtitle)
+                    Text(LocalizedStringKey(subtitle))
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.leading)
@@ -3136,7 +2697,7 @@ struct HubSectionTitle: View {
         HStack(spacing: 10) {
             Image(systemName: symbol)
                 .font(.system(size: 15, weight: .semibold))
-            Text(title)
+            Text(LocalizedStringKey(title))
                 .font(.system(size: 17, weight: .semibold, design: .rounded))
         }
         .foregroundStyle(.secondary)
@@ -3162,8 +2723,8 @@ struct HubStatusRow: View {
             }
             .frame(width: 50, height: 50)
             VStack(alignment: .leading, spacing: 3) {
-                Text(title).font(.headline)
-                Text(subtitle)
+                Text(LocalizedStringKey(title)).font(.headline)
+                Text(LocalizedStringKey(subtitle))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.leading)
@@ -3189,14 +2750,14 @@ struct HubLogScreen: View {
     var body: some View {
         ScrollView {
             CompactLogView(
-                title: "Activity Log (\(vm.log.count) lines)",
+                title: LF("Activity Log (%lld lines)", vm.log.count),
                 lines: vm.log,
                 onClear: { vm.log.removeAll() }
             )
             .padding(16)
         }
         .airScreen()
-        .navigationTitle("Системный журнал")
+        .navigationTitle("System Log")
         .navigationBarTitleDisplayMode(.inline)
     }
 }
@@ -3205,7 +2766,10 @@ struct HomeView: View {
     @EnvironmentObject var vm: AppViewModel
     @Binding var showThemes: Bool
     @AppStorage(ThemeOption.storageKey) private var themeID: String = ThemeOption.defaultID
+    @AppStorage(AppLanguage.storageKey) private var lang: String = AppLanguage.systemDefault
+    @Environment(\.scenePhase) private var scenePhase
     @State private var showRespringConfirm = false
+    private let ticker = Timer.publish(every: 2, on: .main, in: .common).autoconnect()
 
     init(showThemes: Binding<Bool>) {
         _showThemes = showThemes
@@ -3214,49 +2778,22 @@ struct HomeView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 14) {
+                VStack(alignment: .leading, spacing: 16) {
                     header
-                    deviceCard
-
-                    HubSectionTitle(symbol: "network", title: "Сеть и сопряжение")
-                    networkCard
-
-                    HubSectionTitle(symbol: "sparkles", title: "Функции")
-                    HubLink(symbol: "creditcard.fill", colors: HubColors.blue,
-                            title: "Карты Wallet",
-                            subtitle: "Свои обложки для карт Apple Pay") { WalletCardsTab() }
-                    HubLink(symbol: "circle.grid.3x3.fill", colors: HubColors.teal,
-                            title: "Темы экрана пароля",
-                            subtitle: "Создавайте свой стиль кнопок код-пароля") { PasscodeThemeTab() }
-                    HubLink(symbol: "photo.stack.fill", colors: HubColors.green,
-                            title: "Анимированные обои",
-                            subtitle: "Импорт пакетов .tendies и сброс коллекций") { TendiesView() }
-
-                    HubSectionTitle(symbol: "arrow.triangle.2.circlepath", title: "Действия")
-                    Button {
-                        showRespringConfirm = true
-                    } label: {
-                        HubRowLabel(symbol: "arrow.clockwise", colors: HubColors.blue,
-                                    title: "Быстрый перезапуск (Respring)",
-                                    showChevron: false, titleColor: Theme.accent)
-                    }
-                    .buttonStyle(.plain)
-
-                    HubSectionTitle(symbol: "doc.text", title: "Диагностика")
-                    HubLink(symbol: "text.alignleft", colors: HubColors.green,
-                            title: "Системный журнал",
-                            subtitle: "Просмотр и экспорт логов работы приложения") { HubLogScreen() }
+                    statusStrip
+                    deviceBanner
+                    bento
                 }
                 .padding(.horizontal, 18)
                 .padding(.bottom, 32)
             }
             .airScreen()
             .toolbar(.hidden, for: .navigationBar)
-            .confirmationDialog("Выполнить Respring?",
+            .confirmationDialog("Run Respring?",
                                 isPresented: $showRespringConfirm,
                                 titleVisibility: .visible) {
                 Button("Respring") { vm.respringDevice() }
-                Button("Отмена", role: .cancel) {}
+                Button("Cancel", role: .cancel) {}
             }
             .onAppear {
                 vm.refreshNetworkStatus()
@@ -3266,133 +2803,237 @@ struct HomeView: View {
                 vm.refreshNetworkStatus()
                 vm.refreshPairingFile()
             }
+            .onReceive(ticker) { _ in vm.pollNetworkStatus() }
+            .onChange(of: scenePhase) { _, phase in
+                if phase == .active { vm.refreshNetworkStatus() }
+            }
         }
+    }
+
+    private var vpnSubtitle: String {
+        if vm.vpnUp {
+            if let t = NetworkStatus.activeTunnel(deviceIP: vm.deviceIP) {
+                return LF("Tunnel %@ · %@", t.name, t.ip)
+            }
+            return L("Tunnel is ready")
+        }
+        return L("Open LocalDevVPN and tap Connect")
+    }
+
+    private var statusCaption: String {
+        let pairing = vm.hasPairingFile ? vm.pairingFileName : L("Not paired")
+        return "VPN: \(vpnSubtitle)  ·  \(pairing)"
     }
 
     private var header: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            Text("AirCard")
-                .font(.system(size: 46, weight: .heavy, design: .rounded))
-            Link(destination: URL(string: "https://t.me/mtech2027")!) {
-                HStack(spacing: 10) {
-                    Image(systemName: "paperplane.fill")
-                    Text("by Mtech").fontWeight(.semibold)
+        HStack(alignment: .top) {
+            VStack(alignment: .leading, spacing: 6) {
+                HStack(spacing: 6) {
+                    Text("AirCard")
+                        .font(.system(size: 30, weight: .black, design: .monospaced))
+                    Rectangle()
+                        .fill(Theme.accent)
+                        .frame(width: 10, height: 24)
                 }
-                .foregroundStyle(Theme.onAccent)
-                .padding(.horizontal, 22)
-                .padding(.vertical, 12)
-                .background(
-                    Capsule().fill(
-                        LinearGradient(colors: [Theme.accent, Theme.accentDeep],
-                                       startPoint: .leading,
-                                       endPoint: .trailing)
-                    )
-                )
-                .shadow(color: Theme.accent.opacity(0.35), radius: 14, x: 0, y: 4)
+                Link(destination: URL(string: "https://t.me/mtech2027")!) {
+                    HStack(spacing: 4) {
+                        Text("by Mtech")
+                        Image(systemName: "arrow.up.right")
+                    }
+                    .font(.system(size: 12, weight: .semibold, design: .monospaced))
+                    .foregroundStyle(Theme.accent)
+                }
+            }
+            Spacer()
+            HStack(spacing: 10) {
+                Button {
+                    lang = (lang == "ru") ? "en" : "ru"
+                } label: {
+                    Text(verbatim: lang.uppercased())
+                        .font(.system(size: 13, weight: .heavy, design: .monospaced))
+                        .frame(width: 44, height: 44)
+                        .background(Circle().fill(Theme.card))
+                        .overlay(Circle().stroke(Theme.stroke, lineWidth: 1))
+                }
+                .buttonStyle(.plain)
+                Button {
+                    showThemes = true
+                } label: {
+                    Image(systemName: "paintpalette.fill")
+                        .font(.system(size: 17, weight: .semibold))
+                        .foregroundStyle(Theme.accent)
+                        .frame(width: 44, height: 44)
+                        .background(Circle().fill(Theme.card))
+                        .overlay(Circle().stroke(Theme.stroke, lineWidth: 1))
+                }
+                .buttonStyle(.plain)
             }
         }
-        .padding(.top, 28)
-        .padding(.horizontal, 4)
+        .padding(.top, 24)
+        .padding(.horizontal, 2)
     }
 
-    private var deviceCard: some View {
-        VStack(spacing: 0) {
-            HStack(spacing: 16) {
-                Image(systemName: "iphone")
-                    .font(.system(size: 64, weight: .thin))
-                    .foregroundStyle(
-                        LinearGradient(colors: [Theme.accent, Theme.accentDeep],
-                                       startPoint: .top,
-                                       endPoint: .bottom)
-                    )
-                    .frame(width: 84)
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(hubDeviceModel())
-                        .font(.title2.bold())
-                    Text("iOS \(UIDevice.current.systemVersion)")
-                        .font(.title3)
-                        .foregroundStyle(.secondary)
-                    VStack(alignment: .leading, spacing: 1) {
-                        Text("AirLift").font(.footnote.bold())
-                        Text("iOS 18.0 – 27.2 beta 2").font(.caption)
+    private func statusChip(_ title: LocalizedStringKey, ok: Bool) -> some View {
+        HStack(spacing: 8) {
+            Circle()
+                .fill(ok ? Color.green : Color.orange)
+                .frame(width: 8, height: 8)
+                .shadow(color: (ok ? Color.green : Color.orange).opacity(0.8), radius: 4)
+            Text(title)
+                .font(.system(size: 13, weight: .semibold, design: .monospaced))
+                .foregroundStyle(Color.primary)
+            Spacer(minLength: 0)
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 12)
+        .frame(maxWidth: .infinity)
+        .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Theme.card))
+        .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(Theme.stroke, lineWidth: 1))
+    }
+
+    private var statusStrip: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 8) {
+                statusChip("Wi-Fi", ok: vm.wifiUp)
+                if vm.vpnUp {
+                    statusChip("VPN", ok: true)
+                } else {
+                    Link(destination: URL(string: "localdevvpn://")!) {
+                        statusChip("VPN", ok: false)
                     }
-                    .foregroundStyle(Theme.accent)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 7)
-                    .background(Capsule().fill(Theme.accent.opacity(0.16)))
                 }
-                Spacer(minLength: 0)
+                NavigationLink {
+                    PairingTab()
+                } label: {
+                    statusChip("Pairing", ok: vm.hasPairingFile)
+                }
+                .buttonStyle(.plain)
             }
-            .padding(18)
+            Text(statusCaption)
+                .font(.system(size: 11, design: .monospaced))
+                .foregroundStyle(.secondary)
+                .padding(.horizontal, 4)
+        }
+    }
 
-            Rectangle().fill(Theme.stroke).frame(height: 1).padding(.horizontal, 18)
+    private var deviceBanner: some View {
+        HStack(alignment: .center, spacing: 12) {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(hubDeviceModel())
+                    .font(.system(size: 22, weight: .bold, design: .monospaced))
+                Text("iOS \(UIDevice.current.systemVersion)")
+                    .font(.system(size: 15, design: .monospaced))
+                    .foregroundStyle(.secondary)
+                Text("AirLift · iOS 18.0 – 27.2 beta 2")
+                    .font(.system(size: 11, weight: .semibold, design: .monospaced))
+                    .foregroundStyle(Theme.accent)
+                    .padding(.top, 4)
+            }
+            Spacer(minLength: 8)
+            Image(systemName: "iphone")
+                .font(.system(size: 54, weight: .ultraLight))
+                .foregroundStyle(Theme.accent)
+        }
+        .padding(18)
+        .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Theme.card))
+        .overlay(
+            RoundedRectangle(cornerRadius: 18, style: .continuous)
+                .stroke(Theme.accent.opacity(0.35), lineWidth: 1)
+        )
+    }
 
-            Button {
-                showThemes = true
+    private var bento: some View {
+        VStack(spacing: 12) {
+            HStack(spacing: 12) {
+                NavigationLink {
+                    WalletCardsTab()
+                } label: {
+                    BentoTile(symbol: "creditcard.fill",
+                              title: "Wallet Cards",
+                              subtitle: "Custom skins for Apple Pay cards")
+                }
+                .buttonStyle(.plain)
+                NavigationLink {
+                    PasscodeThemeTab()
+                } label: {
+                    BentoTile(symbol: "circle.grid.3x3.fill",
+                              title: "Passcode Screen Themes",
+                              subtitle: "Create your own passcode keypad style")
+                }
+                .buttonStyle(.plain)
+            }
+            HStack(spacing: 12) {
+                NavigationLink {
+                    TendiesView()
+                } label: {
+                    BentoTile(symbol: "photo.stack.fill",
+                              title: "Animated Wallpapers",
+                              subtitle: "Import .tendies packs and reset collections")
+                }
+                .buttonStyle(.plain)
+                Button {
+                    showRespringConfirm = true
+                } label: {
+                    BentoTile(symbol: "arrow.clockwise",
+                              title: "Respring",
+                              subtitle: "Quick restart")
+                }
+                .buttonStyle(.plain)
+            }
+            NavigationLink {
+                HubLogScreen()
             } label: {
-                HStack {
-                    Image(systemName: "paintpalette.fill")
+                HStack(spacing: 12) {
+                    Image(systemName: "text.alignleft")
                         .foregroundStyle(Theme.accent)
-                    Text("Тема оформления")
-                        .font(.headline)
+                    Text("System Log")
+                        .font(.system(size: 15, weight: .semibold))
                     Spacer()
-                    Text(ThemeOption.find(themeID).name)
-                        .foregroundStyle(.secondary)
                     Image(systemName: "chevron.right")
                         .font(.footnote.bold())
                         .foregroundStyle(.tertiary)
                 }
-                .padding(.horizontal, 18)
-                .padding(.vertical, 15)
-                .contentShape(Rectangle())
+                .padding(.horizontal, 16)
+                .padding(.vertical, 14)
+                .hubCard()
             }
             .buttonStyle(.plain)
         }
-        .hubCard()
     }
+}
 
-    private var networkCard: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            HubStatusRow(symbol: "wifi",
-                         ok: vm.wifiUp,
-                         title: vm.wifiUp ? "Wi-Fi подключён" : "Wi-Fi не подключён",
-                         subtitle: vm.wifiUp ? "Беспроводной интерфейс доступен" : "Подключитесь к сети Wi-Fi")
-            HubStatusRow(symbol: vm.vpnUp ? "checkmark.shield.fill" : "exclamationmark.shield.fill",
-                         ok: vm.vpnUp,
-                         title: vm.vpnUp ? "Local Dev VPN активен" : "Local Dev VPN отключён",
-                         subtitle: vm.vpnUp ? "Туннель готов к работе" : "Включите подсеть 10.7.x.x")
-            if !vm.vpnUp {
-                Link(destination: URL(string: "localdevvpn://")!) {
-                    HStack(spacing: 10) {
-                        Image(systemName: "shield.lefthalf.filled")
-                        Text("Открыть LocalDevVPN").fontWeight(.semibold)
-                        Spacer()
-                        Image(systemName: "arrow.up.right")
-                    }
-                    .foregroundStyle(Color.orange)
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 12)
-                    .background(
-                        RoundedRectangle(cornerRadius: 14, style: .continuous)
-                            .fill(Color.orange.opacity(0.18))
-                    )
-                }
+struct BentoTile: View {
+    let symbol: String
+    let title: LocalizedStringKey
+    let subtitle: LocalizedStringKey
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            HStack {
+                Image(systemName: symbol)
+                    .font(.system(size: 28, weight: .semibold))
+                    .foregroundStyle(Theme.accent)
+                Spacer()
+                Image(systemName: "arrow.up.right")
+                    .font(.system(size: 12, weight: .bold))
+                    .foregroundStyle(.tertiary)
             }
-            NavigationLink {
-                PairingTab()
-            } label: {
-                HubStatusRow(symbol: "link",
-                             ok: vm.hasPairingFile,
-                             title: vm.hasPairingFile ? "Сопряжение активно" : "Нет сопряжения",
-                             subtitle: vm.hasPairingFile
-                                ? vm.pairingFileName
-                                : "Импортируйте файл или сопрягите на устройстве",
-                             showChevron: true)
-            }
-            .buttonStyle(.plain)
+            Spacer(minLength: 12)
+            Text(title)
+                .font(.system(size: 16, weight: .bold))
+                .multilineTextAlignment(.leading)
+            Text(subtitle)
+                .font(.system(size: 12))
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.leading)
+                .lineLimit(3)
+                .padding(.top, 3)
         }
         .padding(16)
-        .hubCard()
+        .frame(maxWidth: .infinity, minHeight: 156, alignment: .leading)
+        .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Theme.card))
+        .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(Theme.stroke, lineWidth: 1))
+        .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
 }
 
@@ -3412,7 +3053,7 @@ struct ThemeSwatchCard: View {
                     .overlay(Circle().stroke(Color.white.opacity(0.25), lineWidth: 1))
             }
             HStack {
-                Text(option.name)
+                Text(LocalizedStringKey(option.name))
                     .font(.subheadline.bold())
                     .foregroundStyle(Color.white)
                 Spacer()
@@ -3454,11 +3095,11 @@ struct ThemePickerSheet: View {
                 .padding(16)
             }
             .airScreen()
-            .navigationTitle("Тема оформления")
+            .navigationTitle("Appearance")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Готово") { dismiss() }
+                    Button("Done") { dismiss() }
                 }
             }
         }
@@ -3467,4 +3108,35 @@ struct ThemePickerSheet: View {
         .preferredColorScheme(.dark)
         .presentationDetents([.medium, .large])
     }
+}
+
+
+// MARK: - Localization helpers
+
+enum AppLanguage {
+    static let storageKey = "aircard.lang"
+
+    static var systemDefault: String {
+        let first = Locale.preferredLanguages.first ?? "en"
+        return first.hasPrefix("ru") ? "ru" : "en"
+    }
+
+    static var current: String {
+        UserDefaults.standard.string(forKey: storageKey) ?? systemDefault
+    }
+}
+
+/// Translates a string for the language chosen inside the app.
+func L(_ key: String) -> String {
+    let lang = AppLanguage.current
+    if lang != "en",
+       let path = Bundle.main.path(forResource: lang, ofType: "lproj"),
+       let bundle = Bundle(path: path) {
+        return bundle.localizedString(forKey: key, value: key, table: nil)
+    }
+    return key
+}
+
+func LF(_ key: String, _ args: CVarArg...) -> String {
+    String(format: L(key), arguments: args)
 }

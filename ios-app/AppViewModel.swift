@@ -191,7 +191,7 @@ final class AppViewModel: ObservableObject {
         defer { if isSecured { sourceURL.stopAccessingSecurityScopedResource() } }
 
         guard let data = try? Data(contentsOf: sourceURL), !data.isEmpty else {
-            errorMessage = "Selected pairing file is empty or could not be read."
+            errorMessage = L("Selected pairing file is empty or could not be read.")
             return false
         }
 
@@ -214,11 +214,11 @@ final class AppViewModel: ObservableObject {
             PairingController.customPairingFilePath = aircardURL.path
             refreshPairingFile()
             let display = originalName ?? sourceURL.lastPathComponent
-            pairingStatus = "Pairing file loaded ✅ (\(display))"
+            pairingStatus = LF("Pairing file loaded ✅ (%@)", display)
             log.append("Imported pairing file: \(display) (\(data.count) bytes)")
             return true
         } catch {
-            errorMessage = "Failed to save pairing file: \(error.localizedDescription)"
+            errorMessage = LF("Failed to save pairing file: %@", error.localizedDescription)
             return false
         }
     }
@@ -232,7 +232,7 @@ final class AppViewModel: ObservableObject {
         hasPairingFile = exists
         pairingFileName = exists ? (path as NSString).lastPathComponent : ""
         if exists {
-            pairingStatus = "Active: \(pairingFileName) ✅"
+            pairingStatus = LF("Active: %@ ✅", pairingFileName)
             log.append("Selected pairing file: \(pairingFileName)")
         }
         scanDocumentsDirectory()
@@ -260,7 +260,7 @@ final class AppViewModel: ObservableObject {
     func startPairing() {
         pairingPhase = .pairing
         pairingPIN = nil
-        pairingStatus = "Starting local host…"
+        pairingStatus = L("Starting local host…")
         errorMessage = nil
 
         let ctrl = PairingController.shared
@@ -271,16 +271,16 @@ final class AppViewModel: ObservableObject {
                 await MainActor.run {
                     self.pairingPhase = .idle
                     self.refreshPairingFile()
-                    self.pairingStatus = "Paired successfully! ✅"
+                    self.pairingStatus = L("Paired successfully! ✅")
                     self.log.append("Pairing complete: \(path)")
                 }
             } catch is CancellationError {
                 self.pairingPhase = .idle
-                self.pairingStatus = "Cancelled."
+                self.pairingStatus = L("Cancelled.")
             } catch {
                 self.pairingPhase = .idle
                 self.pairingStatus = ""
-                self.errorMessage = "Pairing failed: \(error.localizedDescription)"
+                self.errorMessage = LF("Pairing failed: %@", error.localizedDescription)
             }
         }
 
@@ -307,7 +307,7 @@ final class AppViewModel: ObservableObject {
         PairingController.deleteStoredPairingCredentials()
         hasPairingFile = false
         pairingFileName = ""
-        pairingStatus = "Pairing file deleted"
+        pairingStatus = L("Pairing file deleted")
         log.append("Deleted active pairing credentials")
         scanDocumentsDirectory()
     }
@@ -321,6 +321,22 @@ final class AppViewModel: ObservableObject {
         wifiUp = wifi
         networkDetail = detail
         syncTargetHostsToRust()
+    }
+
+    /// Lightweight periodic check: publishes only when the VPN / Wi-Fi state really changed.
+    func pollNetworkStatus() {
+        let (vpn, wifi, detail) = NetworkStatus.summarize(deviceIP: deviceIP)
+        let changed = vpn != vpnUp || wifi != wifiUp
+        if changed {
+            vpnUp = vpn
+            wifiUp = wifi
+        }
+        if detail != networkDetail {
+            networkDetail = detail
+        }
+        if changed {
+            syncTargetHostsToRust()
+        }
     }
 
     /// Synchronizes the active device IP and candidate host addresses to the Rust core
@@ -391,7 +407,7 @@ final class AppViewModel: ObservableObject {
     func startCardScanning() {
         guard !isScanningCards else { return }
         guard hasPairingFile else {
-            errorMessage = "Pairing file is required before scanning. Pair this iPhone or select a .plist first."
+            errorMessage = L("Pairing file is required before scanning. Pair this iPhone or select a .plist first.")
             return
         }
         syncTargetHostsToRust()
@@ -400,7 +416,7 @@ final class AppViewModel: ObservableObject {
         t.disablesAnimations = true
         withTransaction(t) {
             isScanningCards = true
-            scanStatusText = "Open Apple Pay (double-click Side button) and tap your card…"
+            scanStatusText = L("Open Apple Pay (double-click Side button) and tap your card…")
         }
         log.append("Started live card scanner…")
 
@@ -445,11 +461,11 @@ final class AppViewModel: ObservableObject {
                 vm.isScanningCards = false
                 if rc != 0 {
                     let msg = errStr ?? "rc=\(rc)"
-                    vm.scanStatusText = "Scanner stopped: \(msg)"
+                    vm.scanStatusText = LF("Scanner stopped: %@", msg)
                     vm.log.append("❌ Scanner error: \(msg)")
-                    vm.errorMessage = "Card scanner error: \(msg)"
+                    vm.errorMessage = LF("Card scanner error: %@", msg)
                 } else {
-                    vm.scanStatusText = "Scanning stopped. Total cards: \(vm.cards.count)."
+                    vm.scanStatusText = LF("Scanning stopped. Total cards: %lld.", vm.cards.count)
                     vm.log.append("Scanning stopped. Total cards: \(vm.cards.count).")
                 }
             }
@@ -466,7 +482,7 @@ final class AppViewModel: ObservableObject {
         t.disablesAnimations = true
         withTransaction(t) {
             isScanningCards = false
-            scanStatusText = "Scanning stopped. Total cards: \(cards.count)."
+            scanStatusText = LF("Scanning stopped. Total cards: %lld.", cards.count)
         }
         saveCards()
     }
@@ -559,7 +575,7 @@ final class AppViewModel: ObservableObject {
         self.cards.append(newCard)
         self.saveCards()
         let netSuffix = network != nil ? " (\(network!.displayName))" : ""
-        self.scanStatusText = "Found card: \(id)\(netSuffix)"
+        self.scanStatusText = LF("Found card: %@%@", id, netSuffix)
         self.log.append("Found card: \(id)\(netSuffix)")
         UIImpactFeedbackGenerator(style: .heavy).impactOccurred()
     }
@@ -868,7 +884,7 @@ final class AppViewModel: ObservableObject {
                     self.cardFlashPhase = .done(ok: true)
                     self.cardFlashProgress = 1.0
                     self.cardFlashLog.append("🎉 \(successCount)/\(selected.count) card(s) flashed! Force-close Wallet app to see changes.")
-                    self.successAlertMessage = "Skins successfully applied to \(successCount) card(s)!\n\nImportant Notes:\n• Force-close the Wallet app from the App Switcher (or reboot) to refresh cached card art.\n• Apple Card uses dynamic Metal GPU rendering and cannot have custom static artwork applied."
+                    self.successAlertMessage = LF("Skins successfully applied to %lld card(s)!\n\nImportant Notes:\n• Force-close the Wallet app from the App Switcher (or reboot) to refresh cached card art.\n• Apple Card uses dynamic Metal GPU rendering and cannot have custom static artwork applied.", successCount)
                     self.showSuccessAlert = true
                 } else {
                     self.cardFlashPhase = .done(ok: false)
@@ -959,7 +975,7 @@ final class AppViewModel: ObservableObject {
                         rawKeyData: rawData
                     )
                 } else {
-                    self.errorMessage = "Failed to read .passthm — invalid or unsupported format."
+                    self.errorMessage = L("Failed to read .passthm — invalid or unsupported format.")
                 }
             }
         }
@@ -1008,7 +1024,7 @@ final class AppViewModel: ObservableObject {
         }
 
         guard !keys.isEmpty else {
-            errorMessage = "No key images loaded."
+            errorMessage = L("No key images loaded.")
             return
         }
 
@@ -1179,7 +1195,7 @@ final class AppViewModel: ObservableObject {
                     self.passthmFlashProgress = 1.0
                     self.passthmFlashPhase = .done(ok: true)
                     self.passthmFlashLog.append("🎉 Passcode theme applied! Lock your iPhone to see it.")
-                    self.successAlertMessage = "Passcode theme successfully applied!\n\nLock your iPhone (or restart) to see your new passcode keypad."
+                    self.successAlertMessage = L("Passcode theme successfully applied!\n\nLock your iPhone (or restart) to see your new passcode keypad.")
                     self.showSuccessAlert = true
                 } else {
                     self.passthmFlashPhase = .done(ok: false)
@@ -1192,7 +1208,7 @@ final class AppViewModel: ObservableObject {
     func exportPassthm() -> URL? {
         let keys = effectiveKeys
         guard !keys.isEmpty else {
-            errorMessage = "Please configure at least one key before exporting."
+            errorMessage = L("Please configure at least one key before exporting.")
             return nil
         }
         do {
@@ -1209,7 +1225,7 @@ final class AppViewModel: ObservableObject {
             self.showShareSheet = true
             return tempURL
         } catch {
-            errorMessage = "Failed to export theme: \(error.localizedDescription)"
+            errorMessage = LF("Failed to export theme: %@", error.localizedDescription)
             return nil
         }
     }
@@ -1268,7 +1284,7 @@ final class AppViewModel: ObservableObject {
                 }
             } catch {
                 await MainActor.run {
-                    self.errorMessage = "Failed to import \(url.lastPathComponent): \(error.localizedDescription)"
+                    self.errorMessage = LF("Failed to import %@: %@", url.lastPathComponent, error.localizedDescription)
                 }
             }
         }
@@ -1285,7 +1301,7 @@ final class AppViewModel: ObservableObject {
         guard FileManager.default.fileExists(atPath: pairingPath) else {
             if !silent {
                 await MainActor.run {
-                    self.errorMessage = "No pairing file active. Pair your device first in the Pairing tab."
+                    self.errorMessage = L("No pairing file active. Pair your device first in the Pairing tab.")
                 }
             }
             return
@@ -1305,7 +1321,7 @@ final class AppViewModel: ObservableObject {
         } catch {
             if !silent {
                 await MainActor.run {
-                    self.errorMessage = "Auto-detect failed: \(error.localizedDescription)\nEnsure LocalDevVPN is connected and device is unlocked."
+                    self.errorMessage = LF("Auto-detect failed: %@\nEnsure LocalDevVPN is connected and device is unlocked.", error.localizedDescription)
                 }
             }
         }
@@ -1314,13 +1330,13 @@ final class AppViewModel: ObservableObject {
     func flashSelectedTendies() async {
         let selected = tendieItems.filter { $0.isSelected }
         guard !selected.isEmpty else {
-            errorMessage = "No wallpapers selected to flash."
+            errorMessage = L("No wallpapers selected to flash.")
             return
         }
 
         let pairingPath = PairingController.pairingFilePath()
         guard FileManager.default.fileExists(atPath: pairingPath) else {
-            errorMessage = "No pairing file active. Please pair your device first."
+            errorMessage = L("No pairing file active. Please pair your device first.")
             return
         }
 
@@ -1331,7 +1347,7 @@ final class AppViewModel: ObservableObject {
                 self.posterBoardContainer = container
                 UserDefaults.standard.set(container, forKey: "aircard.posterboard_container")
             } catch {
-                errorMessage = "PosterBoard container could not be found automatically. Ensure LocalDevVPN is connected and iPhone is unlocked."
+                errorMessage = L("PosterBoard container could not be found automatically. Ensure LocalDevVPN is connected and iPhone is unlocked.")
                 return
             }
         }

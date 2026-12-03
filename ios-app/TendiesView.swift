@@ -54,7 +54,7 @@ struct TendiesView: View {
                         HStack(spacing: 8) {
                             Spacer()
                             Image(systemName: "doc.badge.plus")
-                            Text(vm.tendieItems.isEmpty ? "Choose .tendies from Files…" : "Import More Wallpapers…")
+                            Text(LocalizedStringKey(vm.tendieItems.isEmpty ? "Choose .tendies from Files…" : "Import More Wallpapers…"))
                             Spacer()
                         }
                         .font(.headline)
@@ -88,7 +88,7 @@ struct TendiesView: View {
                 if !vm.tendieItems.isEmpty {
                     Section {
                         HStack {
-                            Text("\(vm.tendieItems.count) Wallpapers Imported")
+                            Text(LF("%lld Wallpapers Imported", vm.tendieItems.count))
                                 .font(.caption.bold())
                                 .foregroundColor(.secondary)
                             Spacer()
@@ -151,7 +151,7 @@ struct TendiesView: View {
                                 HStack(spacing: 8) {
                                     Spacer()
                                     Image(systemName: "sparkles")
-                                    Text("Flash \(selectedCount) Wallpaper\(selectedCount == 1 ? "" : "s")")
+                                    Text(selectedCount == 1 ? L("Flash 1 Wallpaper") : LF("Flash %lld Wallpapers", selectedCount))
                                     Spacer()
                                 }
                                 .font(.headline)
@@ -190,7 +190,7 @@ struct TendiesView: View {
                 if !vm.tendiesFlashLog.isEmpty {
                     Section {
                         CompactLogView(
-                            title: "Flash Log (\(vm.tendiesFlashLog.count) lines)",
+                            title: LF("Flash Log (%lld lines)", vm.tendiesFlashLog.count),
                             lines: vm.tendiesFlashLog,
                             onClear: { vm.tendiesFlashLog.removeAll() }
                         )
@@ -281,7 +281,7 @@ struct TendieRowView: View {
                     .lineLimit(1)
 
                 HStack(spacing: 6) {
-                    Text(item.posterType.rawValue)
+                    Text(LocalizedStringKey(item.posterType.rawValue))
                         .font(.caption2.bold())
                         .foregroundColor(item.posterType.badgeColor)
 
@@ -289,7 +289,7 @@ struct TendieRowView: View {
                         .font(.caption2)
                         .foregroundColor(.secondary)
 
-                    Text("\(item.descriptorCount) item\(item.descriptorCount == 1 ? "" : "s")")
+                    Text(item.descriptorCount == 1 ? L("1 item") : LF("%lld items", item.descriptorCount))
                         .font(.caption2)
                         .foregroundColor(.secondary)
                 }
@@ -343,14 +343,14 @@ struct TendieDetailSheet: View {
                 }
 
                 Section("Information") {
-                    detailRow(title: "Name", value: item.name)
-                    detailRow(title: "File Name", value: item.fileName)
-                    detailRow(title: "Type", value: item.posterType.rawValue)
-                    detailRow(title: "Descriptors", value: "\(item.descriptorCount)")
-                    detailRow(title: "Target Extension", value: item.posterType.extensionBundleId)
-                    detailRow(title: "Format", value: item.isContainer ? "App Container" : "Descriptor Archive")
+                    detailRow(title: L("Name"), value: item.name)
+                    detailRow(title: L("File Name"), value: item.fileName)
+                    detailRow(title: L("Type"), value: L(item.posterType.rawValue))
+                    detailRow(title: L("Descriptors"), value: "\(item.descriptorCount)")
+                    detailRow(title: L("Target Extension"), value: item.posterType.extensionBundleId)
+                    detailRow(title: L("Format"), value: item.isContainer ? L("App Container") : L("Descriptor Archive"))
                     if item.unsafeContainer {
-                        detailRow(title: "Warning", value: "Contains SQLite database")
+                        detailRow(title: L("Warning"), value: L("Contains SQLite database"))
                     }
                 }
             }
@@ -369,11 +369,11 @@ struct TendieDetailSheet: View {
 
     private func detailRow(title: String, value: String) -> some View {
         HStack {
-            Text(title)
+            Text(LocalizedStringKey(title))
                 .font(.subheadline)
                 .foregroundColor(.secondary)
             Spacer()
-            Text(value)
+            Text(LocalizedStringKey(value))
                 .font(.subheadline.bold())
                 .foregroundColor(.primary)
                 .lineLimit(1)
