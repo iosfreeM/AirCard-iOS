@@ -481,6 +481,20 @@ struct PairingTab: View {
                             Text("AirCard-iOS")
                                 .font(.title2.bold())
                             Spacer()
+                            Menu {
+                                Picker("Language", selection: $lang) {
+                                    Text("English").tag("en")
+                                    Text("Русский").tag("ru")
+                                }
+                            } label: {
+                                Image(systemName: "globe")
+                                    .font(.system(size: 17, weight: .semibold))
+                                    .foregroundStyle(Theme.accent)
+                                    .frame(width: 34, height: 34)
+                                    .background(Theme.accent.opacity(0.12))
+                                    .clipShape(Circle())
+                            }
+                            .accessibilityLabel(L("Change app language"))
                             Text("iOS \(ProcessInfo.processInfo.operatingSystemVersion.majorVersion) · v1.3.2")
                                 .font(.caption.monospaced().bold())
                                 .padding(.horizontal, 8).padding(.vertical, 3)
@@ -2808,8 +2822,6 @@ struct HomeView: View {
                 if phase == .active { vm.refreshNetworkStatus() }
             }
         }
-        .environment(\.locale, Locale(identifier: lang))
-        .id(lang)
     }
 
     private var vpnSubtitle: String {
@@ -3125,7 +3137,7 @@ enum AppLanguage {
 
     static var current: String {
         let saved = UserDefaults.standard.string(forKey: storageKey) ?? systemDefault
-        return (saved == "ru" || saved == "en") ? saved : systemDefault
+        return ["en", "ru"].contains(saved) ? saved : systemDefault
     }
 }
 
