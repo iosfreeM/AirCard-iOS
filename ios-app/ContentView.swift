@@ -481,20 +481,6 @@ struct PairingTab: View {
                             Text("AirCard-iOS")
                                 .font(.title2.bold())
                             Spacer()
-                            Menu {
-                                Picker("Language", selection: $lang) {
-                                    Text("English").tag("en")
-                                    Text("Русский").tag("ru")
-                                }
-                            } label: {
-                                Image(systemName: "globe")
-                                    .font(.system(size: 17, weight: .semibold))
-                                    .foregroundStyle(Theme.accent)
-                                    .frame(width: 34, height: 34)
-                                    .background(Theme.accent.opacity(0.12))
-                                    .clipShape(Circle())
-                            }
-                            .accessibilityLabel(L("Change app language"))
                             Text("iOS \(ProcessInfo.processInfo.operatingSystemVersion.majorVersion) · v1.3.2")
                                 .font(.caption.monospaced().bold())
                                 .padding(.horizontal, 8).padding(.vertical, 3)
