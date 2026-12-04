@@ -733,7 +733,9 @@ func mg_tweak_binding(_ tweak: mg_tweak) -> Binding<Bool> {
         },
         set: { enabled in
             if let error = tweak.can_apply(mg_dict_now) {
-                Alertinator.shared.alert(title: "Cannot apply \(tweak.title)", body: error)
+                Task { @MainActor in
+                    Alertinator.shared.alert(title: "Cannot apply \(tweak.title)", body: error)
+                }
                 return
             }
             if enabled {
