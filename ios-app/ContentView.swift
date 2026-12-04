@@ -411,7 +411,7 @@ struct ContentView: View {
     init() { AirAppearance.apply() }
 
     var body: some View {
-        HomeView(showThemes: $showThemes)
+        HomeView(showThemes: $showThemes, showMond: $showMond)
             .id(themeID + lang)
         .tint(Theme.accent)
         .preferredColorScheme(.dark)
@@ -2766,14 +2766,16 @@ struct HubLogScreen: View {
 struct HomeView: View {
     @EnvironmentObject var vm: AppViewModel
     @Binding var showThemes: Bool
+    @Binding var showMond: Bool
     @AppStorage(ThemeOption.storageKey) private var themeID: String = ThemeOption.defaultID
     @AppStorage(AppLanguage.storageKey) private var lang: String = AppLanguage.systemDefault
     @Environment(\.scenePhase) private var scenePhase
     @State private var showRespringConfirm = false
     private let ticker = Timer.publish(every: 2, on: .main, in: .common).autoconnect()
 
-    init(showThemes: Binding<Bool>) {
+    init(showThemes: Binding<Bool>, showMond: Binding<Bool>) {
         _showThemes = showThemes
+        _showMond = showMond
     }
 
     var body: some View {
