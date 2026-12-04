@@ -9,7 +9,7 @@ import SwiftUI
 import PartyUI
 
 struct LogView: View {
-    @State private var log = ""
+    @State private var log = "No log output available."
 
     var body: some View {
         GeometryReader { _ in
@@ -22,26 +22,6 @@ struct LogView: View {
 
                     Spacer()
                         .id(0)
-                }
-                .onAppear {
-                    pipe.fileHandleForReading.readabilityHandler = { fh in
-                        let data = fh.availableData
-
-                        if data.isEmpty {
-                            fh.readabilityHandler = nil
-                            sema.signal()
-                            return
-                        }
-
-                        guard let text = String(data: data, encoding: .utf8) else {
-                            return
-                        }
-
-                        DispatchQueue.main.async {
-                            log.append(text)
-                            proxy.scrollTo(0)
-                        }
-                    }
                 }
                 .contextMenu {
                     Button {
