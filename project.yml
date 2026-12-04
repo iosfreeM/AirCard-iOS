@@ -2,8 +2,16 @@ name: AirCard-iOS
 options:
   bundleIdPrefix: com.mak5er
   deploymentTarget:
-    iOS: "18.0"
+    iOS: "26.0"
   createIntermediateGroups: true
+
+packages:
+  PartyUI:
+    url: https://github.com/jailbreakdotparty/PartyUI
+    from: 1.2.0
+  ZIPFoundation:
+    url: https://github.com/weichsel/ZIPFoundation
+    from: 0.9.0
 
 settings:
   base:
@@ -15,6 +23,9 @@ settings:
     EXCLUDED_ARCHS[sdk=iphonesimulator*]: x86_64
     CODE_SIGN_STYLE: Automatic
     DEVELOPMENT_TEAM: ""
+    # mond's exploit/* ObjC+C files (worse_query, bad_query, container_list)
+    # are bridged into Swift through this single header.
+    SWIFT_OBJC_BRIDGING_HEADER: ios-app/Bridging.h
 
 targets:
   AirCard-iOS:
@@ -25,6 +36,8 @@ targets:
     dependencies:
       - framework: AirliftFFI.xcframework
         embed: false
+      - package: PartyUI
+      - package: ZIPFoundation
     settings:
       base:
         PRODUCT_NAME: "AirCard-iOS"
@@ -34,6 +47,8 @@ targets:
         # idevice's static lib pulls in C++ symbols (aws-lc); link libc++.
         OTHER_LDFLAGS: "-lc++"
         GENERATE_INFOPLIST_FILE: NO
+        # mond's keepalive/unsandbox helpers read/write this app group.
+        CODE_SIGN_ENTITLEMENTS: ios-app/AirCard-iOS.entitlements
   AirCard-iOSTests:
     type: bundle.unit-test
     platform: iOS
