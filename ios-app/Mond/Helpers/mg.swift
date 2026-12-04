@@ -11,6 +11,8 @@ import Darwin
 import MachO
 import UIKit
 
+private let fm = FileManager.default
+
 struct mg_tweak {
     let title: String
     let minv: Double?
