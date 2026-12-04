@@ -2988,8 +2988,8 @@ struct HomeView: View {
                         .foregroundStyle(Color.white)
                         .frame(width: 44)
                     VStack(alignment: .leading, spacing: 3) {
-                        Text("mond")
-                            .font(.system(size: 16, weight: .bold, design: .monospaced))
+                        Text("MAVIK")
+                            .font(.system(size: 16, weight: .bold))
                             .foregroundStyle(Color.white)
                         Text(tk("Open the second app"))
                             .font(.system(size: 12))
