@@ -404,6 +404,7 @@ struct DocumentPickerView: UIViewControllerRepresentable {
 struct ContentView: View {
     @EnvironmentObject var vm: AppViewModel
     @State private var showThemes: Bool = false
+    @State private var showMond: Bool = false
     @AppStorage(ThemeOption.storageKey) private var themeID: String = ThemeOption.defaultID
     @AppStorage(AppLanguage.storageKey) private var lang: String = AppLanguage.systemDefault
 
@@ -416,6 +417,7 @@ struct ContentView: View {
         .preferredColorScheme(.dark)
         .environment(\.locale, Locale(identifier: lang))
         .sheet(isPresented: $showThemes) { ThemePickerSheet() }
+.fullScreenCover(isPresented: $showMond) { MondRootView() }
         .alert(tk("Notice"), isPresented: Binding(
             get: { vm.errorMessage != nil },
             set: { if !$0 { vm.errorMessage = nil } }
@@ -2972,6 +2974,40 @@ struct HomeView: View {
                 .overlay(
                     RoundedRectangle(cornerRadius: 18, style: .continuous)
                         .stroke(Theme.accent.opacity(0.35), lineWidth: 1)
+                )
+            }
+            .buttonStyle(.plain)
+            Button {
+                showMond = true
+            } label: {
+                HStack(spacing: 14) {
+                    Image(systemName: "square.stack.3d.up.fill")
+                        .font(.system(size: 24, weight: .semibold))
+                        .foregroundStyle(Color.white)
+                        .frame(width: 44)
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text("mond")
+                            .font(.system(size: 16, weight: .bold, design: .monospaced))
+                            .foregroundStyle(Color.white)
+                        Text(tk("Open the second app"))
+                            .font(.system(size: 12))
+                            .foregroundStyle(Color.white.opacity(0.75))
+                    }
+                    Spacer(minLength: 8)
+                    Image(systemName: "arrow.up.right")
+                        .font(.footnote.bold())
+                        .foregroundStyle(Color.white.opacity(0.85))
+                }
+                .padding(16)
+                .background(
+                    RoundedRectangle(cornerRadius: 18, style: .continuous)
+                        .fill(LinearGradient(colors: [Theme.accentDeep, Color.black.opacity(0.85)],
+                                             startPoint: .topLeading,
+                                             endPoint: .bottomTrailing))
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: 18, style: .continuous)
+                        .stroke(Theme.accent.opacity(0.4), lineWidth: 1)
                 )
             }
             .buttonStyle(.plain)
