@@ -29,6 +29,7 @@ enum pb_error: LocalizedError {
 }
 
 enum pb {
+    private static let fm = FileManager.default
     static let pb_bid = "com.apple.PosterBoard"
     static let collections_ext = "com.apple.WallpaperKit.CollectionsPoster"
     static let photos_ext = "com.apple.PhotosUIPrivate.PhotosPosterProvider"
