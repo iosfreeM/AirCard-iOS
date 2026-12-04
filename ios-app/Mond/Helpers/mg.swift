@@ -182,7 +182,9 @@ let all_tweaks: [mg_tweak] = [
         },
         w_on: { dict in
             guard let cache_extra = dict["CacheExtra"] as? NSMutableDictionary else { return }
-            Alertinator.shared.alert(title: "Warning!", body: "Please do not use this feature to bypass region restrictions that would equate to breaking regional laws (e.g. disabling the camera shutter sound). We will NOT be held responsible for enabling any illegal activites!")
+            Task { @MainActor in
+                Alertinator.shared.alert(title: "Warning!", body: "Please do not use this feature to bypass region restrictions that would equate to breaking regional laws (e.g. disabling the camera shutter sound). We will NOT be held responsible for enabling any illegal activites!")
+            }
             cache_extra[region_code_key] = "LL"
             cache_extra[region_info_key] = "LL/A"
         },
@@ -206,10 +208,12 @@ let all_tweaks: [mg_tweak] = [
         w_on: { dict in
             guard let cache_extra = dict["CacheExtra"] as? NSMutableDictionary else { return }
             cache_extra["A62OafQ85EJAiiqKn4agtg"] = 1
-            Alertinator.shared.alert(
-                title: "Apple Intelligence Spoof",
-                body: "How to use this tweak:\n1. Spoof to the model next to the first one supported by Apple Intelligence.\n2. Spoof back to your model.\n3. Spoof to your final model and you should see the Apple Intelligence icon in Settings.\n4. Connect iPhone to power and leave the Settings > Storage tab open for ~1 hour.\n\nNOTE: Do not spoof back."
-            )
+            Task { @MainActor in
+                Alertinator.shared.alert(
+                    title: "Apple Intelligence Spoof",
+                    body: "How to use this tweak:\n1. Spoof to the model next to the first one supported by Apple Intelligence.\n2. Spoof back to your model.\n3. Spoof to your final model and you should see the Apple Intelligence icon in Settings.\n4. Connect iPhone to power and leave the Settings > Storage tab open for ~1 hour.\n\nNOTE: Do not spoof back."
+                )
+            }
         },
         w_off: { dict in
             guard let cache_extra = dict["CacheExtra"] as? NSMutableDictionary else { return }
@@ -327,12 +331,14 @@ extension mg_tweak {
     func apply_on(to dict: NSMutableDictionary) { w_on(dict) }
     func apply_off(to dict: NSMutableDictionary) { w_off(dict) }
     
+    @MainActor
     func supported() -> Bool {
         guard let minv = minv else { return true }
         return doubleSystemVersion() >= minv
     }
 }
 
+@MainActor
 func is_device_good() -> Bool {
     let supported: [String] = ["iPhone15,2", "iPhone15,3", "iPhone15,4", "iPhone15,5", "iPhone16,1", "iPhone16,2", "iPhone17,3", "iPhone17,4", "iPhone17,1", "iPhone17,2", "iPhone18,3", "iPhone18,1", "iPhone18,2", "iPhone17,5"]
     
@@ -476,6 +482,7 @@ var product_type: String = ""
 
 var is_valid: Bool = true
 
+@MainActor
 func mg_load() {
     guard !is_loading, mg_dict_now.count == 0 else { return }
     is_loading = true
@@ -540,6 +547,7 @@ func mg_load() {
     }
 }
 
+@MainActor
 func mg_apply() {
     do {
         let cache_extra = mg_dict_now["CacheExtra"] as? NSMutableDictionary ?? NSMutableDictionary()
@@ -569,6 +577,7 @@ func mg_apply() {
     }
 }
 
+@MainActor
 func mg_revert() {
     do {
         let backup_url = URL(fileURLWithPath: AppPaths.backups).appendingPathComponent("SavedGestalt.plist")
