@@ -404,19 +404,17 @@ struct DocumentPickerView: UIViewControllerRepresentable {
 struct ContentView: View {
     @EnvironmentObject var vm: AppViewModel
     @State private var showThemes: Bool = false
-    @State private var showMond: Bool = false
     @AppStorage(AppLanguage.storageKey) private var lang: String = AppLanguage.systemDefault
 
     init() { AirAppearance.apply() }
 
     var body: some View {
-        HomeView(showThemes: $showThemes, showMond: $showMond)
+        HomeView(showThemes: $showThemes)
             .id(lang)
         .tint(Theme.accent)
         .mavikAppearance()
         .environment(\.locale, Locale(identifier: lang))
         .sheet(isPresented: $showThemes) { AppearancePickerSheet() }
-.fullScreenCover(isPresented: $showMond) { MondRootView() }
         .alert(tk("Notice"), isPresented: Binding(
             get: { vm.errorMessage != nil },
             set: { if !$0 { vm.errorMessage = nil } }
@@ -2686,15 +2684,16 @@ struct HubLogScreen: View {
 struct HomeView: View {
     @EnvironmentObject var vm: AppViewModel
     @Binding var showThemes: Bool
-    @Binding var showMond: Bool
+    @ObservedObject private var mondState = AppState.shared
+    @AppStorage("ignore_failure") private var ignoreExploitFailure = false
+    @State private var showMondSettings = false
     @AppStorage(AppLanguage.storageKey) private var lang: String = AppLanguage.systemDefault
     @Environment(\.scenePhase) private var scenePhase
     @State private var showRespringConfirm = false
     private let ticker = Timer.publish(every: 2, on: .main, in: .common).autoconnect()
 
-    init(showThemes: Binding<Bool>, showMond: Binding<Bool>) {
+    init(showThemes: Binding<Bool>) {
         _showThemes = showThemes
-        _showMond = showMond
     }
 
     var body: some View {
@@ -2720,7 +2719,11 @@ struct HomeView: View {
             .onAppear {
                 vm.refreshNetworkStatus()
                 vm.refreshPairingFile()
+                MondBootstrap.runOnce()
+                worse_query_group = getAppGroup()
+                grant_all(state: mondState)
             }
+            .sheet(isPresented: $showMondSettings) { SettingsView().environmentObject(mondState) }
             .refreshable {
                 vm.refreshNetworkStatus()
                 vm.refreshPairingFile()
@@ -2889,73 +2892,39 @@ struct HomeView: View {
                 )
             }
             .buttonStyle(.plain)
-            Button {
-                showMond = true
+            NavigationLink {
+                GestaltView()
             } label: {
-                HStack(spacing: 14) {
-                    Image(systemName: "square.stack.3d.up.fill")
-                        .font(.system(size: 24, weight: .semibold))
-                        .foregroundStyle(Color.white)
-                        .frame(width: 44)
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text("MAVIK")
-                            .font(.system(size: 16, weight: .bold))
-                            .foregroundStyle(Color.white)
-                        Text(tk("Open the second app"))
-                            .font(.system(size: 12))
-                            .foregroundStyle(Color.white.opacity(0.75))
-                    }
-                    Spacer(minLength: 8)
-                    Image(systemName: "arrow.up.right")
-                        .font(.footnote.bold())
-                        .foregroundStyle(Color.white.opacity(0.85))
-                }
-                .padding(16)
-                .background(
-                    RoundedRectangle(cornerRadius: 18, style: .continuous)
-                        .fill(LinearGradient(colors: [Theme.accentDeep, Color.black.opacity(0.85)],
-                                             startPoint: .topLeading,
-                                             endPoint: .bottomTrailing))
-                )
-                .overlay(
-                    RoundedRectangle(cornerRadius: 18, style: .continuous)
-                        .stroke(Theme.accent.opacity(0.4), lineWidth: 1)
-                )
+                MavikRow(symbol: "cpu", title: "MobileGestalt",
+                         subtitle: "Spoof device model and identity flags",
+                         busy: mondState.granting_mg,
+                         showChevron: !mondState.granting_mg)
+            }
+            .buttonStyle(.plain)
+            .disabled(!((mondState.mg_granted == true) || ignoreExploitFailure))
+            .opacity(((mondState.mg_granted == true) || ignoreExploitFailure) ? 1 : 0.45)
+            NavigationLink {
+                MavikAirLiftMenu()
+            } label: {
+                MavikRow(symbol: "airplane", title: "AirLift",
+                         subtitle: "Wallet cards, passcode themes, animated wallpapers")
             }
             .buttonStyle(.plain)
             HStack(spacing: 12) {
-                NavigationLink {
-                    WalletCardsTab()
-                } label: {
-                    BentoTile(symbol: "creditcard.fill",
-                              title: "Wallet Cards",
-                              subtitle: "Custom skins for Apple Pay cards")
-                }
-                .buttonStyle(.plain)
-                NavigationLink {
-                    PasscodeThemeTab()
-                } label: {
-                    BentoTile(symbol: "circle.grid.3x3.fill",
-                              title: "Passcode Screen Themes",
-                              subtitle: "Create your own passcode keypad style")
-                }
-                .buttonStyle(.plain)
-            }
-            HStack(spacing: 12) {
-                NavigationLink {
-                    TendiesView()
-                } label: {
-                    BentoTile(symbol: "photo.stack.fill",
-                              title: "Animated Wallpapers",
-                              subtitle: "Import .tendies packs and reset collections")
-                }
-                .buttonStyle(.plain)
                 Button {
                     showRespringConfirm = true
                 } label: {
                     BentoTile(symbol: "arrow.clockwise",
                               title: "Respring",
                               subtitle: "Quick restart")
+                }
+                .buttonStyle(.plain)
+                Button {
+                    showMondSettings = true
+                } label: {
+                    BentoTile(symbol: "gearshape.fill",
+                              title: "Settings",
+                              subtitle: "Logs, HouseArrest, CacheExtra Fields")
                 }
                 .buttonStyle(.plain)
             }
