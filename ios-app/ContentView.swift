@@ -405,18 +405,17 @@ struct ContentView: View {
     @EnvironmentObject var vm: AppViewModel
     @State private var showThemes: Bool = false
     @State private var showMond: Bool = false
-    @AppStorage(ThemeOption.storageKey) private var themeID: String = ThemeOption.defaultID
     @AppStorage(AppLanguage.storageKey) private var lang: String = AppLanguage.systemDefault
 
     init() { AirAppearance.apply() }
 
     var body: some View {
         HomeView(showThemes: $showThemes, showMond: $showMond)
-            .id(themeID + lang)
+            .id(lang)
         .tint(Theme.accent)
-        .preferredColorScheme(.dark)
+        .mavikAppearance()
         .environment(\.locale, Locale(identifier: lang))
-        .sheet(isPresented: $showThemes) { ThemePickerSheet() }
+        .sheet(isPresented: $showThemes) { AppearancePickerSheet() }
 .fullScreenCover(isPresented: $showMond) { MondRootView() }
         .alert(tk("Notice"), isPresented: Binding(
             get: { vm.errorMessage != nil },
@@ -2395,97 +2394,31 @@ struct KeypadPreviewView: View {
     }
 }
 
-// MARK: - Themes
-
-struct ThemeOption: Identifiable {
-    let id: String
-    let name: String
-    let accent: Color
-    let accentDeep: Color
-    let bg: Color
-    let card: Color
-    let card2: Color
-    let onAccent: Color
-
-    static let defaultID = "mint"
-    static let storageKey = "aircard.theme"
-
-    static let all: [ThemeOption] = [
-        ThemeOption(id: "mint", name: "Mint",
-                    accent: Color(red: 0.36, green: 0.85, blue: 0.93),
-                    accentDeep: Color(red: 0.15, green: 0.66, blue: 0.80),
-                    bg: Color(red: 0.035, green: 0.040, blue: 0.045),
-                    card: Color(red: 0.105, green: 0.112, blue: 0.120),
-                    card2: Color(red: 0.145, green: 0.153, blue: 0.165),
-                    onAccent: Color.black.opacity(0.85)),
-        ThemeOption(id: "green", name: "Green",
-                    accent: Color(red: 0.13, green: 0.77, blue: 0.43),
-                    accentDeep: Color(red: 0.05, green: 0.52, blue: 0.30),
-                    bg: Color(red: 0.030, green: 0.043, blue: 0.036),
-                    card: Color(red: 0.100, green: 0.115, blue: 0.106),
-                    card2: Color(red: 0.140, green: 0.158, blue: 0.147),
-                    onAccent: Color.white),
-        ThemeOption(id: "ocean", name: "Ocean",
-                    accent: Color(red: 0.30, green: 0.58, blue: 1.00),
-                    accentDeep: Color(red: 0.12, green: 0.38, blue: 0.88),
-                    bg: Color(red: 0.030, green: 0.038, blue: 0.070),
-                    card: Color(red: 0.100, green: 0.112, blue: 0.150),
-                    card2: Color(red: 0.140, green: 0.155, blue: 0.205),
-                    onAccent: Color.white),
-        ThemeOption(id: "violet", name: "Violet",
-                    accent: Color(red: 0.63, green: 0.47, blue: 1.00),
-                    accentDeep: Color(red: 0.43, green: 0.27, blue: 0.86),
-                    bg: Color(red: 0.045, green: 0.034, blue: 0.070),
-                    card: Color(red: 0.118, green: 0.104, blue: 0.150),
-                    card2: Color(red: 0.160, green: 0.145, blue: 0.205),
-                    onAccent: Color.white),
-        ThemeOption(id: "sunset", name: "Sunset",
-                    accent: Color(red: 1.00, green: 0.58, blue: 0.22),
-                    accentDeep: Color(red: 0.90, green: 0.36, blue: 0.12),
-                    bg: Color(red: 0.060, green: 0.040, blue: 0.032),
-                    card: Color(red: 0.135, green: 0.110, blue: 0.098),
-                    card2: Color(red: 0.180, green: 0.150, blue: 0.135),
-                    onAccent: Color.black.opacity(0.85)),
-        ThemeOption(id: "rose", name: "Rose",
-                    accent: Color(red: 1.00, green: 0.40, blue: 0.58),
-                    accentDeep: Color(red: 0.86, green: 0.20, blue: 0.42),
-                    bg: Color(red: 0.062, green: 0.032, blue: 0.044),
-                    card: Color(red: 0.140, green: 0.100, blue: 0.113),
-                    card2: Color(red: 0.185, green: 0.138, blue: 0.154),
-                    onAccent: Color.white)
-    ]
-
-    static func find(_ id: String) -> ThemeOption {
-        for option in all where option.id == id { return option }
-        return all[0]
-    }
-
-    static var current: ThemeOption {
-        find(UserDefaults.standard.string(forKey: storageKey) ?? defaultID)
-    }
-}
-
 // MARK: - Design system
+//
+// One shared design language for the whole app: native iOS colors (so
+// Light / Dark / System all work for free) and Apple's own blue accent,
+// the same tokens the embedded MAVIK module uses (see Mond/MavikTheme.swift).
 
 enum Theme {
-    static var bg: Color { ThemeOption.current.bg }
-    static var card: Color { ThemeOption.current.card }
-    static var card2: Color { ThemeOption.current.card2 }
-    static var accent: Color { ThemeOption.current.accent }
-    static var accentDeep: Color { ThemeOption.current.accentDeep }
-    static var onAccent: Color { ThemeOption.current.onAccent }
-    static let fill = Color.white.opacity(0.08)
-    static let stroke = Color.white.opacity(0.08)
+    static var bg: Color { Color(uiColor: .systemGroupedBackground) }
+    static var card: Color { Color(uiColor: .secondarySystemGroupedBackground) }
+    static var card2: Color { Color(uiColor: .tertiarySystemGroupedBackground) }
+    static var accent: Color { MavikTheme.accent }
+    static var accentDeep: Color { Color.blue.opacity(0.75) }
+    static var onAccent: Color { Color.white }
+    static let fill = Color.primary.opacity(0.08)
+    static let stroke = Color.primary.opacity(0.08)
 }
 
 struct AirBackground: View {
     var body: some View {
         ZStack(alignment: .top) {
             Theme.bg
-            LinearGradient(colors: [Theme.accent.opacity(0.16), Color.clear],
+            LinearGradient(colors: [Theme.accent.opacity(0.14), Color.clear],
                            startPoint: .top,
                            endPoint: .bottom)
-                .frame(height: 320)
+                .frame(height: 280)
         }
         .ignoresSafeArea()
     }
@@ -2500,10 +2433,7 @@ extension View {
 
     func hubCard() -> some View {
         self
-            .background(
-                RoundedRectangle(cornerRadius: 22, style: .continuous)
-                    .fill(Theme.card)
-            )
+            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: 22, style: .continuous)
                     .stroke(Theme.stroke, lineWidth: 1)
@@ -2511,66 +2441,15 @@ extension View {
     }
 }
 
-struct AirPrimaryButtonStyle: ButtonStyle {
-    @Environment(\.controlSize) private var controlSize
-    @Environment(\.isEnabled) private var isEnabled
-
-    func makeBody(configuration: Configuration) -> some View {
-        let small = controlSize == .mini || controlSize == .small
-        return configuration.label
-            .font(small ? .caption.bold() : .subheadline.bold())
-            .foregroundStyle(Theme.onAccent)
-            .padding(.horizontal, small ? 10 : 16)
-            .padding(.vertical, small ? 6 : 11)
-            .background(
-                RoundedRectangle(cornerRadius: small ? 9 : 14, style: .continuous)
-                    .fill(.tint)
-            )
-            .opacity(isEnabled ? (configuration.isPressed ? 0.75 : 1.0) : 0.4)
-            .scaleEffect(configuration.isPressed ? 0.98 : 1.0)
-    }
-}
-
-struct AirSecondaryButtonStyle: ButtonStyle {
-    @Environment(\.controlSize) private var controlSize
-    @Environment(\.isEnabled) private var isEnabled
-
-    func makeBody(configuration: Configuration) -> some View {
-        let small = controlSize == .mini || controlSize == .small
-        return configuration.label
-            .font(small ? .caption.bold() : .subheadline.bold())
-            .foregroundStyle(.tint)
-            .padding(.horizontal, small ? 10 : 16)
-            .padding(.vertical, small ? 6 : 11)
-            .background(
-                RoundedRectangle(cornerRadius: small ? 9 : 14, style: .continuous)
-                    .fill(.tint)
-                    .opacity(0.16)
-            )
-            .opacity(isEnabled ? (configuration.isPressed ? 0.7 : 1.0) : 0.4)
-            .scaleEffect(configuration.isPressed ? 0.98 : 1.0)
-    }
-}
-
 enum AirAppearance {
     static func apply() {
-        let base = UIFont.systemFont(ofSize: 32, weight: .heavy)
-        let large: UIFont
-        if let rounded = base.fontDescriptor.withDesign(.rounded) {
-            large = UIFont(descriptor: rounded, size: 32)
-        } else {
-            large = base
-        }
+        UINavigationBar.appearance().tintColor = UIColor.systemBlue
 
         let standard = UINavigationBarAppearance()
         standard.configureWithDefaultBackground()
-        standard.titleTextAttributes = [.foregroundColor: UIColor.white]
-        standard.largeTitleTextAttributes = [.foregroundColor: UIColor.white, .font: large]
 
         let edge = UINavigationBarAppearance()
         edge.configureWithTransparentBackground()
-        edge.titleTextAttributes = [.foregroundColor: UIColor.white]
-        edge.largeTitleTextAttributes = [.foregroundColor: UIColor.white, .font: large]
 
         UINavigationBar.appearance().standardAppearance = standard
         UINavigationBar.appearance().compactAppearance = standard
@@ -2767,7 +2646,6 @@ struct HomeView: View {
     @EnvironmentObject var vm: AppViewModel
     @Binding var showThemes: Bool
     @Binding var showMond: Bool
-    @AppStorage(ThemeOption.storageKey) private var themeID: String = ThemeOption.defaultID
     @AppStorage(AppLanguage.storageKey) private var lang: String = AppLanguage.systemDefault
     @Environment(\.scenePhase) private var scenePhase
     @State private var showRespringConfirm = false
@@ -2831,19 +2709,14 @@ struct HomeView: View {
     private var header: some View {
         HStack(alignment: .top) {
             VStack(alignment: .leading, spacing: 6) {
-                HStack(spacing: 6) {
-                    Text(tk("AirCard"))
-                        .font(.system(size: 30, weight: .black, design: .monospaced))
-                    Rectangle()
-                        .fill(Theme.accent)
-                        .frame(width: 10, height: 24)
-                }
+                Text(tk("AirCard"))
+                    .font(.system(size: 30, weight: .bold))
                 Link(destination: URL(string: "https://t.me/mtech2027")!) {
                     HStack(spacing: 4) {
                         Text(tk("by Mtech"))
                         Image(systemName: "arrow.up.right")
                     }
-                    .font(.system(size: 12, weight: .semibold, design: .monospaced))
+                    .font(.system(size: 12, weight: .semibold))
                     .foregroundStyle(Theme.accent)
                 }
             }
@@ -2853,20 +2726,20 @@ struct HomeView: View {
                     lang = (lang == "ru") ? "en" : "ru"
                 } label: {
                     Text(verbatim: lang.uppercased())
-                        .font(.system(size: 13, weight: .heavy, design: .monospaced))
+                        .font(.system(size: 13, weight: .bold))
                         .frame(width: 44, height: 44)
-                        .background(Circle().fill(Theme.card))
+                        .background(.regularMaterial, in: Circle())
                         .overlay(Circle().stroke(Theme.stroke, lineWidth: 1))
                 }
                 .buttonStyle(.plain)
                 Button {
                     showThemes = true
                 } label: {
-                    Image(systemName: "paintpalette.fill")
+                    Image(systemName: "circle.lefthalf.filled")
                         .font(.system(size: 17, weight: .semibold))
                         .foregroundStyle(Theme.accent)
                         .frame(width: 44, height: 44)
-                        .background(Circle().fill(Theme.card))
+                        .background(.regularMaterial, in: Circle())
                         .overlay(Circle().stroke(Theme.stroke, lineWidth: 1))
                 }
                 .buttonStyle(.plain)
@@ -2883,14 +2756,14 @@ struct HomeView: View {
                 .frame(width: 8, height: 8)
                 .shadow(color: (ok ? Color.green : Color.orange).opacity(0.8), radius: 4)
             Text(tk(title))
-                .font(.system(size: 13, weight: .semibold, design: .monospaced))
+                .font(.system(size: 13, weight: .semibold))
                 .foregroundStyle(Color.primary)
             Spacer(minLength: 0)
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 12)
         .frame(maxWidth: .infinity)
-        .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Theme.card))
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(Theme.stroke, lineWidth: 1))
     }
 
@@ -2913,7 +2786,7 @@ struct HomeView: View {
                 .buttonStyle(.plain)
             }
             Text(statusCaption)
-                .font(.system(size: 11, design: .monospaced))
+                .font(.system(size: 11))
                 .foregroundStyle(.secondary)
                 .padding(.horizontal, 4)
         }
@@ -2923,12 +2796,12 @@ struct HomeView: View {
         HStack(alignment: .center, spacing: 12) {
             VStack(alignment: .leading, spacing: 6) {
                 Text(hubDeviceModel())
-                    .font(.system(size: 22, weight: .bold, design: .monospaced))
+                    .font(.system(size: 22, weight: .bold))
                 Text("iOS \(UIDevice.current.systemVersion)")
-                    .font(.system(size: 15, design: .monospaced))
+                    .font(.system(size: 15))
                     .foregroundStyle(.secondary)
                 Text(tk("AirLift · iOS 18.0 – 27.2 beta 2"))
-                    .font(.system(size: 11, weight: .semibold, design: .monospaced))
+                    .font(.system(size: 11, weight: .semibold))
                     .foregroundStyle(Theme.accent)
                     .padding(.top, 4)
             }
@@ -2938,11 +2811,7 @@ struct HomeView: View {
                 .foregroundStyle(Theme.accent)
         }
         .padding(18)
-        .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Theme.card))
-        .overlay(
-            RoundedRectangle(cornerRadius: 18, style: .continuous)
-                .stroke(Theme.accent.opacity(0.35), lineWidth: 1)
-        )
+        .hubCard()
     }
 
     private var bento: some View {
@@ -3106,62 +2975,22 @@ struct BentoTile: View {
     }
 }
 
-// MARK: - Theme picker
+// MARK: - Appearance picker
 
-struct ThemeSwatchCard: View {
-    let option: ThemeOption
-    let selected: Bool
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            HStack(spacing: -6) {
-                Circle().fill(option.accent).frame(width: 28, height: 28)
-                Circle().fill(option.accentDeep).frame(width: 28, height: 28)
-                Circle().fill(option.card)
-                    .frame(width: 28, height: 28)
-                    .overlay(Circle().stroke(Color.white.opacity(0.25), lineWidth: 1))
-            }
-            HStack {
-                Text(tk(option.name))
-                    .font(.subheadline.bold())
-                    .foregroundStyle(Color.white)
-                Spacer()
-                if selected {
-                    Image(systemName: "checkmark.circle.fill")
-                        .foregroundStyle(option.accent)
-                }
-            }
-        }
-        .padding(14)
-        .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(option.bg))
-        .overlay(
-            RoundedRectangle(cornerRadius: 18, style: .continuous)
-                .stroke(selected ? option.accent : Color.white.opacity(0.12),
-                        lineWidth: selected ? 2 : 1)
-        )
-    }
-}
-
-struct ThemePickerSheet: View {
-    @AppStorage(ThemeOption.storageKey) private var themeID: String = ThemeOption.defaultID
+struct AppearancePickerSheet: View {
+    @AppStorage(MavikTheme.appearanceKey) private var appearanceRaw: String = MavikAppearance.system.rawValue
     @Environment(\.dismiss) private var dismiss
-
-    private let columns = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                LazyVGrid(columns: columns, spacing: 12) {
-                    ForEach(ThemeOption.all) { option in
-                        Button {
-                            themeID = option.id
-                        } label: {
-                            ThemeSwatchCard(option: option, selected: option.id == themeID)
-                        }
-                        .buttonStyle(.plain)
+            Form {
+                Picker(tk("Appearance"), selection: $appearanceRaw) {
+                    ForEach(MavikAppearance.allCases) { option in
+                        Text(option.label).tag(option.rawValue)
                     }
                 }
-                .padding(16)
+                .pickerStyle(.segmented)
+                .listRowBackground(Color.clear)
             }
             .airScreen()
             .navigationTitle(tk("Appearance"))
@@ -3172,10 +3001,8 @@ struct ThemePickerSheet: View {
                 }
             }
         }
-        .id(themeID)
         .tint(Theme.accent)
-        .preferredColorScheme(.dark)
-        .presentationDetents([.medium, .large])
+        .presentationDetents([.medium])
     }
 }
 
@@ -3217,6 +3044,9 @@ func tk(_ key: String) -> LocalizedStringKey {
 
 enum AppStrings {
     static let ru: [String: String] = [
+        "Light": "Светлая",
+        "Dark": "Тёмная",
+        "System": "Системная",
         "AirCard-iOS": "AirCard-iOS",
         "Apple Wallet Skins & Passcode Themes (iOS 18.0 – 27.2 b2)": "Скины Apple Wallet и темы пароля (iOS 18.0 – 27.2 b2)",
         "@mak5er": "@mak5er",
