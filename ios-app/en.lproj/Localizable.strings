@@ -332,4 +332,12 @@
 "•" = "•";
 "• In iLoader: Settings › Export Pairing File › save to Files.\n• In Jitterbug: Export your <UDID>.mobiledevicepairing.\n• On PC/Mac: Run jitterbugpair or export from SideServer / AltServer, then AirDrop to your iPhone." = "• In iLoader: Settings › Export Pairing File › save to Files.\n• In Jitterbug: Export your <UDID>.mobiledevicepairing.\n• On PC/Mac: Run jitterbugpair or export from SideServer / AltServer, then AirDrop to your iPhone.";
 
-"Choose iPhone" = "Choose iPhone";
+/* Additional interface translations */
+"MobileGestalt" = "MobileGestalt";
+"Spoof device model and identity flags" = "Spoof device model and identity flags";
+"Wallet cards, passcode themes, animated wallpapers" = "Wallet cards, passcode themes, animated wallpapers";
+"Settings" = "Settings";
+"Logs, HouseArrest, CacheExtra Fields" = "Logs, HouseArrest, CacheExtra Fields";
+"Dark" = "Dark";
+"Light" = "Light";
+"System" = "System";
