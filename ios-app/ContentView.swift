@@ -2441,6 +2441,47 @@ extension View {
     }
 }
 
+struct AirPrimaryButtonStyle: ButtonStyle {
+    @Environment(\.controlSize) private var controlSize
+    @Environment(\.isEnabled) private var isEnabled
+
+    func makeBody(configuration: Configuration) -> some View {
+        let small = controlSize == .mini || controlSize == .small
+        return configuration.label
+            .font(small ? .caption.bold() : .subheadline.bold())
+            .foregroundStyle(Theme.onAccent)
+            .padding(.horizontal, small ? 10 : 16)
+            .padding(.vertical, small ? 6 : 11)
+            .background(
+                RoundedRectangle(cornerRadius: small ? 9 : 14, style: .continuous)
+                    .fill(.tint)
+            )
+            .opacity(isEnabled ? (configuration.isPressed ? 0.75 : 1.0) : 0.4)
+            .scaleEffect(configuration.isPressed ? 0.98 : 1.0)
+    }
+}
+
+struct AirSecondaryButtonStyle: ButtonStyle {
+    @Environment(\.controlSize) private var controlSize
+    @Environment(\.isEnabled) private var isEnabled
+
+    func makeBody(configuration: Configuration) -> some View {
+        let small = controlSize == .mini || controlSize == .small
+        return configuration.label
+            .font(small ? .caption.bold() : .subheadline.bold())
+            .foregroundStyle(.tint)
+            .padding(.horizontal, small ? 10 : 16)
+            .padding(.vertical, small ? 6 : 11)
+            .background(
+                RoundedRectangle(cornerRadius: small ? 9 : 14, style: .continuous)
+                    .fill(.tint)
+                    .opacity(0.16)
+            )
+            .opacity(isEnabled ? (configuration.isPressed ? 0.7 : 1.0) : 0.4)
+            .scaleEffect(configuration.isPressed ? 0.98 : 1.0)
+    }
+}
+
 enum AirAppearance {
     static func apply() {
         UINavigationBar.appearance().tintColor = UIColor.systemBlue
