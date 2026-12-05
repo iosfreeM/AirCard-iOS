@@ -148,14 +148,3 @@ struct MavikAirLiftMenu: View {
         .navigationBarTitleDisplayMode(.inline)
     }
 }
-
-
-/// Root wrapper presented by ContentView's full-screen Mond cover.
-struct MondRootView: View {
-    @Environment(\.dismiss) private var dismiss
-
-    var body: some View {
-        MondHomeView(onClose: { dismiss() })
-            .environmentObject(AppState.shared)
-    }
-}
