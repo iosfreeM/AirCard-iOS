@@ -80,7 +80,7 @@ struct MondHomeView: View {
                 Button("Cancel", role: .cancel) {}
             }
             .sheet(isPresented: $show_settings) {
-                SettingsView()
+                SettingsView().environmentObject(AppState.shared)
             }
         }
     }
