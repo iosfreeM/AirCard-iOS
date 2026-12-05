@@ -47,7 +47,6 @@ fileprivate func mg_apply_ui_state(_ selected: String, _ enableName: Bool, _ dev
 struct GestaltView: View {
     @EnvironmentObject var state: AppState
 
-    @State private var show_settings: Bool = false
 
     @State private var selected_st: String = "og"
     @State private var enable_device_name: Bool = false
@@ -260,20 +259,6 @@ struct GestaltView: View {
                 enable_device_name = s.1
                 mg_device_name = s.2
                 product_type = s.3
-            }
-            .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    HStack {
-                        Button {
-                            show_settings = true
-                        } label: {
-                            Image(systemName: "gear")
-                        }
-                    }
-                }
-            }
-            .sheet(isPresented: $show_settings) {
-                SettingsView()
             }
         }
     }
