@@ -403,16 +403,18 @@ struct DocumentPickerView: UIViewControllerRepresentable {
 
 struct ContentView: View {
     @EnvironmentObject var vm: AppViewModel
+    @State private var showThemes: Bool = false
     @AppStorage(AppLanguage.storageKey) private var lang: String = AppLanguage.systemDefault
 
     init() { AirAppearance.apply() }
 
     var body: some View {
-        HomeView()
+        HomeView(showThemes: $showThemes)
             .id(lang)
         .tint(Theme.accent)
         .mavikAppearance()
         .environment(\.locale, Locale(identifier: lang))
+        .sheet(isPresented: $showThemes) { AppearancePickerSheet() }
         .alert(tk("Notice"), isPresented: Binding(
             get: { vm.errorMessage != nil },
             set: { if !$0 { vm.errorMessage = nil } }
@@ -443,6 +445,7 @@ struct ContentView: View {
 struct PairingTab: View {
     @EnvironmentObject var vm: AppViewModel
     @State private var showDeleteConfirm = false
+    @State private var showCredits = false
     @State private var showFilePicker = false
     @State private var showPairingGuide = false
 
@@ -750,6 +753,28 @@ struct PairingTab: View {
             .airScreen()
             .navigationTitle(tk("AirCard-iOS"))
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button {
+                        showCredits = true
+                    } label: {
+                        HStack(spacing: 4) {
+                            Image(systemName: "heart.fill")
+                                .font(.caption)
+                            Text(tk("Credits"))
+                                .font(.caption.bold())
+                        }
+                        .foregroundStyle(.pink)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 5)
+                        .background(Color.pink.opacity(0.12))
+                        .clipShape(Capsule())
+                    }
+                }
+            }
+            .sheet(isPresented: $showCredits) {
+                CreditsSheet()
+            }
             .sheet(isPresented: $showFilePicker) {
                 DocumentPickerView(allowedContentTypes: [
                     UTType(filenameExtension: "mobiledevicepairing") ?? .data,
@@ -1088,6 +1113,7 @@ struct WalletCardsTab: View {
     @State private var showSourceDialog: Bool = false
     @State private var isPhotosPickerPresented: Bool = false
     @State private var isDocumentPickerPresented: Bool = false
+    @State private var showCredits = false
     private struct CropRequest: Identifiable {
         let id = UUID()
         let image: UIImage
@@ -1172,6 +1198,13 @@ struct WalletCardsTab: View {
                                 Label(tk("Clear All Cards"), systemImage: "trash")
                             }
 
+                            Divider()
+
+                            Button {
+                                showCredits = true
+                            } label: {
+                                Label(tk("Credits"), systemImage: "heart.fill")
+                            }
                         }
                     } label: {
                         Image(systemName: "ellipsis.circle")
@@ -1182,6 +1215,9 @@ struct WalletCardsTab: View {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     flashButton
                 }
+            }
+            .sheet(isPresented: $showCredits) {
+                CreditsSheet()
             }
             .sheet(isPresented: $showAddSheet) {
                 AddCardSheet(hashText: $newHashText) {
@@ -1510,6 +1546,7 @@ struct AddCardSheet: View {
 
 struct PasscodeThemeTab: View {
     @EnvironmentObject var vm: AppViewModel
+    @State private var showCredits = false
 
     var body: some View {
         Group {
@@ -1543,6 +1580,19 @@ struct PasscodeThemeTab: View {
             }
             .airScreen()
             .navigationTitle(tk("Passcode Theme"))
+            .toolbar {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button {
+                        showCredits = true
+                    } label: {
+                        Image(systemName: "heart.fill")
+                            .foregroundStyle(.pink)
+                    }
+                }
+            }
+            .sheet(isPresented: $showCredits) {
+                CreditsSheet()
+            }
             .onAppear { vm.scanDocumentsDirectory() }
         }
     }
@@ -2361,8 +2411,14 @@ enum Theme {
 
 struct AirBackground: View {
     var body: some View {
-        Theme.bg
-            .ignoresSafeArea()
+        ZStack(alignment: .top) {
+            Theme.bg
+            LinearGradient(colors: [Theme.accent.opacity(0.14), Color.clear],
+                           startPoint: .top,
+                           endPoint: .bottom)
+                .frame(height: 280)
+        }
+        .ignoresSafeArea()
     }
 }
 
@@ -2375,11 +2431,25 @@ extension View {
 
     func hubCard() -> some View {
         self
-            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+            .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: 22, style: .continuous)
-                    .stroke(Theme.stroke, lineWidth: 1)
+                    .fill(LinearGradient(
+                        colors: [.white.opacity(0.105), .white.opacity(0.025), .clear],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    ))
+                    .allowsHitTesting(false)
             )
+            .overlay(
+                RoundedRectangle(cornerRadius: 22, style: .continuous)
+                    .stroke(LinearGradient(
+                        colors: [.white.opacity(0.22), .white.opacity(0.055)],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    ), lineWidth: 0.9)
+            )
+            .shadow(color: .black.opacity(0.18), radius: 16, x: 0, y: 8)
     }
 }
 
@@ -2625,21 +2695,83 @@ struct HubLogScreen: View {
     }
 }
 
+
+private struct DeviceModelPickerView: View {
+    @Environment(\.dismiss) private var dismiss
+    @Binding var selection: String
+
+    private let models: [(String, [String])] = [
+        ("iPhone 11", ["iPhone 11", "iPhone 11 Pro", "iPhone 11 Pro Max"]),
+        ("iPhone 12", ["iPhone 12 mini", "iPhone 12", "iPhone 12 Pro", "iPhone 12 Pro Max"]),
+        ("iPhone 13", ["iPhone 13 mini", "iPhone 13", "iPhone 13 Pro", "iPhone 13 Pro Max"]),
+        ("iPhone 14", ["iPhone 14", "iPhone 14 Plus", "iPhone 14 Pro", "iPhone 14 Pro Max"]),
+        ("iPhone 15", ["iPhone 15", "iPhone 15 Plus", "iPhone 15 Pro", "iPhone 15 Pro Max"]),
+        ("iPhone 16", ["iPhone 16", "iPhone 16 Plus", "iPhone 16 Pro", "iPhone 16 Pro Max", "iPhone 16e"]),
+        ("iPhone 17", ["iPhone 17", "iPhone 17 Pro", "iPhone 17 Pro Max", "iPhone Air"]),
+        ("iPhone 18", ["iPhone 18", "iPhone 18 Pro", "iPhone 18 Pro Max"])
+    ]
+
+    var body: some View {
+        NavigationStack {
+            List {
+                ForEach(models, id: \.0) { group in
+                    Section(group.0) {
+                        ForEach(group.1, id: \.self) { model in
+                            Button {
+                                selection = model
+                                dismiss()
+                            } label: {
+                                HStack {
+                                    Text(model).foregroundStyle(.primary)
+                                    Spacer()
+                                    if selection == model {
+                                        Image(systemName: "checkmark")
+                                            .fontWeight(.semibold)
+                                            .foregroundStyle(.tint)
+                                    }
+                                }
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                }
+            }
+            .scrollContentBackground(.hidden)
+            .background(.ultraThinMaterial)
+            .navigationTitle(tk("Choose iPhone"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(tk("Done")) { dismiss() }
+                }
+            }
+        }
+    }
+}
+
 struct HomeView: View {
     @EnvironmentObject var vm: AppViewModel
+    @Binding var showThemes: Bool
     @ObservedObject private var mondState = AppState.shared
     @AppStorage("ignore_failure") private var ignoreExploitFailure = false
     @State private var showMondSettings = false
     @AppStorage(AppLanguage.storageKey) private var lang: String = AppLanguage.systemDefault
     @Environment(\.scenePhase) private var scenePhase
     @State private var showRespringConfirm = false
+    @State private var showDevicePicker = false
+    @AppStorage("aircard.selected_device_model") private var selectedDeviceModel: String = ""
     private let ticker = Timer.publish(every: 2, on: .main, in: .common).autoconnect()
+
+    init(showThemes: Binding<Bool>) {
+        _showThemes = showThemes
+    }
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     header
+                    statusStrip
                     deviceBanner
                     bento
                 }
@@ -2662,6 +2794,11 @@ struct HomeView: View {
                 grant_all(state: mondState)
             }
             .sheet(isPresented: $showMondSettings) { SettingsView().environmentObject(mondState) }
+            .sheet(isPresented: $showDevicePicker) {
+                DeviceModelPickerView(selection: $selectedDeviceModel)
+                    .presentationDetents([.medium, .large])
+                    .presentationDragIndicator(.visible)
+            }
             .refreshable {
                 vm.refreshNetworkStatus()
                 vm.refreshPairingFile()
@@ -2671,6 +2808,21 @@ struct HomeView: View {
                 if phase == .active { vm.refreshNetworkStatus() }
             }
         }
+    }
+
+    private var vpnSubtitle: String {
+        if vm.vpnUp {
+            if let t = NetworkStatus.activeTunnel(deviceIP: vm.deviceIP) {
+                return LF("Tunnel %@ · %@", t.name, t.ip)
+            }
+            return L("Tunnel is ready")
+        }
+        return L("Open LocalDevVPN and tap Connect")
+    }
+
+    private var statusCaption: String {
+        let pairing = vm.hasPairingFile ? vm.pairingFileName : L("Not paired")
+        return "VPN: \(vpnSubtitle)  ·  \(pairing)"
     }
 
     private var header: some View {
@@ -2699,17 +2851,82 @@ struct HomeView: View {
                         .overlay(Circle().stroke(Theme.stroke, lineWidth: 1))
                 }
                 .buttonStyle(.plain)
+                Button {
+                    showThemes = true
+                } label: {
+                    Image(systemName: "circle.lefthalf.filled")
+                        .font(.system(size: 17, weight: .semibold))
+                        .foregroundStyle(Theme.accent)
+                        .frame(width: 44, height: 44)
+                        .background(.regularMaterial, in: Circle())
+                        .overlay(Circle().stroke(Theme.stroke, lineWidth: 1))
+                }
+                .buttonStyle(.plain)
             }
         }
         .padding(.top, 24)
         .padding(.horizontal, 2)
     }
 
+    private func statusChip(_ title: String, ok: Bool) -> some View {
+        HStack(spacing: 8) {
+            Circle()
+                .fill(ok ? Color.green : Color.orange)
+                .frame(width: 8, height: 8)
+                .shadow(color: (ok ? Color.green : Color.orange).opacity(0.8), radius: 4)
+            Text(tk(title))
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(Color.primary)
+            Spacer(minLength: 0)
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 12)
+        .frame(maxWidth: .infinity)
+        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(.white.opacity(0.16), lineWidth: 0.8))
+    }
+
+    private var statusStrip: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 8) {
+                statusChip("Wi-Fi", ok: vm.wifiUp)
+                if vm.vpnUp {
+                    statusChip("VPN", ok: true)
+                } else {
+                    Link(destination: URL(string: "localdevvpn://")!) {
+                        statusChip("VPN", ok: false)
+                    }
+                }
+                NavigationLink {
+                    PairingTab()
+                } label: {
+                    statusChip("Pairing", ok: vm.hasPairingFile)
+                }
+                .buttonStyle(.plain)
+            }
+            Text(statusCaption)
+                .font(.system(size: 11))
+                .foregroundStyle(.secondary)
+                .padding(.horizontal, 4)
+        }
+    }
+
     private var deviceBanner: some View {
         HStack(alignment: .center, spacing: 12) {
             VStack(alignment: .leading, spacing: 6) {
-                Text(hubDeviceModel())
-                    .font(.system(size: 22, weight: .bold))
+                Button {
+                    showDevicePicker = true
+                } label: {
+                    HStack(spacing: 7) {
+                        Text(selectedDeviceModel.isEmpty ? hubDeviceModel() : selectedDeviceModel)
+                            .font(.system(size: 22, weight: .bold))
+                        Image(systemName: "chevron.down")
+                            .font(.system(size: 12, weight: .bold))
+                            .foregroundStyle(.secondary)
+                    }
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
                 Text("iOS \(UIDevice.current.systemVersion)")
                     .font(.system(size: 15))
                     .foregroundStyle(.secondary)
@@ -2755,10 +2972,6 @@ struct HomeView: View {
                 }
                 .padding(16)
                 .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Theme.card))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 18, style: .continuous)
-                        .stroke(Theme.accent.opacity(0.35), lineWidth: 1)
-                )
             }
             .buttonStyle(.plain)
             NavigationLink {
