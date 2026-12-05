@@ -318,4 +318,14 @@
 "VPN" = "VPN";
 "Quick restart" = "Быстрый перезапуск интерфейса";
 
-"Choose iPhone" = "Выбрать iPhone";
+/* Additional interface translations */
+"MobileGestalt" = "MobileGestalt";
+"Spoof device model and identity flags" = "Изменение модели устройства и параметров идентификации";
+"Wallet cards, passcode themes, animated wallpapers" = "Карты Wallet, темы код-пароля и анимированные обои";
+"Settings" = "Настройки";
+"Logs, HouseArrest, CacheExtra Fields" = "Журналы, HouseArrest, дополнительные поля кэша";
+"AirLift · iOS 18.0 – 27.2 beta 2" = "AirLift · iOS 18.0 – 27.2 beta 2";
+"OK" = "ОК";
+"Dark" = "Тёмная";
+"Light" = "Светлая";
+"System" = "Системная";
