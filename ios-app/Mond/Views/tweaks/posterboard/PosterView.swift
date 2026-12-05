@@ -92,7 +92,7 @@ struct PosterView: View {
                 }
             }
             .sheet(isPresented: $show_settings) {
-                SettingsView()
+                SettingsView().environmentObject(AppState.shared)
             }
             .sheet(isPresented: $show_explorer) {
                 MondTendiesView()
