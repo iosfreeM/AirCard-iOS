@@ -14,9 +14,9 @@ enum MavikAppearance: String, CaseIterable, Identifiable {
 
     var label: LocalizedStringKey {
         switch self {
-        case .light: return "Light"
-        case .dark: return "Dark"
-        case .system: return "System"
+        case .light: return tk("Light")
+        case .dark: return tk("Dark")
+        case .system: return tk("System")
         }
     }
 
