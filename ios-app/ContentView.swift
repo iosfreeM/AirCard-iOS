@@ -2661,6 +2661,8 @@ struct HomeView: View {
     @AppStorage(AppLanguage.storageKey) private var lang: String = AppLanguage.systemDefault
     @Environment(\.scenePhase) private var scenePhase
     @State private var showRespringConfirm = false
+    @State private var showDevicePicker = false
+    @AppStorage("mavik.deviceModelOverride") private var deviceModelOverride: String = ""
     private let ticker = Timer.publish(every: 2, on: .main, in: .common).autoconnect()
 
     init(showThemes: Binding<Bool>) {
@@ -2694,6 +2696,7 @@ struct HomeView: View {
                 grant_all(state: mondState)
             }
             .sheet(isPresented: $showMondSettings) { SettingsView().environmentObject(mondState) }
+            .sheet(isPresented: $showDevicePicker) { DeviceModelPickerSheet(selection: $deviceModelOverride) }
             .refreshable {
                 vm.refreshNetworkStatus()
                 vm.refreshPairingFile()
@@ -2737,11 +2740,26 @@ struct HomeView: View {
         .padding(.horizontal, 2)
     }
 
+    private var displayedDeviceModel: String {
+        deviceModelOverride.isEmpty ? hubDeviceModel() : deviceModelOverride
+    }
+
     private var deviceBanner: some View {
         HStack(alignment: .center, spacing: 12) {
             VStack(alignment: .leading, spacing: 6) {
-                Text(hubDeviceModel())
-                    .font(.system(size: 22, weight: .bold))
+                Button {
+                    showDevicePicker = true
+                } label: {
+                    HStack(spacing: 6) {
+                        Text(displayedDeviceModel)
+                            .font(.system(size: 22, weight: .bold))
+                            .foregroundStyle(Color.primary)
+                        Image(systemName: "chevron.down")
+                            .font(.system(size: 13, weight: .semibold))
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                .buttonStyle(.plain)
                 Text("iOS \(UIDevice.current.systemVersion)")
                     .font(.system(size: 15))
                     .foregroundStyle(.secondary)
@@ -2951,6 +2969,8 @@ func tk(_ key: String) -> LocalizedStringKey {
 
 enum AppStrings {
     static let ru: [String: String] = [
+        "Automatic (actual device)": "Автоматически (реальное устройство)",
+        "Device Model": "Модель устройства",
         "Light": "Светлая",
         "Dark": "Тёмная",
         "System": "Системная",
@@ -3278,4 +3298,73 @@ enum AppStrings {
         "VPN": "VPN",
         "Quick restart": "Быстрый перезапуск интерфейса",
     ]
+}
+
+// MARK: - Device model picker
+
+struct DeviceModelPickerSheet: View {
+    @Binding var selection: String
+    @Environment(\.dismiss) private var dismiss
+
+    private let models: [String] = [
+        "iPhone 11", "iPhone 11 Pro", "iPhone 11 Pro Max",
+        "iPhone 12 mini", "iPhone 12", "iPhone 12 Pro", "iPhone 12 Pro Max",
+        "iPhone 13 mini", "iPhone 13", "iPhone 13 Pro", "iPhone 13 Pro Max",
+        "iPhone 14", "iPhone 14 Plus", "iPhone 14 Pro", "iPhone 14 Pro Max",
+        "iPhone 15", "iPhone 15 Plus", "iPhone 15 Pro", "iPhone 15 Pro Max",
+        "iPhone 16", "iPhone 16 Plus", "iPhone 16 Pro", "iPhone 16 Pro Max", "iPhone 16e",
+        "iPhone 17", "iPhone 17 Pro", "iPhone 17 Pro Max",
+        "iPhone 18", "iPhone 18 Pro", "iPhone 18 Pro Max"
+    ]
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    Button {
+                        selection = ""
+                        dismiss()
+                    } label: {
+                        HStack {
+                            Text(tk("Automatic (actual device)"))
+                                .foregroundStyle(Color.primary)
+                            Spacer()
+                            if selection.isEmpty {
+                                Image(systemName: "checkmark")
+                                    .foregroundStyle(Theme.accent)
+                            }
+                        }
+                    }
+                }
+                Section {
+                    ForEach(models, id: \.self) { model in
+                        Button {
+                            selection = model
+                            dismiss()
+                        } label: {
+                            HStack {
+                                Text(model)
+                                    .foregroundStyle(Color.primary)
+                                Spacer()
+                                if selection == model {
+                                    Image(systemName: "checkmark")
+                                        .foregroundStyle(Theme.accent)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            .airScreen()
+            .navigationTitle(tk("Device Model"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(tk("Done")) { dismiss() }
+                }
+            }
+        }
+        .tint(Theme.accent)
+        .presentationDetents([.medium, .large])
+    }
 }
