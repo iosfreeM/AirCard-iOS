@@ -45,7 +45,7 @@ fileprivate func mg_apply_ui_state(_ selected: String, _ enableName: Bool, _ dev
 }
 
 struct GestaltView: View {
-    @EnvironmentObject var state: AppState
+    @ObservedObject private var state = AppState.shared
 
 
     @State private var selected_st: String = "og"
