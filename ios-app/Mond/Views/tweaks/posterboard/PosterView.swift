@@ -12,7 +12,7 @@ import PartyUI
 
 struct PosterView: View {
     @Environment(\.dismiss) private var dismiss
-    @EnvironmentObject var state: AppState
+    @ObservedObject private var state = AppState.shared
     
     @State private var show_settings: Bool = false
     @State private var show_importer: Bool = false

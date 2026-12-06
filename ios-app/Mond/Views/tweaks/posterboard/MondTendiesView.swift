@@ -9,7 +9,7 @@ import SwiftUI
 import UIKit
 
 struct MondTendiesView: View {
-    @EnvironmentObject private var state: AppState
+    @ObservedObject private var state = AppState.shared
     @Environment(\.dismiss) private var dismiss
     @AppStorage("dismiss_after_import") private var dismiss_after_import = false
     @State private var vm = TendiesVM()
@@ -219,7 +219,7 @@ struct TendiesDetail: View {
     let wallpaper: tendies
     let dismiss_explorer: () -> Void
 
-    @EnvironmentObject private var state: AppState
+    @ObservedObject private var state = AppState.shared
     @AppStorage("dismiss_after_import") private var dismiss_after_import = false
 
     @State private var importing = false
