@@ -10,7 +10,7 @@ import SwiftUI
 import PartyUI
 
 struct MondHomeView: View {
-    @EnvironmentObject var state: AppState
+    @ObservedObject private var state = AppState.shared
     @AppStorage("ignore_failure") private var ignore_failure = false
 
     @State private var show_settings: Bool = false

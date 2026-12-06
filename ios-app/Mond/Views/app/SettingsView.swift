@@ -8,7 +8,7 @@ import PartyUI
 
 struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
-    @EnvironmentObject var state: AppState
+    @ObservedObject private var state = AppState.shared
 
     @AppStorage("method") private var method: String = "worse_query"
     @AppStorage("ka_on") private var ka_on = true
