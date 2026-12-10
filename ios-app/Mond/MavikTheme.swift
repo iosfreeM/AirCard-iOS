@@ -35,20 +35,18 @@ enum MavikTheme {
     /// Apple's own system blue — used for every accent, toggle and tint.
     static let accent = Color.blue
 
-    /// A plate styled like an iOS 26 glass card: a translucent material with
-    /// a soft stroke, adapting automatically to light, dark, or system mode.
-    static func plate(cornerRadius: CGFloat = 20) -> some ShapeStyle {
-        .regularMaterial
-    }
+    /// A solid adaptive card background — crisp and high-contrast in both
+    /// light and dark mode, unlike a thin translucent material.
+    static var plateColor: Color { Color(uiColor: .secondarySystemGroupedBackground) }
 
     static let plateStroke = Color.primary.opacity(0.06)
 }
 
 extension View {
-    /// Applies the MAVIK glass-plate look used throughout the module.
+    /// Applies the MAVIK card look used throughout the module.
     func mavikPlate(cornerRadius: CGFloat = 20) -> some View {
         self
-            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
+            .background(MavikTheme.plateColor, in: RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
                     .stroke(MavikTheme.plateStroke, lineWidth: 1)
