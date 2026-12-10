@@ -120,7 +120,7 @@ struct TendiesView: View {
                             Text(tk("No .tendies wallpapers loaded yet"))
                                 .font(.subheadline)
                                 .foregroundColor(.secondary)
-                            Text(tk("Tap 'Choose .tendies from Files' or copy wallpapers into On My iPhone › AirCard-iOS."))
+                            Text(tk("Tap 'Choose .tendies from Files' or copy wallpapers into On My iPhone › MAVIK."))
                                 .font(.caption)
                                 .foregroundColor(.secondary)
                                 .multilineTextAlignment(.center)

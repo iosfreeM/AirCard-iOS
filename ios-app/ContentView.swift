@@ -67,7 +67,7 @@ struct CreditsSheet: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     VStack(alignment: .leading, spacing: 6) {
-                        Text(tk("AirCard-iOS"))
+                        Text(tk("MAVIK"))
                             .font(.system(size: 30, weight: .heavy, design: .rounded))
                         Text(tk("Apple Wallet Skins & Passcode Themes (iOS 18.0 – 27.2 b2)"))
                             .font(.subheadline)
@@ -119,7 +119,7 @@ struct PairingGuideSheet: View {
                     VStack(alignment: .leading, spacing: 6) {
                         Text(tk("Where to find your pairing file"))
                             .font(.title2.bold())
-                        Text(tk("AirCard-iOS can import pairing files exported by SideStore, LiveContainer, iLoader, or your computer."))
+                        Text(tk("MAVIK can import pairing files exported by SideStore, LiveContainer, iLoader, or your computer."))
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }
@@ -223,14 +223,14 @@ struct PairingGuideSheet: View {
                             .font(.footnote)
                             .foregroundStyle(.secondary)
 
-                        Text(tk("Files app › On My iPhone › AirCard-iOS"))
+                        Text(tk("Files app › On My iPhone › MAVIK"))
                             .font(.caption.monospaced())
                             .padding(8)
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .background(Theme.bg)
                             .clipShape(RoundedRectangle(cornerRadius: 8))
 
-                        Text(tk("It will immediately appear under 'Discovered in Documents' in AirCard-iOS."))
+                        Text(tk("It will immediately appear under 'Discovered in Documents' in MAVIK."))
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
@@ -476,7 +476,7 @@ struct PairingTab: View {
                                     .font(.system(size: 18, weight: .semibold))
                                     .foregroundStyle(.white)
                             }
-                            Text(tk("AirCard-iOS"))
+                            Text(tk("MAVIK"))
                                 .font(.title2.bold())
                             Spacer()
                             Text("iOS \(ProcessInfo.processInfo.operatingSystemVersion.majorVersion) · v1.3.2")
@@ -667,7 +667,7 @@ struct PairingTab: View {
                                             .tint(.orange)
                                         }
 
-                                        Text(tk("Settings › Privacy & Security › Developer Mode › Pair with AirCard-iOS"))
+                                        Text(tk("Settings › Privacy & Security › Developer Mode › Pair with MAVIK"))
                                             .font(.footnote.weight(.semibold))
                                             .foregroundStyle(.primary)
 
@@ -750,7 +750,7 @@ struct PairingTab: View {
                 }
             }
             .airScreen()
-            .navigationTitle(tk("AirCard-iOS"))
+            .navigationTitle(tk("MAVIK"))
             .navigationBarTitleDisplayMode(.inline)
             .sheet(isPresented: $showFilePicker) {
                 DocumentPickerView(allowedContentTypes: [
@@ -813,7 +813,7 @@ struct VPNStatusRow: View {
                         .font(.caption.bold())
                     ForEach([
                         "1. Open LocalDevVPN app and tap Connect.",
-                        "2. Return to AirCard-iOS — status indicator turns green."
+                        "2. Return to MAVIK — status indicator turns green."
                     ], id: \.self) { step in
                         Text(tk(step))
                             .font(.caption)
@@ -1175,13 +1175,6 @@ struct WalletCardsTab: View {
                                 Label(tk("Clear All Cards"), systemImage: "trash")
                             }
 
-                            Divider()
-
-                            Button {
-                                showCredits = true
-                            } label: {
-                                Label(tk("Credits"), systemImage: "heart.fill")
-                            }
                         }
                     } label: {
                         Image(systemName: "ellipsis.circle")
@@ -1557,19 +1550,6 @@ struct PasscodeThemeTab: View {
             }
             .airScreen()
             .navigationTitle(tk("Passcode Theme"))
-            .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    Button {
-                        showCredits = true
-                    } label: {
-                        Image(systemName: "heart.fill")
-                            .foregroundStyle(.pink)
-                    }
-                }
-            }
-            .sheet(isPresented: $showCredits) {
-                CreditsSheet()
-            }
             .onAppear { vm.scanDocumentsDirectory() }
         }
     }
@@ -1584,7 +1564,7 @@ struct ApplyThemeSection: View {
     var body: some View {
         // Themes dropped directly into Documents folder
         if !vm.documentsThemes.isEmpty {
-            Section(tk("Themes in App Folder (On My iPhone › AirCard-iOS)")) {
+            Section(tk("Themes in App Folder (On My iPhone › MAVIK)")) {
                 ForEach(vm.documentsThemes, id: \.self) { file in
                     HStack {
                         Image(systemName: "paintpalette.fill")
@@ -2402,7 +2382,7 @@ extension View {
 
     func hubCard() -> some View {
         self
-            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+            .background(Theme.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: 22, style: .continuous)
                     .stroke(Theme.stroke, lineWidth: 1)
@@ -2711,7 +2691,7 @@ struct HomeView: View {
     private var header: some View {
         HStack(alignment: .top) {
             VStack(alignment: .leading, spacing: 6) {
-                Text(tk("AirCard"))
+                Text(tk("MAVIK"))
                     .font(.system(size: 30, weight: .bold))
                 Link(destination: URL(string: "https://t.me/mtech2027")!) {
                     HStack(spacing: 4) {
@@ -2816,8 +2796,7 @@ struct HomeView: View {
                          showChevron: !mondState.granting_mg)
             }
             .buttonStyle(.plain)
-            .disabled(!((mondState.mg_granted == true) || ignoreExploitFailure))
-            .opacity(((mondState.mg_granted == true) || ignoreExploitFailure) ? 1 : 0.45)
+
             NavigationLink {
                 MavikAirLiftMenu()
             } label: {
@@ -2974,7 +2953,7 @@ enum AppStrings {
         "Light": "Светлая",
         "Dark": "Тёмная",
         "System": "Системная",
-        "AirCard-iOS": "AirCard-iOS",
+        "AirCard-iOS": "MAVIK",
         "MobileGestalt": "MobileGestalt",
         "Spoof device model and identity flags": "Изменение модели устройства и параметров идентификации",
         "Wallet cards, passcode themes, animated wallpapers": "Карты Wallet, темы код-пароля и анимированные обои",
@@ -3000,7 +2979,7 @@ enum AppStrings {
         "Credits": "Авторы",
         "Done": "Готово",
         "Where to find your pairing file": "Где найти файл сопряжения",
-        "AirCard-iOS can import pairing files exported by SideStore, LiveContainer, iLoader, or your computer.": "AirCard-iOS может импортировать файлы сопряжения, экспортированные SideStore, LiveContainer, iLoader или компьютером.",
+        "AirCard-iOS can import pairing files exported by SideStore, LiveContainer, iLoader, or your computer.": "MAVIK может импортировать файлы сопряжения, экспортированные SideStore, LiveContainer, iLoader или компьютером.",
         "SideStore": "SideStore",
         "Recommended": "Рекомендуется",
         "SideStore automatically creates a pairing file during setup. You can pick it directly in the Files app:": "SideStore автоматически создаёт файл сопряжения при настройке. Его можно выбрать прямо в приложении «Файлы»:",
@@ -3013,8 +2992,8 @@ enum AppStrings {
         "• In iLoader: Settings › Export Pairing File › save to Files.\n• In Jitterbug: Export your <UDID>.mobiledevicepairing.\n• On PC/Mac: Run jitterbugpair or export from SideServer / AltServer, then AirDrop to your iPhone.": "• В iLoader: Настройки › Экспорт файла сопряжения › сохранить в «Файлы».\n• В Jitterbug: экспортируйте <UDID>.mobiledevicepairing.\n• На ПК/Mac: запустите jitterbugpair или экспортируйте из SideServer / AltServer, затем отправьте на iPhone через AirDrop.",
         "Manual Drop in Files App": "Вручную через приложение «Файлы»",
         "You can also copy any .mobiledevicepairing or .plist file directly into:": "Также можно скопировать файл .mobiledevicepairing или .plist прямо в:",
-        "Files app › On My iPhone › AirCard-iOS": "Файлы › На iPhone › AirCard-iOS",
-        "It will immediately appear under 'Discovered in Documents' in AirCard-iOS.": "Он сразу появится в разделе «Найдено в документах» в AirCard-iOS.",
+        "Files app › On My iPhone › AirCard-iOS": "Файлы › На iPhone › MAVIK",
+        "It will immediately appear under 'Discovered in Documents' in AirCard-iOS.": "Он сразу появится в разделе «Найдено в документах» в MAVIK.",
         "Import Pairing File Now": "Импортировать файл сопряжения",
         "Pairing Guide": "Инструкция по сопряжению",
         "Copied": "Скопировано",
@@ -3045,7 +3024,7 @@ enum AppStrings {
         "Pair on This iPhone": "Сопряжение на этом iPhone",
         "Starting local pairing host…": "Запуск локального хоста сопряжения…",
         "ENTER THIS PIN ON THIS IPHONE:": "ВВЕДИТЕ ЭТОТ PIN НА ЭТОМ IPHONE:",
-        "Settings › Privacy & Security › Developer Mode › Pair with AirCard-iOS": "Настройки › Конфиденциальность и безопасность › Режим разработчика › Сопряжение с AirCard-iOS",
+        "Settings › Privacy & Security › Developer Mode › Pair with AirCard-iOS": "Настройки › Конфиденциальность и безопасность › Режим разработчика › Сопряжение с MAVIK",
         "Open Settings App Now": "Открыть Настройки",
         "Cancel Pairing": "Отменить сопряжение",
         "Re-Pair This iPhone": "Пересопрячь этот iPhone",
@@ -3057,7 +3036,7 @@ enum AppStrings {
         "Connect LocalDevVPN before running flashes.": "Подключите LocalDevVPN перед прошивкой.",
         "Setup LocalDevVPN:": "Настройка LocalDevVPN:",
         "1. Open LocalDevVPN app and tap Connect.": "1. Откройте приложение LocalDevVPN и нажмите «Подключиться».",
-        "2. Return to AirCard-iOS — status indicator turns green.": "2. Вернитесь в AirCard-iOS — индикатор статуса станет зелёным.",
+        "2. Return to MAVIK — status indicator turns green.": "2. Вернитесь в MAVIK — индикатор статуса станет зелёным.",
         "Launch LocalDevVPN": "Открыть LocalDevVPN",
         "Device IP:": "IP устройства:",
         "Assign Card Skin": "Назначить скин карты",
@@ -3099,7 +3078,7 @@ enum AppStrings {
         "Add": "Добавить",
         "Mode": "Режим",
         "Passcode Theme": "Тема пароля",
-        "Themes in App Folder (On My iPhone › AirCard-iOS)": "Темы в папке приложения (На iPhone › AirCard-iOS)",
+        "Themes in App Folder (On My iPhone › AirCard-iOS)": "Темы в папке приложения (На iPhone › MAVIK)",
         "Load": "Загрузить",
         "Browse Files": "Обзор файлов",
         "Choose .passthm from Files…": "Выбрать .passthm из «Файлов»…",
@@ -3171,7 +3150,7 @@ enum AppStrings {
         "Tunnel %@ · %@": "Туннель %@ · %@",
         "Tunnel is ready": "Туннель готов к работе",
         "Open LocalDevVPN and tap Connect": "Откройте LocalDevVPN и нажмите «Подключиться»",
-        "AirCard": "AirCard",
+        "AirCard": "MAVIK",
         "by Mtech": "от Mtech",
         "iOS \\(UIDevice.current.systemVersion)": "iOS \\(UIDevice.current.systemVersion)",
         "AirLift": "AirLift",
@@ -3198,7 +3177,7 @@ enum AppStrings {
         "%lld Wallpapers Imported": "Импортировано обоев: %lld",
         "Wallpapers Gallery": "Галерея обоев",
         "No .tendies wallpapers loaded yet": "Обои .tendies пока не загружены",
-        "Tap 'Choose .tendies from Files' or copy wallpapers into On My iPhone › AirCard-iOS.": "Нажмите «Выбрать .tendies из Файлов» или скопируйте обои в На iPhone › AirCard-iOS.",
+        "Tap 'Choose .tendies from Files' or copy wallpapers into On My iPhone › AirCard-iOS.": "Нажмите «Выбрать .tendies из Файлов» или скопируйте обои в На iPhone › MAVIK.",
         "Flashing Wallpapers…": "Прошивка обоев…",
         "Flash 1 Wallpaper": "Прошить 1 обои",
         "Flash %lld Wallpapers": "Прошить обоев: %lld",
@@ -3292,7 +3271,7 @@ enum AppStrings {
         "Paired: %@ (%lldB)": "Сопряжено: %@ (%lld Б)",
         "Failed: %@": "Ошибка: %@",
         "Advertising — open Settings › Privacy & Security › Developer Mode": "Трансляция — откройте Настройки › Конфиденциальность и безопасность › Режим разработчика",
-        "Enter PIN %@ in Settings › Privacy & Security › Developer Mode › Pair with AirCard-iOS": "Введите PIN %@ в Настройки › Конфиденциальность и безопасность › Режим разработчика › Сопряжение с AirCard-iOS",
+        "Enter PIN %@ in Settings › Privacy & Security › Developer Mode › Pair with AirCard-iOS": "Введите PIN %@ в Настройки › Конфиденциальность и безопасность › Режим разработчика › Сопряжение с MAVIK",
         "Key %@": "Клавиша %@",
         "Wi-Fi": "Wi-Fi",
         "VPN": "VPN",
