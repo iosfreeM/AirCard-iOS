@@ -2651,17 +2651,100 @@ struct HomeView: View {
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
-                    header
-                    deviceBanner
-                    bento
+            List {
+                Section {
+                    NavigationLink {
+                        HubLogScreen()
+                    } label: {
+                        logPreviewCard
+                    }
+                    .buttonStyle(.plain)
+                    .listRowInsets(EdgeInsets())
+                    .listRowBackground(Color.clear)
+                } header: {
+                    Label(tk("Logs"), systemImage: "apple.terminal")
                 }
-                .padding(.horizontal, 18)
-                .padding(.bottom, 32)
+
+                Section {
+                    Button {
+                        showDevicePicker = true
+                    } label: {
+                        HStack {
+                            Label(displayedDeviceModel, systemImage: "iphone")
+                            Spacer()
+                            Text("iOS \(UIDevice.current.systemVersion)")
+                                .foregroundStyle(.secondary)
+                            Image(systemName: "chevron.right")
+                                .font(.footnote.bold())
+                                .foregroundStyle(.tertiary)
+                        }
+                    }
+                    .foregroundStyle(Color.primary)
+
+                    NavigationLink {
+                        PairingTab()
+                    } label: {
+                        HStack {
+                            Label(tk("Pairing"), systemImage: "link")
+                            Spacer()
+                            Circle()
+                                .fill(vm.hasPairingFile ? Color.green : Color.orange)
+                                .frame(width: 8, height: 8)
+                            Text(vm.hasPairingFile ? vm.pairingFileName : L("Not paired"))
+                                .foregroundStyle(.secondary)
+                                .lineLimit(1)
+                        }
+                    }
+                } header: {
+                    Label(tk("Device"), systemImage: "info.circle")
+                }
+
+                Section {
+                    NavigationLink {
+                        GestaltView()
+                    } label: {
+                        Label(tk("MobileGestalt"), systemImage: "cpu")
+                    }
+                    NavigationLink {
+                        MavikAirLiftMenu()
+                    } label: {
+                        Label(tk("AirLift"), systemImage: "airplane")
+                    }
+                } header: {
+                    Label(tk("Tweaks"), systemImage: "hammer")
+                }
+
+                Section {
+                    Button {
+                        showRespringConfirm = true
+                    } label: {
+                        Label(tk("Respring"), systemImage: "arrow.clockwise")
+                    }
+                    .foregroundStyle(Color.primary)
+                    Button {
+                        showMondSettings = true
+                    } label: {
+                        Label(tk("Settings"), systemImage: "gearshape")
+                    }
+                    .foregroundStyle(Color.primary)
+                } header: {
+                    Label(tk("Advanced"), systemImage: "wrench.and.screwdriver")
+                } footer: {
+                    Text(tk("Settings includes HouseArrest, CacheExtra Fields and more."))
+                }
             }
-            .airScreen()
-            .toolbar(.hidden, for: .navigationBar)
+            .navigationTitle(tk("MAVIK"))
+            .navigationBarTitleDisplayMode(.large)
+            .toolbar {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button {
+                        lang = (lang == "ru") ? "en" : "ru"
+                    } label: {
+                        Text(verbatim: lang.uppercased())
+                            .font(.system(size: 13, weight: .bold))
+                    }
+                }
+            }
             .confirmationDialog(tk("Run Respring?"),
                                 isPresented: $showRespringConfirm,
                                 titleVisibility: .visible) {
@@ -2718,6 +2801,28 @@ struct HomeView: View {
         }
         .padding(.top, 24)
         .padding(.horizontal, 2)
+    }
+
+    private var logPreviewCard: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            if vm.log.isEmpty {
+                Text(tk("No activity yet"))
+                    .font(.system(size: 13, design: .monospaced))
+                    .foregroundStyle(.secondary)
+            } else {
+                ForEach(vm.log.suffix(6), id: \.self) { line in
+                    Text(line)
+                        .font(.system(size: 12, design: .monospaced))
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(14)
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .padding(.horizontal, 16)
+        .padding(.vertical, 10)
     }
 
     private var displayedDeviceModel: String {
@@ -2948,6 +3053,13 @@ func tk(_ key: String) -> LocalizedStringKey {
 
 enum AppStrings {
     static let ru: [String: String] = [
+        "No activity yet": "Пока нет активности",
+        "Settings includes HouseArrest, CacheExtra Fields and more.": "В настройках есть HouseArrest, CacheExtra Fields и другое.",
+        "Device": "Устройство",
+        "Tweaks": "Твики",
+        "Advanced": "Дополнительно",
+        "Logs": "Логи",
+        "MAVIK": "MAVIK",
         "Automatic (actual device)": "Автоматически (реальное устройство)",
         "Device Model": "Модель устройства",
         "Light": "Светлая",
